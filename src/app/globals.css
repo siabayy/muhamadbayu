@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --board-mint: #cde7d4;
+  --board-mint-deep: #b7dcc3;
+  --board-paper: #faf6eb;
+  --board-card: #fffdf7;
+  --board-dark: #14241c;
+  --board-darker: #0d1812;
+  --ink: #141a17;
+  --ink-soft: #435249;
+
+  --monopoly-red: #d92b2b;
+  --monopoly-red-dark: #9f1b1b;
+  --monopoly-gold: #f6c324;
+  --monopoly-gold-dark: #c49200;
+  --monopoly-green: #1d8a4e;
+  --monopoly-blue: #15489c;
+  --monopoly-chest: #1c7ed6;
+  --monopoly-orange: #f37c22;
+
+  --font-display: var(--font-oswald), sans-serif;
+  --font-sans: var(--font-jakarta), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--board-mint);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(rgba(20, 26, 23, 0.06) 1px, transparent 1px),
+      linear-gradient(rgba(20, 26, 23, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 26, 23, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px, 24px 24px, 24px 24px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  ::selection {
+    background: var(--monopoly-gold);
+    color: var(--ink);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--board-darker);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--monopoly-red);
+  border: 2px solid var(--board-darker);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--monopoly-gold);
+}
+
+/* Monopoly Tactile Card & Button Utilities */
+.deed-card {
+  background-color: var(--board-card);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0px var(--ink);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.deed-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px var(--ink);
+}
+
+.deed-card-static {
+  background-color: var(--board-card);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0px var(--ink);
+}
+
+.mono-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.mono-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+.mono-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Diagonal Corner Striped Pattern for Chance & Community Chest */
+.chance-pattern {
+  background-color: #fff3c4;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(243, 124, 34, 0.09),
+    rgba(243, 124, 34, 0.09) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+.chest-pattern {
+  background-color: #e6f2fc;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(28, 126, 214, 0.08),
+    rgba(28, 126, 214, 0.08) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}

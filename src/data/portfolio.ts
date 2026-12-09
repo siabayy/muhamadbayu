@@ -1,0 +1,908 @@
+export type Lang = "en" | "id";
+
+export type PropertyColor =
+  | "brown"
+  | "lightblue"
+  | "pink"
+  | "orange"
+  | "red"
+  | "yellow"
+  | "green"
+  | "darkblue"
+  | "railroad"
+  | "utility";
+
+export interface LocalizedText {
+  en: string;
+  id: string;
+}
+
+export interface WorkExperience {
+  id: string;
+  deedCode: string;
+  color: PropertyColor;
+  period: string;
+  active?: boolean;
+  role: LocalizedText;
+  org: string;
+  location: string;
+  deedValue: string;
+  summary: LocalizedText;
+  bullets: { en: string[]; id: string[] };
+  tags: string[];
+}
+
+export interface EducationItem {
+  id: string;
+  deedCode: string;
+  color: PropertyColor;
+  period: string;
+  institution: string;
+  location: string;
+  degree: LocalizedText;
+  active?: boolean;
+}
+
+export interface OrgExperience {
+  id: string;
+  deedCode: string;
+  color: PropertyColor;
+  period: string;
+  active?: boolean;
+  role: LocalizedText;
+  org: string;
+  location: string;
+  deedValue: string;
+  bullets: { en: string[]; id: string[] };
+}
+
+export interface PropertyProject {
+  id: string;
+  deedNumber: string;
+  color: PropertyColor;
+  category: "data" | "outreach" | "leadership";
+  badge: LocalizedText;
+  status: LocalizedText;
+  metricChip: string;
+  deedPrice: string;
+  rentValue: string;
+  title: LocalizedText;
+  org: string;
+  period: string;
+  summary: LocalizedText;
+  highlights: { en: string[]; id: string[] };
+  tags: string[];
+  visualType: "dashboard" | "outreach" | "percussion" | "community";
+}
+
+export interface HardSkill {
+  name: string;
+  category: "analytics" | "database" | "design" | "office";
+  iconKey:
+    | "office"
+    | "canva"
+    | "capcut"
+    | "inkscape"
+    | "mysql"
+    | "drawio"
+    | "uml"
+    | "knime"
+    | "looker"
+    | "tableau";
+  note: LocalizedText;
+}
+
+export interface SoftSkill {
+  name: LocalizedText;
+  description: LocalizedText;
+}
+
+export interface ChanceCardItem {
+  id: string;
+  deck: "chance" | "chest";
+  year: string;
+  category: LocalizedText;
+  title: LocalizedText;
+  issuer: LocalizedText;
+  detail: LocalizedText;
+  badgeText: string;
+}
+
+export interface BoardSquare {
+  id: number;
+  label: LocalizedText;
+  sublabel: string;
+  color: PropertyColor | "go" | "chance" | "chest" | "parking";
+  targetSection: string;
+  fact: LocalizedText;
+}
+
+export const PROFILE = {
+  name: "Muhamad Bayu Khayatullah",
+  shortName: "BAYU",
+  monopolyTitle: "BAYU TYCOON",
+  role: {
+    en: "Information Systems · Data Specialist & Leader",
+    id: "Sistem Informasi · Spesialis Data & Pemimpin",
+  },
+  location: "South Tangerang / Jakarta, ID",
+  email: "mbayuk0108@gmail.com",
+  phone: "089636394107",
+  whatsappUrl: "https://wa.me/6289636394107",
+  linkedinUrl: "https://www.linkedin.com/in/muhamad-bayu-khayatullah",
+  canvaUrl: "https://muhamadbayu.my.canva.site/",
+  bio: {
+    en: [
+      "I am an Information Systems undergraduate at UIN Syarif Hidayatullah Jakarta with a strong passion for data management, administration, and networking, driven by the courage to keep learning both on and off campus.",
+      "Experienced as a Staff Data Specialist at Career Center UIN Jakarta and an active leader in HIMSI UIN Jakarta, I enjoy building crucial projects—from database reconciliation (Pustipanda & PDDIKTI) and real-time dashboards to large-scale outreach and community initiatives—collaborating effectively in teams or independently.",
+    ],
+    id: [
+      "Saya adalah mahasiswa S1 Sistem Informasi di UIN Syarif Hidayatullah Jakarta dengan minat kuat di bidang manajemen data, administrasi, dan networking, serta semangat untuk terus belajar di dalam maupun di luar kampus.",
+      "Berpengalaman sebagai Staff Data Specialist di Career Center UIN Jakarta dan aktif memimpin di HIMSI UIN Jakarta, saya terbiasa mengerjakan proyek penting—mulai dari rekonsiliasi basis data (Pustipanda & PDDIKTI) dan dashboard real-time hingga koordinasi program dan penggalangan dana—baik dalam tim maupun secara mandiri.",
+    ],
+  },
+  metrics: [
+    {
+      value: "650+ / WK",
+      label: {
+        en: "Targeted WhatsApp Blasts",
+        id: "Pesan WhatsApp / Minggu",
+      },
+    },
+    {
+      value: "Rp 2.45M",
+      label: {
+        en: "Milad Funds Raised (4 Wks)",
+        id: "Dana Milad Terkumpul (4 Mgg)",
+      },
+    },
+    {
+      value: "8 ROLES",
+      label: {
+        en: "Work & Org Leadership",
+        id: "Pengalaman Kerja & Org",
+      },
+    },
+  ],
+};
+
+export const HERO_MENU_ITEMS = [
+  {
+    id: "projects",
+    href: "#projects",
+    label: {
+      en: "Property Portfolio & Initiatives",
+      id: "Portofolio Properti & Inisiatif",
+    },
+    tag: { en: "PROPERTIES", id: "PROPERTI" },
+    preview: {
+      en: "Inspect 4 key Title Deed case studies: Tracer Study BI, WhatsApp Outreach, HIMSI Percussion & Community Impact.",
+      id: "Lihat 4 studi kasus utama: Dashboard Tracer Study, Outreach WhatsApp, HIMSI Percussion & Program Komunitas.",
+    },
+  },
+  {
+    id: "deeds",
+    href: "#deeds",
+    label: {
+      en: "Title Deeds: Experience & Toolkit",
+      id: "Sertifikat Properti: Pengalaman & Skill",
+    },
+    tag: { en: "DEEDS", id: "KARTU DEED" },
+    preview: {
+      en: "Review Career Center UIN Jakarta data specialist work, 7 organizational roles, education, and 10+ analytics tools.",
+      id: "Telusuri pengalaman Staff Data Specialist Career Center UIN Jakarta, 7 peran organisasi, pendidikan & toolkit.",
+    },
+  },
+  {
+    id: "about",
+    href: "#about",
+    label: {
+      en: "Player Bank & Biography",
+      id: "Profil Pemain & Biografi",
+    },
+    tag: { en: "PASSBOOK", id: "PROFIL" },
+    preview: {
+      en: "Read Bayu's academic profile at UIN Syarif Hidayatullah Jakarta, core interests, and key performance metrics.",
+      id: "Baca profil akademik Bayu di UIN Syarif Hidayatullah Jakarta, minat utama, serta ringkasan pencapaian.",
+    },
+  },
+  {
+    id: "contact",
+    href: "#contact",
+    label: {
+      en: "Pass GO & Connect",
+      id: "Lewati GO & Hubungi Saya",
+    },
+    tag: { en: "CONNECT", id: "KONTAK" },
+    preview: {
+      en: "Connect via Email, WhatsApp (089636394107), LinkedIn, Canva portfolio, or send a direct message.",
+      id: "Terhubung lewat Email, WhatsApp (089636394107), LinkedIn, portofolio Canva, atau kirim pesan langsung.",
+    },
+  },
+];
+
+export const WORK_EXPERIENCE: WorkExperience[] = [
+  {
+    id: "career-center-uin",
+    deedCode: "DEED #01 · BOARDWALK",
+    color: "darkblue",
+    period: "Nov 2025 – Jul 2026",
+    active: true,
+    role: {
+      en: "Staff Data Specialist",
+      id: "Staff Data Specialist",
+    },
+    org: "Career Center UIN Jakarta",
+    location:
+      "Jl. Kertamukti, Pisangan, Kec. Ciputat Tim., Kota Tangerang Selatan, Banten 15419",
+    deedValue: "$400M IMPACT",
+    summary: {
+      en: "Managed end-to-end Tracer Study data operations: Google Forms ETL, Pustipanda–PDDIKTI cross-validation, real-time dashboards, >650/week WhatsApp outreach, and final evaluation reporting.",
+      id: "Mengelola operasional data Tracer Study secara menyeluruh: ETL Google Forms, rekonsiliasi Pustipanda–PDDIKTI, dashboard real-time, outreach WhatsApp >650 pesan/minggu, hingga laporan evaluasi akhir.",
+    },
+    bullets: {
+      en: [
+        "Performed data extraction, cleaning, and transformation on raw data (Google Forms) to standardize formats and eliminate anomalies or duplicates.",
+        "Ensured data accuracy through reconciliation (cross-validation) between the internal database (Pustipanda) and the ministry's external database (PDDIKTI).",
+        "Developed data visualization dashboards to consolidate data collection progress and track active data in real-time.",
+        "Optimized data collection response rates by executing large-scale, targeted WhatsApp blasts (>650 messages/week).",
+        "Analyzed and aggregated all data to compile the final tracer study evaluation report.",
+      ],
+      id: [
+        "Melakukan ekstraksi, pembersihan, dan transformasi data mentah (Google Forms) untuk menstandarkan format serta menghilangkan anomali dan duplikasi.",
+        "Menjamin akurasi data melalui rekonsiliasi (validasi silang) antara basis data internal (Pustipanda) dan basis data eksternal kementerian (PDDIKTI).",
+        "Mengembangkan dashboard visualisasi data untuk mengonsolidasikan progres pengumpulan data dan memantau data aktif secara real-time.",
+        "Mengoptimalkan tingkat respons pengumpulan data melalui pengiriman WhatsApp blast tertarget berskala besar (>650 pesan/minggu).",
+        "Menganalisis dan mengagregasi seluruh data untuk menyusun laporan evaluasi akhir tracer study.",
+      ],
+    },
+    tags: [
+      "#DataCleaning",
+      "#PDDIKTIReconciliation",
+      "#RealTimeDashboard",
+      "#WhatsAppOutreach",
+      "#TracerStudy",
+    ],
+  },
+];
+
+export const EDUCATION_ITEMS: EducationItem[] = [
+  {
+    id: "uin-jakarta",
+    deedCode: "RAILROAD #01",
+    color: "railroad",
+    period: "Aug 2024 – Aug 2027 (Expected)",
+    active: true,
+    institution: "Universitas Islam Negeri Syarif Hidayatullah Jakarta",
+    location: "Jakarta, Indonesia",
+    degree: {
+      en: "Undergraduate Information Systems",
+      id: "S1 Sistem Informasi",
+    },
+  },
+  {
+    id: "sman-8",
+    deedCode: "RAILROAD #02",
+    color: "railroad",
+    period: "Graduated May 2023",
+    institution: "Senior High School 08 South Tangerang",
+    location: "South Tangerang, Indonesia",
+    degree: {
+      en: "Senior High School (SMA)",
+      id: "Sekolah Menengah Atas",
+    },
+  },
+  {
+    id: "smpn-2",
+    deedCode: "RAILROAD #03",
+    color: "railroad",
+    period: "Graduated Jun 2020",
+    institution: "Junior High School 02 South Tangerang",
+    location: "South Tangerang, Indonesia",
+    degree: {
+      en: "Junior High School (SMP)",
+      id: "Sekolah Menengah Pertama",
+    },
+  },
+  {
+    id: "sdn-01",
+    deedCode: "RAILROAD #04",
+    color: "railroad",
+    period: "Graduated Jun 2017",
+    institution: "Public Elementary School 01 Cireundeu",
+    location: "South Tangerang, Indonesia",
+    degree: {
+      en: "Elementary School (SD)",
+      id: "Sekolah Dasar",
+    },
+  },
+];
+
+export const ORG_EXPERIENCE: OrgExperience[] = [
+  {
+    id: "himsi-spiritual",
+    deedCode: "DEED #02 · GREEN",
+    color: "green",
+    period: "Jul 2026 – Present",
+    active: true,
+    role: {
+      en: "Head of Spiritual Division",
+      id: "Ketua Divisi Kerohanian",
+    },
+    org: "Himpunan Sistem Informasi (HIMSI) UIN Jakarta",
+    location: "Jakarta",
+    deedValue: "$320M",
+    bullets: {
+      en: [
+        'Coordinating all religious programs to foster spiritual values and noble character among Information Systems students through initiatives such as "One Mission One Sadaqah", donation drives, and kindness content ("One Week, One Ayat" and viral acts of kindness), plus "Ramadan Series" and "Himsi Peduli".',
+      ],
+      id: [
+        'Mengkoordinasikan seluruh program keagamaan untuk menumbuhkan nilai spiritual dan akhlak mulia mahasiswa Sistem Informasi melalui inisiatif seperti "One Mission One Sadaqah", penggalangan donasi, konten kebaikan ("One Week, One Ayat" & aksi kebaikan), serta "Ramadan Series" dan "Himsi Peduli".',
+      ],
+    },
+  },
+  {
+    id: "himsi-internal",
+    deedCode: "DEED #03 · RED",
+    color: "red",
+    period: "Jul 2025 – May 2026",
+    role: {
+      en: "Staff Biro Internal",
+      id: "Staff Biro Internal",
+    },
+    org: "Himpunan Sistem Informasi (HIMSI) UIN Jakarta",
+    location: "Jakarta",
+    deedValue: "$260M",
+    bullets: {
+      en: [
+        'Managed the internal program "HIMSI PERCUSSION", covering planning, speaker selection and coordination, training implementation, material delivery, and effectiveness evaluation using pre-test and post-test methods.',
+      ],
+      id: [
+        'Mengelola program internal "HIMSI PERCUSSION" mencakup perencanaan, seleksi dan koordinasi pembicara, pelaksanaan pelatihan, penyampaian materi, serta evaluasi efektivitas materi menggunakan metode pre-test dan post-test.',
+      ],
+    },
+  },
+  {
+    id: "meetup-16",
+    deedCode: "DEED #04 · ORANGE",
+    color: "orange",
+    period: "Oct 2025 – Nov 2025",
+    role: {
+      en: "Mentor — Meet UP 16.0",
+      id: "Mentor — Meet UP 16.0",
+    },
+    org: "HIMSI UIN Jakarta",
+    location: "Cisarua, Bogor, Indonesia",
+    deedValue: "$200M",
+    bullets: {
+      en: [
+        "Provided guidance to new Information Systems students to familiarize them with the internal environment of the study program.",
+        "Accompanied and facilitated students throughout activities, from the dance performance to the closing ceremony.",
+        "Guided new students continuously from the beginning of the activity until departure.",
+      ],
+      id: [
+        "Membimbing mahasiswa baru Sistem Informasi agar mengenal lingkungan internal program studi.",
+        "Mendampingi dan memfasilitasi peserta sepanjang rangkaian acara, dari penampilan tari hingga upacara penutupan.",
+        "Mengawal mahasiswa baru sejak awal kegiatan hingga selesai.",
+      ],
+    },
+  },
+  {
+    id: "milad-himsi",
+    deedCode: "DEED #05 · YELLOW",
+    color: "yellow",
+    period: "Oct 2025",
+    role: {
+      en: "Funding Staff — Milad HIMSI 2025",
+      id: "Staff Dana Usaha — Milad HIMSI 2025",
+    },
+    org: "HIMSI UIN Jakarta",
+    location: "Jakarta",
+    deedValue: "Rp 2.45M",
+    bullets: {
+      en: [
+        'Marketed "Kriuk" snack products within the Faculty of Science and Technology for four weeks.',
+        "Generated funds of Rp. 2,450,000,- in 4 weeks.",
+      ],
+      id: [
+        'Memasarkan produk camilan "Kriuk" di lingkungan Fakultas Sains dan Teknologi selama empat minggu.',
+        "Berhasil menghimpun dana sebesar Rp 2.450.000,- dalam 4 minggu.",
+      ],
+    },
+  },
+  {
+    id: "networking-himsi",
+    deedCode: "DEED #06 · PINK",
+    color: "pink",
+    period: "Sep 2025",
+    role: {
+      en: "Staff of Public Relations — Networking 2025",
+      id: "Staff Humas — Networking HIMSI 2025",
+    },
+    org: "HIMSI UIN Jakarta",
+    location: "South Tangerang",
+    deedValue: "60+ MEMBERS",
+    bullets: {
+      en: [
+        "Sent registration announcements to each of the more than 60 HIMSI members.",
+      ],
+      id: [
+        "Mengirimkan pengumuman pendaftaran secara personal kepada lebih dari 60 anggota HIMSI.",
+      ],
+    },
+  },
+  {
+    id: "ramadhan-himsi",
+    deedCode: "DEED #07 · LIGHT BLUE",
+    color: "lightblue",
+    period: "Mar 2025",
+    role: {
+      en: "Staff of Public Relations — Ramadhan Series 2025",
+      id: "Staff Humas — Ramadhan Series 2025",
+    },
+    org: "HIMSI UIN Jakarta",
+    location: "Jakarta",
+    deedValue: "50+ STUDENTS",
+    bullets: {
+      en: [
+        "Sent out broadcast messages regarding Ramadan series registration to over 50 Information Systems students.",
+      ],
+      id: [
+        "Mengirimkan pesan siaran terkait pendaftaran Ramadhan Series kepada lebih dari 50 mahasiswa Sistem Informasi.",
+      ],
+    },
+  },
+  {
+    id: "english-club",
+    deedCode: "DEED #08 · BROWN",
+    color: "brown",
+    period: "May 2022 – Feb 2023",
+    role: {
+      en: "Head of The Activity Science Division",
+      id: "Ketua Divisi Activity Science",
+    },
+    org: "English Club",
+    location: "South Tangerang",
+    deedValue: "$80M",
+    bullets: {
+      en: ["Developed and implemented a weekly schedule of activities."],
+      id: ["Menyusun dan mengimplementasikan jadwal kegiatan mingguan."],
+    },
+  },
+];
+
+export const PROPERTY_PROJECTS: PropertyProject[] = [
+  {
+    id: "tracer-study-pipeline",
+    deedNumber: "TITLE DEED 01",
+    color: "darkblue",
+    category: "data",
+    badge: { en: "PROPERTY 01 · BOARDWALK", id: "PROPERTI 01 · BOARDWALK" },
+    status: { en: "OWNED · ACTIVE", id: "TERSELESAIKAN" },
+    metricChip: "PUSTIPANDA × PDDIKTI",
+    deedPrice: "$400M",
+    rentValue: "REAL-TIME BI",
+    title: {
+      en: "Tracer Study ETL, Database Reconciliation & BI Dashboard",
+      id: "Pipeline ETL Tracer Study, Rekonsiliasi DB & Dashboard BI",
+    },
+    org: "Career Center UIN Jakarta",
+    period: "Nov 2025 – Jul 2026",
+    summary: {
+      en: "End-to-end university tracer study data pipeline: extracted and cleaned raw Google Forms survey responses, reconciled internal Pustipanda records with the ministry's PDDIKTI database, and built live dashboards for executive evaluation.",
+      id: "Pipeline data tracer study universitas end-to-end: ekstraksi & pembersihan data Google Forms, rekonsiliasi data internal Pustipanda dengan PDDIKTI kementerian, serta pembuatan dashboard real-time untuk laporan evaluasi akhir.",
+    },
+    highlights: {
+      en: [
+        "Standardized raw Google Forms exports by eliminating format inconsistencies, anomalies, and duplicate records.",
+        "Cross-validated internal Pustipanda records against external Ministry PDDIKTI records to guarantee data integrity.",
+        "Built real-time visualization dashboards tracking active collection progress and compiled the final evaluation report.",
+      ],
+      id: [
+        "Menstandarkan data mentah Google Forms dengan menghilangkan inkonsistensi format, anomali, dan duplikasi.",
+        "Memvalidasi silang data internal Pustipanda terhadap database PDDIKTI kementerian untuk memastikan akurasi tinggi.",
+        "Membangun dashboard visualisasi real-time untuk memantau progres pengumpulan data dan menyusun laporan evaluasi akhir.",
+      ],
+    },
+    tags: ["Data Cleaning", "PDDIKTI Reconciliation", "Looker / Tableau", "Report Aggregation"],
+    visualType: "dashboard",
+  },
+  {
+    id: "whatsapp-outreach-engine",
+    deedNumber: "TITLE DEED 02",
+    color: "green",
+    category: "outreach",
+    badge: { en: "PROPERTY 02 · PACIFIC AVE", id: "PROPERTI 02 · PACIFIC AVE" },
+    status: { en: "HIGH ROI", id: "DAMPAK TINGGI" },
+    metricChip: ">650 MSG / WEEK",
+    deedPrice: "$300M",
+    rentValue: "RESPONSE BOOST",
+    title: {
+      en: "Large-Scale Targeted Tracer Study & PR Outreach System",
+      id: "Sistem Outreach & Broadcast Skala Besar Tracer Study & Humas",
+    },
+    org: "Career Center UIN Jakarta & HIMSI PR",
+    period: "Mar 2025 – Jul 2026",
+    summary: {
+      en: "Executed high-frequency, segmented WhatsApp outreach campaigns (>650 messages/week) to accelerate alumni tracer study completion, alongside personalized HIMSI event registration blasts (60+ members & 50+ students).",
+      id: "Menjalankan kampanye WhatsApp blast terarah berfrekuensi tinggi (>650 pesan/minggu) untuk mengakselerasi pengisian tracer study alumni, ditambah publikasi terpersonalisasi untuk kegiatan HIMSI.",
+    },
+    highlights: {
+      en: [
+        "Sustained >650 targeted WhatsApp messages per week to maximize alumni survey response rates.",
+        "Tracked response conversion directly into real-time active data dashboards to avoid redundant follow-ups.",
+        "Coordinated direct registration communications for Networking HIMSI (60+ members) and Ramadhan Series (50+ students).",
+      ],
+      id: [
+        "Mengirimkan >650 pesan WhatsApp tertarget setiap minggu untuk mengoptimalkan tingkat respons survei alumni.",
+        "Menghubungkan pemantauan respons dengan dashboard aktif agar tindak lanjut berjalan efisien.",
+        "Mengelola komunikasi pendaftaran untuk Networking HIMSI (60+ anggota) dan Ramadhan Series (50+ mahasiswa).",
+      ],
+    },
+    tags: ["WhatsApp Blast Ops", "Response Optimization", "Public Relations", "Stakeholder Comms"],
+    visualType: "outreach",
+  },
+  {
+    id: "himsi-percussion",
+    deedNumber: "TITLE DEED 03",
+    color: "red",
+    category: "leadership",
+    badge: { en: "PROPERTY 03 · ILLINOIS AVE", id: "PROPERTI 03 · ILLINOIS AVE" },
+    status: { en: "CLEAR!", id: "SELESAI!" },
+    metricChip: "PRE & POST TEST",
+    deedPrice: "$240M",
+    rentValue: "TRAINING KPI",
+    title: {
+      en: "HIMSI PERCUSSION Training & Pre/Post Evaluation Program",
+      id: "Program Pelatihan HIMSI PERCUSSION & Evaluasi Pre/Post-Test",
+    },
+    org: "HIMSI UIN Jakarta · Biro Internal",
+    period: "Jul 2025 – May 2026",
+    summary: {
+      en: "Managed the end-to-end internal capacity-building program 'HIMSI PERCUSSION'—spanning curriculum planning, speaker curation, training execution, material delivery, and quantitative pre-test/post-test assessment.",
+      id: "Mengelola program pengembangan internal 'HIMSI PERCUSSION' dari hulu ke hilir—meliputi perencanaan, seleksi & koordinasi pemateri, pelaksanaan pelatihan, penyampaian materi, hingga evaluasi efektivitas via pre-test dan post-test.",
+    },
+    highlights: {
+      en: [
+        "Planned training structure and coordinated speakers to align sessions with Information Systems student needs.",
+        "Delivered training sessions directly and facilitated participant engagement throughout the curriculum.",
+        "Measured knowledge gain objectively using structured pre-test and post-test evaluation instruments.",
+      ],
+      id: [
+        "Merencanakan struktur pelatihan serta menyeleksi dan berkoordinasi dengan para pembicara.",
+        "Menyampaikan materi pelatihan secara langsung dan memfasilitasi jalannya sesi.",
+        "Mengukur peningkatan pemahaman peserta secara objektif melalui instrumen pre-test dan post-test.",
+      ],
+    },
+    tags: ["Program Management", "Pre/Post-Test Eval", "Speaker Coordination", "Public Speaking"],
+    visualType: "percussion",
+  },
+  {
+    id: "community-and-fundraising",
+    deedNumber: "TITLE DEED 04",
+    color: "yellow",
+    category: "leadership",
+    badge: { en: "PROPERTY 04 · VENTNOR AVE", id: "PROPERTI 04 · VENTNOR AVE" },
+    status: { en: "ACTIVE · FUNDED", id: "AKTIF · TERDANA" },
+    metricChip: "Rp 2.45M · 4 WEEKS",
+    deedPrice: "$260M",
+    rentValue: "SOCIAL IMPACT",
+    title: {
+      en: "Spiritual Initiatives, Student Mentoring & Milad Fundraising",
+      id: "Program Kerohanian, Mentoring Mahasiswa & Dana Usaha Milad",
+    },
+    org: "HIMSI UIN Jakarta",
+    period: "Oct 2025 – Present",
+    summary: {
+      en: "Led campus community and fundraising initiatives: coordinated 'One Mission One Sadaqah', 'One Week One Ayat', 'Himsi Peduli', mentored freshmen at Meet UP 16.0, and raised Rp 2,450,000 in 4 weeks via 'Kriuk' marketing.",
+      id: "Memimpin inisiatif sosial dan pendanaan kampus: mengkoordinasikan 'One Mission One Sadaqah', 'One Week One Ayat', 'Himsi Peduli', menjadi mentor Meet UP 16.0, serta menghimpun Rp 2.450.000 dalam 4 minggu lewat pemasaran 'Kriuk'.",
+    },
+    highlights: {
+      en: [
+        "Coordinated multi-channel religious & charity drives ('One Mission One Sadaqah', 'Ramadan Series', 'Himsi Peduli').",
+        "Marketed 'Kriuk' snack products across the Faculty of Science & Technology, generating Rp 2,450,000 in 4 weeks.",
+        "Mentored incoming Information Systems freshmen at Meet UP 16.0 in Cisarua, Bogor from opening to closing.",
+      ],
+      id: [
+        "Mengkoordinasikan program keagamaan & donasi ('One Mission One Sadaqah', 'Ramadan Series', 'Himsi Peduli').",
+        "Memasarkan produk camilan 'Kriuk' di Fakultas Sains dan Teknologi dan mengumpulkan Rp 2.450.000 dalam 4 minggu.",
+        "Membimbing mahasiswa baru Sistem Informasi pada acara Meet UP 16.0 di Cisarua, Bogor dari awal hingga penutupan.",
+      ],
+    },
+    tags: ["Fundraising Rp 2.45M", "Spiritual Division", "Freshmen Mentoring", "Event Ops"],
+    visualType: "community",
+  },
+];
+
+export const HARD_SKILLS: HardSkill[] = [
+  {
+    name: "MySQL",
+    category: "database",
+    iconKey: "mysql",
+    note: { en: "Relational queries & database management", id: "Query relasional & manajemen database" },
+  },
+  {
+    name: "KNIME Analytics",
+    category: "analytics",
+    iconKey: "knime",
+    note: { en: "Visual ETL workflows & data transformation", id: "Alur ETL visual & transformasi data" },
+  },
+  {
+    name: "Looker Studio",
+    category: "analytics",
+    iconKey: "looker",
+    note: { en: "Interactive executive & progress dashboards", id: "Dashboard interaktif & pemantauan progres" },
+  },
+  {
+    name: "Tableau",
+    category: "analytics",
+    iconKey: "tableau",
+    note: { en: "Visual analytics & data storytelling", id: "Analitik visual & penyajian insight data" },
+  },
+  {
+    name: "Microsoft Office",
+    category: "office",
+    iconKey: "office",
+    note: { en: "Excel reporting, Word docs & PowerPoint decks", id: "Pengolahan Excel, dokumen & presentasi" },
+  },
+  {
+    name: "Draw.io",
+    category: "database",
+    iconKey: "drawio",
+    note: { en: "System architecture & process flowcharts", id: "Diagram alur sistem & flowchart proses" },
+  },
+  {
+    name: "UML",
+    category: "database",
+    iconKey: "uml",
+    note: { en: "Use case, activity & class modeling", id: "Pemodelan use case, activity & class diagram" },
+  },
+  {
+    name: "Canva",
+    category: "design",
+    iconKey: "canva",
+    note: { en: "Campaign graphics, decks & visual reports", id: "Desain kampanye, presentasi & laporan visual" },
+  },
+  {
+    name: "InkScape",
+    category: "design",
+    iconKey: "inkscape",
+    note: { en: "Vector graphics & clean asset illustration", id: "Grafis vektor & ilustrasi aset visual" },
+  },
+  {
+    name: "CapCut",
+    category: "design",
+    iconKey: "capcut",
+    note: { en: "Video editing for campaigns & social content", id: "Penyuntingan video kampanye & konten" },
+  },
+];
+
+export const SOFT_SKILLS: SoftSkill[] = [
+  {
+    name: { en: "Teamwork", id: "Kerja Sama Tim" },
+    description: {
+      en: "Adept at working cooperatively in groups or independently to execute and develop crucial projects.",
+      id: "Terampil bekerja sama dalam tim maupun mandiri untuk mengeksekusi dan mengembangkan proyek penting.",
+    },
+  },
+  {
+    name: { en: "Critical Thinking", id: "Berpikir Kritis" },
+    description: {
+      en: "Able to analyze information objectively and make precise decisions for data management and administrative tasks.",
+      id: "Mampu menganalisis informasi secara objektif dan mengambil keputusan tepat untuk manajemen data & administrasi.",
+    },
+  },
+  {
+    name: { en: "Communication", id: "Komunikasi" },
+    description: {
+      en: "Capable of conveying technical and non-technical ideas effectively to teammates and stakeholders.",
+      id: "Mampu menyampaikan ide teknis maupun non-teknis secara efektif kepada rekan tim dan pemangku kepentingan.",
+    },
+  },
+  {
+    name: { en: "Time Management", id: "Manajemen Waktu" },
+    description: {
+      en: "Efficient in prioritizing workloads and sorting tasks according to importance to meet project deadlines.",
+      id: "Efisien dalam memprioritaskan beban kerja dan mengurutkan tugas sesuai urgensi guna memenuhi tenggat proyek.",
+    },
+  },
+  {
+    name: { en: "Public Speaking", id: "Public Speaking" },
+    description: {
+      en: "Confident in presenting project progress, evaluations, and data insights to diverse audiences.",
+      id: "Percaya diri mempresentasikan progres proyek, evaluasi, dan insight data di hadapan beragam audiens.",
+    },
+  },
+];
+
+export const CHANCE_CARDS: ChanceCardItem[] = [
+  {
+    id: "digiconomic-2024",
+    deck: "chance",
+    year: "2024",
+    category: { en: "COMPETITION · CHANCE", id: "KOMPETISI · CHANCE" },
+    title: {
+      en: "Top 50 — Digiconomic Fest Essay Competition 2024",
+      id: "Top 50 — Kompetisi Esai Digiconomic Fest 2024",
+    },
+    issuer: {
+      en: "Digiconomic Fest · National Essay Competition",
+      id: "Digiconomic Fest · Kompetisi Esai Nasional",
+    },
+    detail: {
+      en: "Selected among the Top 50 finalists in the Digiconomic Fest Essay Competition 2024, demonstrating analytical writing and digital economy insight.",
+      id: "Terpilih sebagai Top 50 finalis dalam Digiconomic Fest Essay Competition 2024 melalui gagasan analitis di bidang ekonomi digital.",
+    },
+    badgeText: "TOP 50 FINALIST",
+  },
+  {
+    id: "english-for-all",
+    deck: "chest",
+    year: "2017–2023",
+    category: { en: "COURSE · COMMUNITY CHEST", id: "KURSUS · COMMUNITY CHEST" },
+    title: {
+      en: "English For All — 6-Year Program (SBB to Intermediate 2)",
+      id: "English For All — Program 6 Tahun (SBB s.d. Intermediate 2)",
+    },
+    issuer: {
+      en: "English For All · Completed 2023",
+      id: "English For All · Selesai 2023",
+    },
+    detail: {
+      en: "Completed six consecutive years of structured English study from SBB level through Intermediate 2 (2017–2023).",
+      id: "Menyelesaikan enam tahun pembelajaran Bahasa Inggris terstruktur dari level SBB hingga Intermediate 2 (2017–2023).",
+    },
+    badgeText: "6 YEARS · INTERMEDIATE 2",
+  },
+  {
+    id: "english-active",
+    deck: "chest",
+    year: "2026",
+    category: { en: "LANGUAGE · COMMUNITY CHEST", id: "BAHASA · COMMUNITY CHEST" },
+    title: {
+      en: "English Proficiency — Active Communication",
+      id: "Kemampuan Bahasa Inggris — Aktif",
+    },
+    issuer: {
+      en: "Academic, Technical & Organizational Contexts",
+      id: "Konteks Akademik, Teknis & Organisasi",
+    },
+    detail: {
+      en: "Active command of English for reading technical documentation, presenting evaluations, and collaborating across teams.",
+      id: "Penguasaan Bahasa Inggris aktif untuk dokumentasi teknis, penyampaian evaluasi, dan kolaborasi lintas tim.",
+    },
+    badgeText: "ENGLISH (ACTIVE)",
+  },
+  {
+    id: "milad-fundraising-card",
+    deck: "chance",
+    year: "2025",
+    category: { en: "BANK BONUS · CHANCE", id: "BONUS BANK · CHANCE" },
+    title: {
+      en: "Collect Rp 2,450,000! Milad HIMSI Funding Milestone",
+      id: "Terima Rp 2.450.000! Pencapaian Dana Milad HIMSI",
+    },
+    issuer: {
+      en: "Milad HIMSI UIN Jakarta 2025 · Funding Staff",
+      id: "Milad HIMSI UIN Jakarta 2025 · Staff Dana Usaha",
+    },
+    detail: {
+      en: "Successfully marketed 'Kriuk' snack products across the Faculty of Science & Technology and generated Rp 2,450,000 within four weeks.",
+      id: "Berhasil memasarkan produk camilan 'Kriuk' di Fakultas Sains dan Teknologi hingga terkumpul Rp 2.450.000 dalam empat minggu.",
+    },
+    badgeText: "Rp 2.45M IN 4 WKS",
+  },
+];
+
+export const BOARD_SQUARES: BoardSquare[] = [
+  {
+    id: 0,
+    label: { en: "PASS GO", id: "LEWATI GO" },
+    sublabel: "START",
+    color: "go",
+    targetSection: "#hero",
+    fact: {
+      en: "Welcome to Bayu's Monopoly Board! Roll the dice to jump across his career deeds and milestones.",
+      id: "Selamat datang di Papan Monopoli Bayu! Kocok dadu untuk menjelajahi pengalaman & pencapaiannya.",
+    },
+  },
+  {
+    id: 1,
+    label: { en: "UIN JAKARTA", id: "UIN JAKARTA" },
+    sublabel: "IS '24–'27",
+    color: "lightblue",
+    targetSection: "#about",
+    fact: {
+      en: "Pursuing a Bachelor's degree in Information Systems at UIN Syarif Hidayatullah Jakarta (Aug 2024 – Aug 2027 Expected).",
+      id: "Menempuh pendidikan S1 Sistem Informasi di UIN Syarif Hidayatullah Jakarta (Agu 2024 – Agu 2027).",
+    },
+  },
+  {
+    id: 2,
+    label: { en: "CAREER CENTER", id: "CAREER CENTER" },
+    sublabel: "DATA SPEC",
+    color: "darkblue",
+    targetSection: "#deeds",
+    fact: {
+      en: "Staff Data Specialist: cleaned Google Forms data, reconciled Pustipanda & PDDIKTI, and built live dashboards.",
+      id: "Staff Data Specialist: membersihkan data Google Forms, rekonsiliasi Pustipanda & PDDIKTI, serta membangun dashboard real-time.",
+    },
+  },
+  {
+    id: 3,
+    label: { en: "CHANCE ?", id: "CHANCE ?" },
+    sublabel: "ESSAY TOP 50",
+    color: "chance",
+    targetSection: "#achievements",
+    fact: {
+      en: "Chance Card Drawn! Top 50 Finalist in Digiconomic Fest Essay Competition 2024.",
+      id: "Kartu Chance Terbuka! Top 50 Finalis Kompetisi Esai Digiconomic Fest 2024.",
+    },
+  },
+  {
+    id: 4,
+    label: { en: "WA BLAST OPS", id: "WA BLAST OPS" },
+    sublabel: "650+/WK",
+    color: "green",
+    targetSection: "#projects",
+    fact: {
+      en: "Boosted Tracer Study survey response rates through >650 targeted WhatsApp messages per week.",
+      id: "Meningkatkan tingkat respons Tracer Study melalui >650 pesan WhatsApp tertarget setiap minggu.",
+    },
+  },
+  {
+    id: 5,
+    label: { en: "HIMSI PERCUSSION", id: "HIMSI PERCUSSION" },
+    sublabel: "BIRO INT",
+    color: "red",
+    targetSection: "#projects",
+    fact: {
+      en: "Managed HIMSI PERCUSSION training end-to-end with speaker coordination and pre-test / post-test evaluations.",
+      id: "Mengelola program pelatihan HIMSI PERCUSSION lengkap dengan koordinasi pemateri dan evaluasi pre-test / post-test.",
+    },
+  },
+  {
+    id: 6,
+    label: { en: "CHEST", id: "DANA UMUM" },
+    sublabel: "ENGLISH 6YR",
+    color: "chest",
+    targetSection: "#achievements",
+    fact: {
+      en: "Community Chest! Studied at English For All for 6 years (SBB to Intermediate 2) — English Active.",
+      id: "Kartu Community Chest! Belajar di English For All selama 6 tahun (SBB s.d. Intermediate 2) — Bahasa Inggris Aktif.",
+    },
+  },
+  {
+    id: 7,
+    label: { en: "MILAD KRIUK", id: "MILAD KRIUK" },
+    sublabel: "Rp 2.45M",
+    color: "yellow",
+    targetSection: "#deeds",
+    fact: {
+      en: "Funding Staff for Milad HIMSI 2025: generated Rp 2,450,000 in 4 weeks across the Faculty of Science & Technology.",
+      id: "Staff Dana Usaha Milad HIMSI 2025: menghimpun Rp 2.450.000 dalam 4 minggu di Fakultas Sains dan Teknologi.",
+    },
+  },
+  {
+    id: 8,
+    label: { en: "TOOLKIT", id: "TOOLKIT" },
+    sublabel: "10 TOOLS",
+    color: "utility",
+    targetSection: "#skills",
+    fact: {
+      en: "Equipped with MySQL, KNIME Analytics, Looker Studio, Tableau, UML, Draw.io, Canva, InkScape, CapCut & MS Office.",
+      id: "Menguasai MySQL, KNIME Analytics, Looker Studio, Tableau, UML, Draw.io, Canva, InkScape, CapCut & MS Office.",
+    },
+  },
+  {
+    id: 9,
+    label: { en: "FREE PARKING", id: "FREE PARKING" },
+    sublabel: "CONNECT",
+    color: "parking",
+    targetSection: "#contact",
+    fact: {
+      en: "Free Parking! Connect directly with Bayu via Email, WhatsApp (089636394107), or LinkedIn.",
+      id: "Free Parking! Hubungi Bayu langsung lewat Email, WhatsApp (089636394107), atau LinkedIn.",
+    },
+  },
+];
