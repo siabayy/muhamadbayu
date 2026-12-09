@@ -127,26 +127,26 @@ export function AnimatedHeroDice({
     <button
       type="button"
       onClick={onClick}
-      className="group relative flex items-center justify-center gap-12 sm:gap-20 py-3 px-6 cursor-pointer focus:outline-none"
+      className="group relative flex items-center justify-center gap-12 sm:gap-24 py-2 px-6 cursor-pointer focus:outline-none"
       aria-label="Animated Monopoly Dice — click to open Board Navigator"
       title="Click to roll on the Monopoly Board!"
     >
       {/* Subtle radial glow behind dice */}
       <div
-        className="absolute inset-0 rounded-full bg-[#38bdf8]/25 blur-2xl pointer-events-none group-hover:bg-[#F6C324]/30 transition-colors"
+        className="absolute inset-0 rounded-full bg-[#38bdf8]/30 blur-2xl pointer-events-none group-hover:bg-[#F6C324]/30 transition-colors"
         aria-hidden="true"
       />
       <div className="hidden sm:block">
-        <Single3DDie variant="left" size={86} />
+        <Single3DDie variant="left" size={96} />
       </div>
       <div className="sm:hidden">
-        <Single3DDie variant="left" size={64} />
+        <Single3DDie variant="left" size={68} />
       </div>
       <div className="hidden sm:block">
-        <Single3DDie variant="right" size={92} />
+        <Single3DDie variant="right" size={102} />
       </div>
       <div className="sm:hidden">
-        <Single3DDie variant="right" size={68} />
+        <Single3DDie variant="right" size={72} />
       </div>
     </button>
   );

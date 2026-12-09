@@ -40,7 +40,6 @@ import {
   TopHatToken,
 } from "./MonopolyArtwork";
 import { AnimatedHeroDice } from "./AnimatedHeroDice";
-import { Monopoly3DBoard } from "./Monopoly3DBoard";
 import { PROPERTY_COLOR_STYLES } from "./BoardHelpers";
 import { DiceBoardModal } from "./DiceBoardModal";
 import { DetailModal, type ActiveModal } from "./DetailModal";
@@ -54,7 +53,6 @@ export function MonopolyPortfolio() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [activeHeroIdx, setActiveHeroIdx] = useState(0);
-  const [boardTilt, setBoardTilt] = useState({ rx: 57, rz: -45 });
   const [activeFilter, setActiveFilter] = useState<
     "all" | "data" | "outreach" | "leadership"
   >("all");
@@ -285,37 +283,19 @@ export function MonopolyPortfolio() {
           ============================================ */}
       <section
         id="hero"
-        onMouseMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const nx = (e.clientX - rect.left) / rect.width - 0.5;
-          const ny = (e.clientY - rect.top) / rect.height - 0.5;
-          setBoardTilt({
-            rx: 57 - ny * 6,
-            rz: -45 + nx * 8,
-          });
-        }}
-        onMouseLeave={() => setBoardTilt({ rx: 57, rz: -45 })}
         className="relative bg-[#1666B1] border-b-4 border-[#141A17] pt-7 pb-6 md:pt-9 md:pb-8 overflow-hidden"
       >
-        {/* World Map Ocean Background */}
+        {/* Static 3D Monopoly World Board Background */}
         <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
           <Image
-            src="/world-map-bg.jpg"
+            src="/hero-board-bg.jpg"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[50%_38%] scale-[1.06]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0c3a6e]/25 via-transparent to-[#0b2f5c]/55" />
-        </div>
-
-        {/* True 3D Isometric Monopoly Board Field */}
-        <div
-          className="absolute inset-x-0 top-10 sm:top-6 md:top-2 h-[380px] sm:h-[480px] md:h-[540px] flex items-center justify-center pointer-events-none z-[1]"
-          aria-hidden="true"
-        >
-          <Monopoly3DBoard tilt={boardTilt} />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0c3a6e]/20 via-transparent to-[#0b2f5c]/55" />
         </div>
 
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 relative z-10 flex flex-col justify-between">
