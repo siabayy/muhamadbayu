@@ -17,8 +17,6 @@ import {
   MessageCircle,
   Sparkles,
   Users,
-  Volume2,
-  VolumeX,
   Wrench,
   X,
 } from "lucide-react";
@@ -44,11 +42,9 @@ import {
 import { PROPERTY_COLOR_STYLES } from "./BoardHelpers";
 import { DiceBoardModal } from "./DiceBoardModal";
 import { DetailModal, type ActiveModal } from "./DetailModal";
-import { playCashChime, playClickSound } from "@/lib/sound";
 
 export function MonopolyPortfolio() {
   const [lang, setLang] = useState<Lang>("en");
-  const [soundEnabled, setSoundEnabled] = useState(true);
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [preloaderPct, setPreloaderPct] = useState(18);
   const [scrollPct, setScrollPct] = useState(0);
@@ -101,11 +97,9 @@ export function MonopolyPortfolio() {
   const handleHeroKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      playClickSound(soundEnabled);
       setActiveHeroIdx((prev) => (prev + 1) % HERO_MENU_ITEMS.length);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      playClickSound(soundEnabled);
       setActiveHeroIdx(
         (prev) => (prev - 1 + HERO_MENU_ITEMS.length) % HERO_MENU_ITEMS.length
       );
@@ -113,7 +107,6 @@ export function MonopolyPortfolio() {
       const targetHref = HERO_MENU_ITEMS[activeHeroIdx].href;
       const el = document.querySelector(targetHref);
       if (el) {
-        playCashChime(soundEnabled);
         el.scrollIntoView({ behavior: "smooth" });
       }
     }
@@ -126,7 +119,6 @@ export function MonopolyPortfolio() {
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    playCashChime(soundEnabled);
     const subject = encodeURIComponent(
       `[Monopoly Portfolio] Message from ${contactName}`
     );
@@ -192,7 +184,6 @@ export function MonopolyPortfolio() {
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <a
             href="#hero"
-            onClick={() => playClickSound(soundEnabled)}
             className="flex items-center gap-2.5 group shrink-0"
           >
             <span className="w-9 h-9 bg-[#D92B2B] text-[#FFFDF7] border-2 border-[#141A17] shadow-[2px_2px_0_#141A17] flex items-center justify-center font-display font-bold text-lg group-hover:bg-[#F6C324] group-hover:text-[#141A17] transition-colors">
@@ -208,7 +199,6 @@ export function MonopolyPortfolio() {
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => playClickSound(soundEnabled)}
                 className="font-display font-bold uppercase text-sm tracking-wide text-[#141A17] hover:text-[#D92B2B] transition-colors"
               >
                 {item.label}
@@ -221,7 +211,6 @@ export function MonopolyPortfolio() {
             <button
               type="button"
               onClick={() => {
-                playClickSound(soundEnabled);
                 setLang((prev) => (prev === "en" ? "id" : "en"));
               }}
               className="px-2.5 py-1.5 bg-[#FFFDF7] border-2 border-[#141A17] shadow-[2px_2px_0_#141A17] font-mono-code text-xs font-bold cursor-pointer hover:bg-[#F6C324]"
@@ -241,29 +230,10 @@ export function MonopolyPortfolio() {
               </span>
             </button>
 
-            {/* Sound Toggle */}
-            <button
-              type="button"
-              onClick={() => setSoundEnabled((prev) => !prev)}
-              className="px-2.5 py-1.5 bg-[#FFFDF7] border-2 border-[#141A17] shadow-[2px_2px_0_#141A17] flex items-center gap-1.5 font-mono-code text-xs font-bold cursor-pointer hover:bg-[#CBE6D4]"
-              aria-label="Toggle sound effects"
-              title="Toggle board game SFX"
-            >
-              {soundEnabled ? (
-                <Volume2 className="w-3.5 h-3.5 text-[#1D8A4E]" />
-              ) : (
-                <VolumeX className="w-3.5 h-3.5 text-[#D92B2B]" />
-              )}
-              <span className="hidden sm:inline">
-                {soundEnabled ? "SFX" : "MUTE"}
-              </span>
-            </button>
-
             {/* Primary CTA: Roll Dice */}
             <button
               type="button"
               onClick={() => {
-                playCashChime(soundEnabled);
                 setDiceModalOpen(true);
               }}
               className="mono-btn bg-[#F6C324] text-[#141A17] px-3 sm:px-4 py-1.5 text-xs sm:text-sm"
@@ -296,7 +266,6 @@ export function MonopolyPortfolio() {
                 key={item.href}
                 href={item.href}
                 onClick={() => {
-                  playClickSound(soundEnabled);
                   setMobileMenuOpen(false);
                 }}
                 className="px-3 py-2 bg-[#FFFDF7] border-2 border-[#141A17] font-display font-bold uppercase text-sm text-center"
@@ -397,11 +366,9 @@ export function MonopolyPortfolio() {
                         href={item.href}
                         onMouseEnter={() => {
                           if (activeHeroIdx !== idx) {
-                            playClickSound(soundEnabled);
                             setActiveHeroIdx(idx);
                           }
                         }}
-                        onClick={() => playCashChime(soundEnabled)}
                         className={`flex items-center justify-between gap-3 px-3.5 py-2.5 border-2 transition-all ${
                           isActive
                             ? "bg-[#F6C324] text-[#141A17] border-[#FFFDF7] translate-x-1 shadow-[3px_3px_0_#141A17]"
@@ -445,7 +412,6 @@ export function MonopolyPortfolio() {
                   <button
                     type="button"
                     onClick={() => {
-                      playCashChime(soundEnabled);
                       setDiceModalOpen(true);
                     }}
                     className="mono-btn bg-[#D92B2B] text-[#FFFDF7] px-4 py-2 text-xs sm:text-sm"
@@ -758,7 +724,6 @@ export function MonopolyPortfolio() {
                       <button
                         type="button"
                         onClick={() => {
-                          playCashChime(soundEnabled);
                           setActiveModal({ type: "work" });
                         }}
                         className="mono-btn bg-[#141A17] text-[#FFFDF7] px-4 py-2 text-xs"
@@ -870,7 +835,6 @@ export function MonopolyPortfolio() {
                   <button
                     type="button"
                     onClick={() => {
-                      playCashChime(soundEnabled);
                       setActiveModal({ type: "org" });
                     }}
                     className="mono-btn bg-[#F6C324] text-[#141A17] px-4 py-2.5 text-xs w-full"
@@ -940,7 +904,6 @@ export function MonopolyPortfolio() {
                           key={s.name.en}
                           type="button"
                           onClick={() => {
-                            playClickSound(soundEnabled);
                             setSelectedSoftSkill(idx);
                           }}
                           className={`font-mono-code text-xs font-bold px-3 py-1.5 border-2 border-[#141A17] cursor-pointer transition-all ${
@@ -1018,7 +981,6 @@ export function MonopolyPortfolio() {
                   key={tab.id}
                   type="button"
                   onClick={() => {
-                    playClickSound(soundEnabled);
                     setActiveFilter(tab.id);
                   }}
                   className={`font-mono-code text-xs font-bold px-3.5 py-2 border-2 border-[#141A17] cursor-pointer transition-all ${
@@ -1094,7 +1056,6 @@ export function MonopolyPortfolio() {
                     <button
                       type="button"
                       onClick={() => {
-                        playCashChime(soundEnabled);
                         setActiveModal({ type: "project", project });
                       }}
                       className="mono-btn bg-[#F6C324] text-[#141A17] px-4 py-2 text-xs"
@@ -1149,7 +1110,6 @@ export function MonopolyPortfolio() {
                   key={card.id}
                   type="button"
                   onClick={() => {
-                    playCashChime(soundEnabled);
                     setActiveModal({ type: "chance", card });
                   }}
                   className={`deed-card text-left flex flex-col justify-between overflow-hidden cursor-pointer ${
@@ -1214,7 +1174,6 @@ export function MonopolyPortfolio() {
             <button
               type="button"
               onClick={() => {
-                playCashChime(soundEnabled);
                 setDiceModalOpen(true);
               }}
               className="mono-btn bg-[#F6C324] text-[#141A17] px-6 py-3 text-sm shrink-0"
@@ -1419,7 +1378,6 @@ export function MonopolyPortfolio() {
         <button
           type="button"
           onClick={() => {
-            playClickSound(soundEnabled);
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           className="fixed bottom-5 right-5 z-40 mono-btn bg-[#F6C324] text-[#141A17] w-11 h-11"
@@ -1435,7 +1393,6 @@ export function MonopolyPortfolio() {
         isOpen={diceModalOpen}
         onClose={() => setDiceModalOpen(false)}
         lang={lang}
-        soundEnabled={soundEnabled}
         position={boardPosition}
         setPosition={setBoardPosition}
       />

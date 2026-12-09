@@ -5,13 +5,11 @@ import { X, Dices, ArrowRight } from "lucide-react";
 import { BOARD_SQUARES, type Lang } from "@/data/portfolio";
 import { DieFace, TopHatToken } from "./MonopolyArtwork";
 import { PROPERTY_COLOR_STYLES } from "./BoardHelpers";
-import { playCashChime, playDiceRollSound } from "@/lib/sound";
 
 interface DiceBoardModalProps {
   isOpen: boolean;
   onClose: () => void;
   lang: Lang;
-  soundEnabled: boolean;
   position: number;
   setPosition: React.Dispatch<React.SetStateAction<number>>;
 }
@@ -20,7 +18,6 @@ export function DiceBoardModal({
   isOpen,
   onClose,
   lang,
-  soundEnabled,
   position,
   setPosition,
 }: DiceBoardModalProps) {
@@ -34,7 +31,6 @@ export function DiceBoardModal({
   const handleRoll = () => {
     if (rolling) return;
     setRolling(true);
-    playDiceRollSound(soundEnabled);
 
     let ticks = 0;
     const interval = setInterval(() => {
@@ -50,7 +46,6 @@ export function DiceBoardModal({
         setDice([d1, d2]);
         setPosition((prev) => (prev + d1 + d2) % BOARD_SQUARES.length);
         setRolling(false);
-        playCashChime(soundEnabled);
       }
     }, 65);
   };
