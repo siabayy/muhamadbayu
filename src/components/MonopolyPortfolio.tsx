@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUp,
@@ -39,6 +40,7 @@ import {
   ToolIcon,
   TopHatToken,
 } from "./MonopolyArtwork";
+import { AnimatedHeroDice } from "./AnimatedHeroDice";
 import { PROPERTY_COLOR_STYLES } from "./BoardHelpers";
 import { DiceBoardModal } from "./DiceBoardModal";
 import { DetailModal, type ActiveModal } from "./DetailModal";
@@ -130,15 +132,15 @@ export function MonopolyPortfolio() {
   };
 
   const navItems = [
-    { href: "#about", label: lang === "en" ? "Bank & Bio" : "Profil" },
-    { href: "#deeds", label: lang === "en" ? "Title Deeds" : "Pengalaman" },
-    { href: "#skills", label: lang === "en" ? "Toolkit" : "Keahlian" },
-    { href: "#projects", label: lang === "en" ? "Properties" : "Properti" },
+    { href: "#about", label: lang === "en" ? "BIO" : "PROFIL" },
+    { href: "#projects", label: lang === "en" ? "PROJECTS" : "PROYEK" },
+    { href: "#skills", label: lang === "en" ? "SKILLS" : "KEAHLIAN" },
+    { href: "#deeds", label: lang === "en" ? "EXPERIENCE" : "PENGALAMAN" },
     {
       href: "#achievements",
-      label: lang === "en" ? "Chance Cards" : "Pencapaian",
+      label: lang === "en" ? "CHANCE CARDS" : "PENCAPAIAN",
     },
-    { href: "#contact", label: lang === "en" ? "Free Parking" : "Kontak" },
+    { href: "#contact", label: lang === "en" ? "CONTACT" : "KONTAK" },
   ];
 
   return (
@@ -278,53 +280,31 @@ export function MonopolyPortfolio() {
       </header>
 
       {/* ============================================
-          HERO: MONOPOLY GAME BOARD CENTER STAGE
+          HERO: MONOPOLY WORLD BOARD & ANIMATED DICE
           ============================================ */}
       <section
         id="hero"
-        className="relative bg-[#CBE6D4] border-b-4 border-[#141A17] py-10 md:py-14 overflow-hidden"
+        className="relative bg-[#1666B1] border-b-4 border-[#141A17] pt-7 pb-6 md:pt-9 md:pb-8 overflow-hidden"
       >
-        {/* Subtle Monopoly Board Perimeter Corners */}
-        <div className="hidden xl:flex absolute top-5 left-5 w-24 h-24 bg-[#FFFDF7] border-3 border-[#141A17] shadow-[4px_4px_0_#141A17] flex-col items-center justify-center -rotate-6 pointer-events-none">
-          <span className="font-mono-code text-[10px] font-bold text-[#435249]">
-            COLLECT
-          </span>
-          <span className="font-display text-3xl font-bold text-[#D92B2B]">
-            GO ➔
-          </span>
-        </div>
-        <div className="hidden xl:flex absolute top-5 right-5 w-24 h-24 bg-[#FFF3C4] border-3 border-[#141A17] shadow-[4px_4px_0_#141A17] flex-col items-center justify-center rotate-6 pointer-events-none">
-          <span className="font-display text-3xl font-bold text-[#F37C22]">
-            ?
-          </span>
-          <span className="font-mono-code text-[10px] font-bold text-[#141A17]">
-            CHANCE
-          </span>
-        </div>
-        <div className="hidden xl:flex absolute bottom-5 left-5 w-24 h-24 bg-[#E6F2FC] border-3 border-[#141A17] shadow-[4px_4px_0_#141A17] flex-col items-center justify-center rotate-3 pointer-events-none">
-          <span className="font-display text-2xl font-bold text-[#1C7ED6]">
-            ★
-          </span>
-          <span className="font-mono-code text-[9px] font-bold text-[#141A17] text-center leading-tight">
-            COMMUNITY
-            <br />
-            CHEST
-          </span>
-        </div>
-        <div className="hidden xl:flex absolute bottom-5 right-5 w-24 h-24 bg-[#FFFDF7] border-3 border-[#141A17] shadow-[4px_4px_0_#141A17] flex-col items-center justify-center -rotate-3 pointer-events-none">
-          <span className="font-display text-sm font-bold text-[#1D8A4E]">
-            FREE
-          </span>
-          <span className="font-display text-sm font-bold text-[#141A17]">
-            PARKING
-          </span>
+        {/* World Map + Isometric Monopoly Board Background */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+          <Image
+            src="/hero-board-bg.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          {/* Subtle top & bottom gradient scrims so typography pops cleanly */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0c3a6e]/25 via-transparent to-[#0b2f5c]/55" />
         </div>
 
-        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 relative z-10 space-y-8">
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 relative z-10 flex flex-col justify-between">
           {/* Classic Red Monopoly Title Banner */}
-          <div className="text-center space-y-3">
-            <div className="inline-block bg-[#D92B2B] border-4 border-[#141A17] shadow-[8px_8px_0_#141A17] px-6 sm:px-10 py-3 sm:py-4 -rotate-1">
-              <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-[#FFFDF7] uppercase tracking-wider drop-shadow-[3px_3px_0_#141A17]">
+          <div className="text-center space-y-2.5">
+            <div className="inline-block bg-[#D92B2B] border-4 border-[#141A17] shadow-[7px_7px_0_#141A17] px-6 sm:px-11 py-2.5 sm:py-3.5 -rotate-1">
+              <h1 className="font-display text-3xl sm:text-5xl md:text-[54px] font-bold text-[#FFFDF7] uppercase tracking-wider drop-shadow-[3px_3px_0_#141A17] leading-none">
                 {PROFILE.name}
               </h1>
             </div>
@@ -335,17 +315,22 @@ export function MonopolyPortfolio() {
             </div>
           </div>
 
+          {/* Continuously Looping 3D Animated Dice in Board Center */}
+          <div className="my-4 sm:my-6 flex justify-center">
+            <AnimatedHeroDice onClick={() => setDiceModalOpen(true)} />
+          </div>
+
           {/* Two-Column Board Console (Menu + Framed Token Portrait) */}
-          <div className="grid lg:grid-cols-[1.35fr_0.9fr] gap-6 items-stretch">
+          <div className="grid lg:grid-cols-[1.32fr_0.92fr] gap-5 items-stretch">
             {/* Left: Interactive Monopoly Command Menu */}
             <div
-              className="bg-[#14241C] text-[#FFFDF7] border-4 border-[#141A17] shadow-[8px_8px_0_#141A17] p-5 flex flex-col justify-between focus:outline-none"
+              className="bg-[#0e1a14]/95 backdrop-blur-xs text-[#FFFDF7] border-4 border-[#141A17] shadow-[8px_8px_0_#141A17] p-4 sm:p-5 flex flex-col justify-between focus:outline-none"
               tabIndex={0}
               onKeyDown={handleHeroKeyDown}
               aria-label="Portfolio Board Navigation Menu"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-[#2A4738]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-[#2A4738]">
                   <span className="font-mono-code text-xs font-bold text-[#F6C324]">
                     &gt;{" "}
                     {lang === "en"
@@ -357,7 +342,7 @@ export function MonopolyPortfolio() {
                   </span>
                 </div>
 
-                <div className="py-3 space-y-2">
+                <div className="py-2.5 space-y-2">
                   {HERO_MENU_ITEMS.map((item, idx) => {
                     const isActive = idx === activeHeroIdx;
                     return (
@@ -369,10 +354,10 @@ export function MonopolyPortfolio() {
                             setActiveHeroIdx(idx);
                           }
                         }}
-                        className={`flex items-center justify-between gap-3 px-3.5 py-2.5 border-2 transition-all ${
+                        className={`flex items-center justify-between gap-3 px-3.5 py-2 border-2 transition-all ${
                           isActive
                             ? "bg-[#F6C324] text-[#141A17] border-[#FFFDF7] translate-x-1 shadow-[3px_3px_0_#141A17]"
-                            : "bg-[#1C3328] text-[#FFFDF7] border-[#2D4D3D] hover:border-[#F6C324]"
+                            : "bg-[#192c22] text-[#FFFDF7] border-[#2D4D3D] hover:border-[#F6C324]"
                         }`}
                       >
                         <span className="flex items-center gap-2.5 font-display text-base sm:text-lg font-bold uppercase">
@@ -389,7 +374,7 @@ export function MonopolyPortfolio() {
                           className={`font-mono-code text-[10px] font-bold px-2 py-0.5 border ${
                             isActive
                               ? "bg-[#141A17] text-[#F6C324] border-[#141A17]"
-                              : "bg-[#14241C] text-[#CBE6D4] border-[#2D4D3D]"
+                              : "bg-[#122019] text-[#CBE6D4] border-[#2D4D3D]"
                           }`}
                         >
                           {item.tag[lang]}
@@ -401,8 +386,8 @@ export function MonopolyPortfolio() {
               </div>
 
               {/* Info Preview + Quick Dice Trigger */}
-              <div className="space-y-3 pt-2 border-t-2 border-[#2A4738]">
-                <div className="bg-[#0d1812] border-2 border-[#2D4D3D] px-3 py-2.5 font-mono-code text-xs text-[#CBE6D4] flex items-start gap-2">
+              <div className="space-y-2.5 pt-2 border-t-2 border-[#2A4738]">
+                <div className="bg-[#09120e] border-2 border-[#2D4D3D] px-3 py-2 font-mono-code text-xs text-[#CBE6D4] flex items-start gap-2">
                   <span className="text-[#F6C324] font-bold shrink-0">
                     BANK&gt;
                   </span>
@@ -414,7 +399,7 @@ export function MonopolyPortfolio() {
                     onClick={() => {
                       setDiceModalOpen(true);
                     }}
-                    className="mono-btn bg-[#D92B2B] text-[#FFFDF7] px-4 py-2 text-xs sm:text-sm"
+                    className="mono-btn bg-[#D92B2B] text-[#FFFDF7] px-4 py-1.5 text-xs sm:text-sm"
                   >
                     <Dices className="w-4 h-4" />
                     {lang === "en"
@@ -442,7 +427,7 @@ export function MonopolyPortfolio() {
                 </span>
               </div>
 
-              <div className="my-3 border-3 border-[#141A17] bg-[#CBE6D4] overflow-hidden aspect-[4/4.1] max-h-[260px] mx-auto w-full">
+              <div className="my-2.5 border-3 border-[#141A17] bg-[#CBE6D4] overflow-hidden aspect-[4/3.8] max-h-[245px] mx-auto w-full">
                 <BankerPortrait className="w-full h-full object-contain" />
               </div>
 
@@ -463,9 +448,9 @@ export function MonopolyPortfolio() {
           </div>
 
           {/* Hero Bottom Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 font-mono-code text-xs font-bold text-[#141A17]/80">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-5 font-mono-code text-xs font-bold text-[#E2F2FF] drop-shadow-[1px_1px_0_#0b2b4e]">
             <span>© 2026 {PROFILE.name.toUpperCase()}</span>
-            <span>{PROFILE.location.toUpperCase()} · MONOPOLY EDITION</span>
+            <span>SOUTH TANGERANG / JAKARTA</span>
           </div>
         </div>
       </section>

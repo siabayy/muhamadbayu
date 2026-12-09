@@ -122,8 +122,8 @@ export const PROFILE = {
   shortName: "BAYU",
   monopolyTitle: "BAYU TYCOON",
   role: {
-    en: "Information Systems · Data Specialist & Leader",
-    id: "Sistem Informasi · Spesialis Data & Pemimpin",
+    en: "Information Systems · Data Analyst",
+    id: "Sistem Informasi · Analis Data",
   },
   location: "South Tangerang / Jakarta, ID",
   email: "mbayuk0108@gmail.com",
@@ -171,8 +171,8 @@ export const HERO_MENU_ITEMS = [
     id: "projects",
     href: "#projects",
     label: {
-      en: "Property Portfolio & Initiatives",
-      id: "Portofolio Properti & Inisiatif",
+      en: "Property Portfolio",
+      id: "Portofolio Properti",
     },
     tag: { en: "PROPERTIES", id: "PROPERTI" },
     preview: {
@@ -184,10 +184,10 @@ export const HERO_MENU_ITEMS = [
     id: "deeds",
     href: "#deeds",
     label: {
-      en: "Title Deeds: Experience & Toolkit",
-      id: "Sertifikat Properti: Pengalaman & Skill",
+      en: "Experience",
+      id: "Pengalaman",
     },
-    tag: { en: "DEEDS", id: "KARTU DEED" },
+    tag: { en: "EXPERIENCE", id: "PENGALAMAN" },
     preview: {
       en: "Review Career Center UIN Jakarta data specialist work, 7 organizational roles, education, and 10+ analytics tools.",
       id: "Telusuri pengalaman Staff Data Specialist Career Center UIN Jakarta, 7 peran organisasi, pendidikan & toolkit.",
