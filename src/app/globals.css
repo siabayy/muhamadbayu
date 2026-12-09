@@ -281,3 +281,32 @@
   }
 }
 
+/* ==========================================
+   TRUE 3D ISOMETRIC MONOPOLY BOARD FIELD
+   ========================================== */
+.board-3d-stage {
+  perspective: 1180px;
+  transform-style: preserve-3d;
+}
+
+.board-3d-plane {
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board-3d-float {
+  transform-style: preserve-3d;
+  animation: boardFloat3D 6s ease-in-out infinite;
+}
+
+@keyframes boardFloat3D {
+  0%,
+  100% {
+    transform: translateZ(0px);
+  }
+  50% {
+    transform: translateZ(10px);
+  }
+}
+
+

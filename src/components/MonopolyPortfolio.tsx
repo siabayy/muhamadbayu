@@ -16,7 +16,6 @@ import {
   MapPin,
   Menu,
   MessageCircle,
-  Sparkles,
   Users,
   Wrench,
   X,
@@ -41,6 +40,7 @@ import {
   TopHatToken,
 } from "./MonopolyArtwork";
 import { AnimatedHeroDice } from "./AnimatedHeroDice";
+import { Monopoly3DBoard } from "./Monopoly3DBoard";
 import { PROPERTY_COLOR_STYLES } from "./BoardHelpers";
 import { DiceBoardModal } from "./DiceBoardModal";
 import { DetailModal, type ActiveModal } from "./DetailModal";
@@ -54,6 +54,7 @@ export function MonopolyPortfolio() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [activeHeroIdx, setActiveHeroIdx] = useState(0);
+  const [boardTilt, setBoardTilt] = useState({ rx: 57, rz: -45 });
   const [activeFilter, setActiveFilter] = useState<
     "all" | "data" | "outreach" | "leadership"
   >("all");
@@ -284,20 +285,37 @@ export function MonopolyPortfolio() {
           ============================================ */}
       <section
         id="hero"
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          setBoardTilt({
+            rx: 57 - ny * 6,
+            rz: -45 + nx * 8,
+          });
+        }}
+        onMouseLeave={() => setBoardTilt({ rx: 57, rz: -45 })}
         className="relative bg-[#1666B1] border-b-4 border-[#141A17] pt-7 pb-6 md:pt-9 md:pb-8 overflow-hidden"
       >
-        {/* World Map + Isometric Monopoly Board Background */}
+        {/* World Map Ocean Background */}
         <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
           <Image
-            src="/hero-board-bg.jpg"
+            src="/world-map-bg.jpg"
             alt=""
             fill
             priority
             sizes="100vw"
             className="object-cover object-center"
           />
-          {/* Subtle top & bottom gradient scrims so typography pops cleanly */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#0c3a6e]/25 via-transparent to-[#0b2f5c]/55" />
+        </div>
+
+        {/* True 3D Isometric Monopoly Board Field */}
+        <div
+          className="absolute inset-x-0 top-10 sm:top-6 md:top-2 h-[380px] sm:h-[480px] md:h-[540px] flex items-center justify-center pointer-events-none z-[1]"
+          aria-hidden="true"
+        >
+          <Monopoly3DBoard tilt={boardTilt} />
         </div>
 
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 relative z-10 flex flex-col justify-between">
@@ -316,7 +334,7 @@ export function MonopolyPortfolio() {
           </div>
 
           {/* Continuously Looping 3D Animated Dice in Board Center */}
-          <div className="my-4 sm:my-6 flex justify-center">
+          <div className="my-5 sm:my-7 flex justify-center">
             <AnimatedHeroDice onClick={() => setDiceModalOpen(true)} />
           </div>
 
@@ -542,18 +560,6 @@ export function MonopolyPortfolio() {
                     <span className="flex items-center gap-2.5">
                       <LinkedInIcon className="w-4 h-4 text-[#15489C]" />
                       LinkedIn Profile
-                    </span>
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={PROFILE.canvaUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between px-3.5 py-2.5 bg-[#FFFDF7] border-2 border-[#141A17] shadow-[3px_3px_0_#141A17] hover:bg-[#FFF3C4] transition-colors font-semibold text-sm"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Sparkles className="w-4 h-4 text-[#F37C22]" />
-                      Canva Site Portfolio
                     </span>
                     <ExternalLink className="w-4 h-4" />
                   </a>
@@ -1229,18 +1235,6 @@ export function MonopolyPortfolio() {
                 <span className="flex items-center gap-3 font-semibold">
                   <LinkedInIcon className="w-5 h-5 text-[#7AD0F5]" />
                   linkedin.com/in/muhamad-bayu-khayatullah
-                </span>
-                <ExternalLink className="w-4 h-4 text-[#F6C324]" />
-              </a>
-              <a
-                href={PROFILE.canvaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between px-4 py-3 bg-[#1C3328] border-2 border-[#2D4D3D] hover:border-[#F6C324] transition-colors"
-              >
-                <span className="flex items-center gap-3 font-semibold">
-                  <Sparkles className="w-5 h-5 text-[#F37C22]" />
-                  muhamadbayu.my.canva.site
                 </span>
                 <ExternalLink className="w-4 h-4 text-[#F6C324]" />
               </a>

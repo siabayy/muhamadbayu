@@ -130,7 +130,6 @@ export const PROFILE = {
   phone: "089636394107",
   whatsappUrl: "https://wa.me/6289636394107",
   linkedinUrl: "https://www.linkedin.com/in/muhamad-bayu-khayatullah",
-  canvaUrl: "https://muhamadbayu.my.canva.site/",
   bio: {
     en: [
       "I am an Information Systems undergraduate at UIN Syarif Hidayatullah Jakarta with a strong passion for data management, administration, and networking, driven by the courage to keep learning both on and off campus.",
@@ -215,8 +214,8 @@ export const HERO_MENU_ITEMS = [
     },
     tag: { en: "CONNECT", id: "KONTAK" },
     preview: {
-      en: "Connect via Email, WhatsApp (089636394107), LinkedIn, Canva portfolio, or send a direct message.",
-      id: "Terhubung lewat Email, WhatsApp (089636394107), LinkedIn, portofolio Canva, atau kirim pesan langsung.",
+      en: "Connect via Email, WhatsApp (089636394107), LinkedIn, or send a direct message.",
+      id: "Terhubung lewat Email, WhatsApp (089636394107), LinkedIn, atau kirim pesan langsung.",
     },
   },
 ];
