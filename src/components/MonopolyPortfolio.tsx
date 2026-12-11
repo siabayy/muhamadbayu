@@ -419,15 +419,15 @@ export function MonopolyPortfolio() {
                 </span>
               </div>
 
-              {/* Cutout Portrait Frame (Zoomed-In & Crisp) with Floating Monopoly Props */}
-              <div className="relative mx-auto w-full max-w-[340px] h-[278px] sm:h-[290px] -mt-3 -mb-1 flex items-end justify-center">
-                {/* Inner Frosted Mint Card Behind Cutout */}
+              {/* Cutout Portrait Frame Attached Flush to Bottom Name Layer */}
+              <div className="relative mx-auto w-full max-w-[340px] h-[284px] sm:h-[296px] -mt-2 mb-0 flex items-end justify-center">
+                {/* Inner Frosted Mint Card Sitting Flush Against Name Bar */}
                 <div
-                  className="absolute inset-x-10 top-6 bottom-2 rounded-2xl bg-[#DDF0E8]/75 border border-white/90 shadow-inner overflow-hidden"
+                  className="absolute inset-x-10 top-6 bottom-0 rounded-t-2xl bg-[#DDF0E8]/80 backdrop-blur-sm border-x-2 border-t-2 border-white/95 shadow-[inset_0_2px_10px_rgba(255,255,255,0.7)] overflow-hidden"
                   aria-hidden="true"
                 />
                 <HeroMonopolyPropsBackdrop />
-                <div className="relative z-10 w-[86%] h-full">
+                <div className="relative z-20 w-[88%] h-full translate-y-2.5">
                   <Image
                     src="/bayu-hero-cutout.png"
                     alt="Muhamad Bayu Khayatullah"
@@ -439,8 +439,8 @@ export function MonopolyPortfolio() {
                 </div>
               </div>
 
-              {/* Bottom Identity Bar */}
-              <div className="relative z-20 bg-white/82 backdrop-blur-md border border-white/95 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-xs">
+              {/* Bottom Identity Bar (Attached Flush Beneath Photo & Inner Mint Layer) */}
+              <div className="relative z-10 bg-white/80 backdrop-blur-md border border-white/95 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_6px_18px_rgba(12,35,64,0.12),inset_0_1px_1px_rgba(255,255,255,0.95)]">
                 <div>
                   <div className="font-display text-lg font-bold uppercase leading-tight text-[#141A17]">
                     {PROFILE.name}
@@ -449,7 +449,7 @@ export function MonopolyPortfolio() {
                     UIN SYARIF HIDAYATULLAH JAKARTA
                   </div>
                 </div>
-                <span className="font-mono-code text-[10px] font-bold px-2.5 py-1 rounded-lg bg-[#F6C324] border border-white/80 text-[#141A17] shrink-0 shadow-xs">
+                <span className="si-glass-badge font-mono-code text-[11px] font-extrabold px-3 py-1.5 rounded-xl text-[#141A17] shrink-0">
                   SI &apos;24
                 </span>
               </div>

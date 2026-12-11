@@ -442,55 +442,76 @@ export function InstagramIcon({ className = "w-4 h-4" }: { className?: string })
 export function HeroMonopolyPropsBackdrop() {
   return (
     <svg
-      viewBox="0 0 320 240"
+      viewBox="0 0 320 250"
       fill="none"
-      className="absolute inset-0 w-full h-full pointer-events-none select-none"
+      className="absolute inset-0 w-full h-full pointer-events-none select-none z-10"
       aria-hidden="true"
     >
+      {/* Subtle Dashed Circular Frame Behind Subject */}
+      <circle
+        cx="160"
+        cy="132"
+        r="74"
+        stroke="#64748B"
+        strokeWidth="1.8"
+        strokeDasharray="6 6"
+        strokeOpacity="0.38"
+      />
+
       {/* $100 Green Banknote (Top Left) */}
-      <g transform="translate(26, 60) rotate(-14)">
-        <rect width="50" height="25" rx="4" fill="#8CD7A8" stroke="#141A17" strokeWidth="1.8" />
-        <text x="25" y="16" textAnchor="middle" fill="#141A17" fontSize="10.5" fontWeight="800" fontFamily="monospace">
+      <g transform="translate(38, 66) rotate(-14)">
+        <rect width="48" height="23" rx="3.5" fill="#74C69D" stroke="#2D6A4F" strokeWidth="1.4" />
+        <rect x="3" y="3" width="42" height="17" rx="2" fill="none" stroke="#D8F3DC" strokeWidth="0.9" />
+        <text x="24" y="15" textAnchor="middle" fill="#1B4332" fontSize="10" fontWeight="800" fontFamily="monospace">
           $100
         </text>
       </g>
 
-      {/* $200 Gold Banknote (Top Right) */}
-      <g transform="translate(238, 66) rotate(14)">
-        <rect width="50" height="25" rx="4" fill="#F6C324" stroke="#141A17" strokeWidth="1.8" />
-        <text x="25" y="16" textAnchor="middle" fill="#141A17" fontSize="10.5" fontWeight="800" fontFamily="monospace">
-          $200
+      {/* 120K Gold Banknote (Top Right) */}
+      <g transform="translate(232, 68) rotate(12)">
+        <rect width="48" height="23" rx="3.5" fill="#FBBF24" stroke="#B45309" strokeWidth="1.4" />
+        <rect x="3" y="3" width="42" height="17" rx="2" fill="none" stroke="#FEF3C7" strokeWidth="0.9" />
+        <text x="24" y="15" textAnchor="middle" fill="#78350F" fontSize="10" fontWeight="800" fontFamily="monospace">
+          120K
         </text>
       </g>
 
-      {/* Black Top Hat Token (Middle Left) */}
-      <g transform="translate(18, 114) rotate(-12)">
-        <ellipse cx="22" cy="34" rx="18" ry="4.5" fill="#141A17" />
-        <path d="M11 32L14 9H30L33 32H11Z" fill="#232B27" stroke="#141A17" strokeWidth="2" />
-        <rect x="12" y="24" width="20" height="4.5" fill="#D92B2B" />
-        <rect x="6" y="30" width="32" height="4.5" rx="2.2" fill="#141A17" />
+      {/* Sleek 3D Black Top Hat Overlapping Left Edge */}
+      <g transform="translate(14, 114) rotate(-14)">
+        <ellipse cx="24" cy="36" rx="21" ry="6" fill="#1E293B" stroke="#0F172A" strokeWidth="1.4" />
+        <path d="M11 33L14 8H34L37 33H11Z" fill="#334155" stroke="#0F172A" strokeWidth="1.5" />
+        <path d="M12.5 25H35.5L36 29H12L12.5 25Z" fill="#1E293B" />
+        <path d="M16 11H21V24H16V11Z" fill="#FFFFFF" opacity="0.16" />
       </g>
 
       {/* Green Monopoly House (Bottom Left) */}
-      <g transform="translate(36, 174) rotate(-8)">
-        <path d="M16 2L30 13H2L16 2Z" fill="#16A34A" stroke="#141A17" strokeWidth="1.8" strokeLinejoin="round" />
-        <rect x="5" y="13" width="22" height="17" fill="#22C55E" stroke="#141A17" strokeWidth="1.8" />
-        <rect x="12" y="19" width="7" height="11" fill="#FFFDF7" stroke="#141A17" strokeWidth="1.4" />
+      <g transform="translate(36, 178) rotate(-8)">
+        <path d="M16 2L30 13H2L16 2Z" fill="#15803D" stroke="#0F172A" strokeWidth="1.5" strokeLinejoin="round" />
+        <rect x="5" y="13" width="22" height="17" fill="#16A34A" stroke="#0F172A" strokeWidth="1.5" />
+        <rect x="12" y="19" width="7" height="11" fill="#ECFDF5" stroke="#0F172A" strokeWidth="1.2" />
       </g>
 
-      {/* Red Monopoly Hotel (Middle Right) */}
-      <g transform="translate(248, 128) rotate(8)">
-        <path d="M18 2L34 13H2L18 2Z" fill="#DC2626" stroke="#141A17" strokeWidth="1.8" strokeLinejoin="round" />
-        <rect x="5" y="13" width="26" height="20" fill="#EF4444" stroke="#141A17" strokeWidth="1.8" />
-        <rect x="10" y="18" width="5" height="5" fill="#FFFDF7" />
-        <rect x="21" y="18" width="5" height="5" fill="#FFFDF7" />
+      {/* Tiny Floating Die + Red Hotel & Green House Cluster (Middle Right) */}
+      <g transform="translate(242, 102) rotate(12)">
+        <rect width="14" height="14" rx="3" fill="#FFFFFF" stroke="#475569" strokeWidth="1.2" />
+        <circle cx="4.5" cy="4.5" r="1.3" fill="#141A17" />
+        <circle cx="9.5" cy="9.5" r="1.3" fill="#141A17" />
+        <circle cx="9.5" cy="4.5" r="1.3" fill="#141A17" />
+      </g>
+      <g transform="translate(254, 118) rotate(8)">
+        <path d="M18 2L34 13H2L18 2Z" fill="#B91C1C" stroke="#7F1D1D" strokeWidth="1.4" strokeLinejoin="round" />
+        <rect x="5" y="13" width="26" height="20" fill="#DC2626" stroke="#7F1D1D" strokeWidth="1.4" />
+      </g>
+      <g transform="translate(238, 134) rotate(-6)">
+        <path d="M13 2L24 10H2L13 2Z" fill="#15803D" stroke="#14532D" strokeWidth="1.3" strokeLinejoin="round" />
+        <rect x="4" y="10" width="18" height="14" fill="#22C55E" stroke="#14532D" strokeWidth="1.3" />
       </g>
 
       {/* Mini Analytics Bar Chart (Bottom Right) */}
-      <g transform="translate(254, 184)">
-        <rect x="0" y="14" width="7" height="14" rx="1.5" fill="#1D8A4E" stroke="#141A17" strokeWidth="1.2" />
-        <rect x="10" y="8" width="7" height="20" rx="1.5" fill="#F6C324" stroke="#141A17" strokeWidth="1.2" />
-        <rect x="20" y="2" width="7" height="26" rx="1.5" fill="#D92B2B" stroke="#141A17" strokeWidth="1.2" />
+      <g transform="translate(246, 188)">
+        <rect x="0" y="14" width="6.5" height="13" rx="1.5" fill="#2563EB" />
+        <rect x="9.5" y="8" width="6.5" height="19" rx="1.5" fill="#F59E0B" />
+        <rect x="19" y="2" width="6.5" height="25" rx="1.5" fill="#DC2626" />
       </g>
     </svg>
   );
