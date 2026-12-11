@@ -143,23 +143,11 @@ export function MonopolyPortfolio() {
     setFormStatus("sending");
     setFormErrorMsg("");
 
-    const fetchWithTimeout = async (
-      url: string,
-      options: RequestInit,
-      timeoutMs = 9000
-    ) => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        return await fetch(url, { ...options, signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
-      }
-    };
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 18000);
 
     try {
-      // 1. Try Next.js server-side email endpoint (/api/contact via Gmail SMTP or Resend)
-      const apiRes = await fetchWithTimeout("/api/contact", {
+      const apiRes = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -167,12 +155,13 @@ export function MonopolyPortfolio() {
           email: trimmedEmail,
           message: trimmedMessage,
         }),
+        signal: controller.signal,
       });
 
       const apiData = (await apiRes.json().catch(() => ({}))) as {
         ok?: boolean;
         error?: string;
-        needsProviderFallback?: boolean;
+        needsActivation?: boolean;
       };
 
       if (apiRes.ok && apiData.ok) {
@@ -180,64 +169,14 @@ export function MonopolyPortfolio() {
         setContactName("");
         setContactEmail("");
         setContactMessage("");
-        return;
-      }
-
-      if (!apiRes.ok && !apiData.needsProviderFallback) {
-        setFormStatus("error");
-        setFormErrorMsg(
-          apiData.error ||
-            (lang === "en"
-              ? "Please verify your name, email, and message."
-              : "Mohon periksa kembali nama, email, dan pesan Anda.")
-        );
-        return;
-      }
-
-      // 2. Fallback: FormSubmit AJAX with FormData + strict timeout (never hangs)
-      const formTarget =
-        process.env.NEXT_PUBLIC_FORMSUBMIT_ID || PROFILE.email;
-      const formData = new FormData();
-      formData.append("name", trimmedName);
-      formData.append("email", trimmedEmail);
-      formData.append("_replyto", trimmedEmail);
-      formData.append(
-        "_subject",
-        `[Monopoly Portfolio] Direct Message from ${trimmedName}`
-      );
-      formData.append("_template", "table");
-      formData.append("message", trimmedMessage);
-
-      const fsRes = await fetchWithTimeout(
-        `https://formsubmit.co/ajax/${formTarget}`,
-        {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: formData,
-        }
-      );
-
-      const fsData = (await fsRes.json().catch(() => ({}))) as {
-        success?: string | boolean;
-        message?: string;
-      };
-
-      if (fsRes.ok && (fsData.success === "true" || fsData.success === true)) {
-        setFormStatus("sent");
-        setContactName("");
-        setContactEmail("");
-        setContactMessage("");
-      } else if (
-        typeof fsData.message === "string" &&
-        fsData.message.toLowerCase().includes("activat")
-      ) {
+      } else if (apiData.needsActivation) {
         setFormStatus("needs_activation");
       } else {
         setFormStatus("error");
         setFormErrorMsg(
-          fsData.message ||
+          apiData.error ||
             (lang === "en"
-              ? "Unable to send directly right now. You can use the Email App button below."
+              ? "Unable to send directly right now. Please use the Email App button below."
               : "Gagal mengirim langsung saat ini. Silakan gunakan tombol Buka Aplikasi Email di bawah.")
         );
       }
@@ -245,9 +184,11 @@ export function MonopolyPortfolio() {
       setFormStatus("error");
       setFormErrorMsg(
         lang === "en"
-          ? "Request timed out or blocked by browser. Please use the Email App button below."
-          : "Koneksi timeout atau diblokir browser. Silakan gunakan tombol Buka Aplikasi Email di bawah."
+          ? "Request timed out. Please use the Email App button below."
+          : "Waktu koneksi habis. Silakan gunakan tombol Buka Aplikasi Email di bawah."
       );
+    } finally {
+      clearTimeout(timer);
     }
   };
 
@@ -1454,7 +1395,7 @@ export function MonopolyPortfolio() {
           {/* Direct Message Frosted Glass Form */}
           <form
             onSubmit={handleContactSubmit}
-            className="glass-deed-card rounded-2xl text-[#141A17] p-6 space-y-4 bg-white/82"
+            className="glass-form-card rounded-2xl text-[#141A17] p-6 space-y-4"
           >
             <div className="border-b border-[#141A17]/15 pb-3">
               <span className="banner-gold-glass inline-block font-mono-code text-xs font-bold px-3 py-1 rounded-lg text-[#141A17] uppercase">
