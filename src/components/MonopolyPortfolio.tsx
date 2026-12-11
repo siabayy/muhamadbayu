@@ -683,116 +683,111 @@ export function MonopolyPortfolio() {
       </section>
 
       {/* ============================================
-          STAGE 02: TITLE DEEDS (EXPERIENCE, EDU, ORG, SKILLS)
+          STAGE 02: EXPERIENCE & EDUCATION (FROSTED COLORED GLASS)
           ============================================ */}
       <section
         id="deeds"
-        className="py-16 md:py-20 bg-[#CBE6D4] border-b-4 border-[#141A17]"
+        className="relative py-16 md:py-20 bg-[#D0E9DA] border-b-4 border-[#141A17] overflow-hidden"
       >
-        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-10">
-          <div className="max-w-3xl space-y-2">
-            <span className="inline-block font-mono-code text-xs font-bold px-3 py-1 bg-[#15489C] text-[#FFFDF7] border-2 border-[#141A17] shadow-[3px_3px_0_#141A17]">
-              {lang === "en"
-                ? "SPACE 02 : TITLE DEED LEDGER & TOOLKIT"
-                : "PETAK 02 : SERTIFIKAT PROPERTI & TOOLKIT"}
-            </span>
+        {/* Ambient Soft Color Glows Behind Frosted Glass Cards */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+          <div className="absolute -top-20 left-[12%] w-80 h-80 rounded-full bg-[#7AD0F5]/30 blur-3xl" />
+          <div className="absolute top-1/4 right-[8%] w-80 h-80 rounded-full bg-[#D92B2B]/14 blur-3xl" />
+          <div className="absolute bottom-12 left-[22%] w-72 h-72 rounded-full bg-[#15489C]/14 blur-3xl" />
+          <div className="absolute -bottom-20 right-[18%] w-80 h-80 rounded-full bg-[#F6C324]/24 blur-3xl" />
+        </div>
+
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-8 relative z-10">
+          <div>
             <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-[#141A17]">
               {lang === "en"
-                ? "Experience, Education & Toolkit"
-                : "Pengalaman, Pendidikan & Keahlian"}
+                ? "EXPERIENCE & EDUCATION"
+                : "PENGALAMAN & PENDIDIKAN"}
             </h2>
-            <p className="text-[#14241C] text-base md:text-lg">
-              {lang === "en"
-                ? "Every career milestone, educational railroad, organizational leadership deed, and technical skill in Bayu's portfolio."
-                : "Seluruh rekam jejak kerja, jalur pendidikan, kepemimpinan organisasi, dan keahlian teknis yang dimiliki."}
-            </p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-7 items-start">
-            {/* LEFT COLUMN: Work Experience + Education */}
+            {/* LEFT COLUMN: Work Experience + Education Railroads */}
             <div className="space-y-7">
-              {/* Work Experience Title Deed */}
-              {WORK_EXPERIENCE.map((work) => {
-                const c = PROPERTY_COLOR_STYLES[work.color];
-                return (
-                  <div key={work.id} className="deed-card-static overflow-hidden">
-                    <div
-                      className="px-5 py-3.5 border-b-3 border-[#141A17] flex items-center justify-between gap-2"
-                      style={{ backgroundColor: c.bg, color: c.text }}
-                    >
-                      <div className="flex items-center gap-2">
-                        <Briefcase className="w-5 h-5" />
-                        <span className="font-display text-xl font-bold uppercase">
-                          {lang === "en"
-                            ? "WORK EXPERIENCE DEED"
-                            : "PENGALAMAN KERJA"}
-                        </span>
-                      </div>
-                      <span className="font-mono-code text-[11px] font-bold px-2 py-0.5 bg-[#F6C324] text-[#141A17] border border-[#141A17]">
-                        {work.period}
+              {/* Work Experience Deed (Blue Frosted Glass) */}
+              {WORK_EXPERIENCE.map((work) => (
+                <div
+                  key={work.id}
+                  className="glass-deed-card rounded-2xl overflow-hidden"
+                >
+                  <div className="glass-header-blue text-[#FFFDF7] px-5 py-3.5 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Briefcase className="w-5 h-5" />
+                      <span className="font-display text-xl font-bold uppercase">
+                        {lang === "en"
+                          ? "WORK EXPERIENCE DEED"
+                          : "PENGALAMAN KERJA"}
                       </span>
                     </div>
-
-                    <div className="p-5 space-y-4">
-                      <div>
-                        <div className="font-mono-code text-[11px] font-bold text-[#1D8A4E]">
-                          {work.deedCode}
-                        </div>
-                        <h3 className="font-display text-2xl font-bold uppercase text-[#141A17]">
-                          {work.role[lang]}
-                        </h3>
-                        <div className="font-bold text-sm text-[#15489C]">
-                          {work.org}
-                        </div>
-                        <div className="flex items-start gap-1.5 text-xs text-[#435249] mt-1">
-                          <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                          <span>{work.location}</span>
-                        </div>
-                      </div>
-
-                      <ul className="space-y-2">
-                        {work.bullets[lang].map((b, i) => (
-                          <li
-                            key={i}
-                            className="flex items-start gap-2 text-sm text-[#141A17]"
-                          >
-                            <CheckCircle2 className="w-4 h-4 text-[#1D8A4E] shrink-0 mt-0.5" />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {work.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="font-mono-code text-[11px] font-bold px-2 py-0.5 bg-[#FAF6EB] border border-[#141A17]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveModal({ type: "work" });
-                        }}
-                        className="mono-btn bg-[#141A17] text-[#FFFDF7] px-4 py-2 text-xs"
-                      >
-                        {lang === "en"
-                          ? "INSPECT FULL WORK DEED"
-                          : "LIHAT DETAIL PENGALAMAN KERJA"}
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                    <span className="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white/15 border border-white/35 text-[#FFFDF7] backdrop-blur-xs">
+                      {work.period}
+                    </span>
                   </div>
-                );
-              })}
 
-              {/* Education Railroads */}
-              <div className="deed-card-static overflow-hidden">
-                <div className="bg-[#141A17] text-[#FFFDF7] px-5 py-3.5 border-b-3 border-[#141A17] flex items-center justify-between">
+                  <div className="p-5 space-y-4">
+                    <div>
+                      <div className="font-mono-code text-[11px] font-bold text-[#1D8A4E]">
+                        {work.deedCode}
+                      </div>
+                      <h3 className="font-display text-2xl font-bold uppercase text-[#141A17]">
+                        {work.role[lang]}
+                      </h3>
+                      <div className="font-bold text-sm text-[#15489C]">
+                        {work.org}
+                      </div>
+                      <div className="flex items-start gap-1.5 text-xs text-[#435249] mt-1">
+                        <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>{work.location}</span>
+                      </div>
+                    </div>
+
+                    <ul className="space-y-2">
+                      {work.bullets[lang].map((b, i) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2 text-sm text-[#141A17]"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-[#1D8A4E] shrink-0 mt-0.5" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {work.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="glass-pill font-mono-code text-[11px] font-bold px-2.5 py-1 rounded-lg text-[#141A17]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveModal({ type: "work" });
+                      }}
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#1E293B]/90 hover:bg-[#0F172A] text-[#FFFDF7] border border-white/25 shadow-md px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs cursor-pointer transition-all"
+                    >
+                      {lang === "en"
+                        ? "INSPECT FULL WORK DEED"
+                        : "LIHAT DETAIL PENGALAMAN KERJA"}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+
+              {/* Education Railroads (Dark Frosted Glass) */}
+              <div className="glass-deed-card rounded-2xl overflow-hidden">
+                <div className="glass-header-dark text-[#FFFDF7] px-5 py-3.5 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <GraduationCap className="w-5 h-5 text-[#F6C324]" />
                     <span className="font-display text-xl font-bold uppercase">
@@ -801,15 +796,15 @@ export function MonopolyPortfolio() {
                         : "RIWAYAT PENDIDIKAN"}
                     </span>
                   </div>
-                  <span className="font-mono-code text-[11px] text-[#F6C324] font-bold">
+                  <span className="font-mono-code text-[11px] px-2.5 py-0.5 rounded-md bg-white/10 border border-[#F6C324]/45 text-[#F6C324] font-bold">
                     4 STATIONS
                   </span>
                 </div>
-                <div className="p-5 divide-y-2 divide-[#E5DEC9]">
+                <div className="p-5 divide-y divide-white/65">
                   {EDUCATION_ITEMS.map((edu) => (
                     <div key={edu.id} className="py-3 first:pt-0 last:pb-0">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono-code text-[10px] font-bold px-2 py-0.5 bg-[#FAF6EB] border border-[#141A17]">
+                        <span className="glass-pill font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-md text-[#141A17]">
                           {edu.deedCode}
                         </span>
                         <span
@@ -833,20 +828,18 @@ export function MonopolyPortfolio() {
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Organizational Leadership + Toolkit */}
+            {/* RIGHT COLUMN: Organizational (Red Glass) + Skills (Gold Glass) */}
             <div className="space-y-7">
-              {/* Organizational Deeds Summary */}
-              <div className="deed-card-static overflow-hidden">
-                <div className="bg-[#D92B2B] text-[#FFFDF7] px-5 py-3.5 border-b-3 border-[#141A17] flex items-center justify-between">
+              {/* Organizational Deeds Summary (Red Frosted Glass) */}
+              <div className="glass-deed-card rounded-2xl overflow-hidden">
+                <div className="glass-header-red text-[#FFFDF7] px-5 py-3.5 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Users className="w-5 h-5" />
                     <span className="font-display text-xl font-bold uppercase">
-                      {lang === "en"
-                        ? "ORGANIZATIONAL DEEDS"
-                        : "PENGALAMAN ORGANISASI"}
+                      {lang === "en" ? "ORGANIZATIONAL" : "ORGANISASI"}
                     </span>
                   </div>
-                  <span className="font-mono-code text-[11px] font-bold px-2 py-0.5 bg-[#FFFDF7] text-[#141A17] border border-[#141A17]">
+                  <span className="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white/15 border border-white/40 text-[#FFFDF7]">
                     7 ROLES
                   </span>
                 </div>
@@ -857,11 +850,11 @@ export function MonopolyPortfolio() {
                     return (
                       <div
                         key={org.id}
-                        className="bg-[#FAF6EB] border-2 border-[#141A17] p-3.5 space-y-1.5"
+                        className="glass-subcard rounded-xl p-4 space-y-1.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span
-                            className="font-mono-code text-[10px] font-bold px-2 py-0.5 border border-[#141A17]"
+                            className="font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-white/50 shadow-xs"
                             style={{ backgroundColor: c.bg, color: c.text }}
                           >
                             {org.period}
@@ -889,7 +882,7 @@ export function MonopolyPortfolio() {
                     onClick={() => {
                       setActiveModal({ type: "org" });
                     }}
-                    className="mono-btn bg-[#F6C324] text-[#141A17] px-4 py-2.5 text-xs w-full"
+                    className="banner-gold-glass inline-flex items-center justify-center gap-2 rounded-xl text-[#141A17] px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs w-full cursor-pointer transition-transform hover:-translate-y-0.5"
                   >
                     {lang === "en"
                       ? "OPEN ALL 7 ORGANIZATIONAL DEEDS (MILAD, PR, ENGLISH CLUB)"
@@ -899,18 +892,16 @@ export function MonopolyPortfolio() {
                 </div>
               </div>
 
-              {/* Equipped Toolkit (Hard & Soft Skills) */}
-              <div id="skills" className="deed-card-static overflow-hidden">
-                <div className="bg-[#F6C324] text-[#141A17] px-5 py-3.5 border-b-3 border-[#141A17] flex items-center justify-between">
+              {/* Skills (Gold Frosted Glass) */}
+              <div id="skills" className="glass-deed-card rounded-2xl overflow-hidden">
+                <div className="glass-header-gold text-[#141A17] px-5 py-3.5 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Wrench className="w-5 h-5" />
                     <span className="font-display text-xl font-bold uppercase">
-                      {lang === "en"
-                        ? "EQUIPPED UTILITY TOOLKIT"
-                        : "TOOLKIT & KEAHLIAN TEKNIS"}
+                      {lang === "en" ? "SKILLS" : "KEAHLIAN"}
                     </span>
                   </div>
-                  <span className="font-mono-code text-[11px] font-bold bg-[#141A17] text-[#FFFDF7] px-2 py-0.5">
+                  <span className="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-black/15 border border-black/15 text-[#141A17]">
                     10 TOOLS
                   </span>
                 </div>
@@ -926,7 +917,7 @@ export function MonopolyPortfolio() {
                       {HARD_SKILLS.map((skill) => (
                         <div
                           key={skill.name}
-                          className="flex items-center gap-3 p-2.5 bg-[#FAF6EB] border-2 border-[#141A17] hover:bg-[#CBE6D4] transition-colors"
+                          className="glass-subcard rounded-xl flex items-center gap-3 p-2.5 hover:bg-white/80 transition-colors"
                           title={skill.note[lang]}
                         >
                           <ToolIcon iconKey={skill.iconKey} />
@@ -944,7 +935,7 @@ export function MonopolyPortfolio() {
                   </div>
 
                   {/* Interactive Soft Skills Inspector */}
-                  <div className="pt-2 border-t-2 border-[#E5DEC9] space-y-3">
+                  <div className="pt-2 border-t border-white/70 space-y-3">
                     <div className="font-mono-code text-[11px] font-bold text-[#15489C] uppercase">
                       {lang === "en"
                         ? "SOFT SKILLS (2026) — CLICK TO INSPECT"
@@ -958,17 +949,17 @@ export function MonopolyPortfolio() {
                           onClick={() => {
                             setSelectedSoftSkill(idx);
                           }}
-                          className={`font-mono-code text-xs font-bold px-3 py-1.5 border-2 border-[#141A17] cursor-pointer transition-all ${
+                          className={`font-mono-code text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer transition-all ${
                             selectedSoftSkill === idx
-                              ? "bg-[#1D8A4E] text-[#FFFDF7] shadow-[2px_2px_0_#141A17]"
-                              : "bg-[#FFFDF7] text-[#141A17] hover:bg-[#FFF3C4]"
+                              ? "bg-[#1D8A4E] text-[#FFFDF7] border border-white/60 shadow-sm"
+                              : "glass-pill text-[#141A17]"
                           }`}
                         >
                           {s.name[lang]}
                         </button>
                       ))}
                     </div>
-                    <div className="bg-[#FAF6EB] border-2 border-[#141A17] p-3 text-xs sm:text-sm text-[#141A17]">
+                    <div className="glass-subcard rounded-xl p-3 text-xs sm:text-sm text-[#141A17]">
                       <strong className="font-display uppercase mr-1.5">
                         {SOFT_SKILLS[selectedSoftSkill].name[lang]}:
                       </strong>
@@ -1425,18 +1416,18 @@ export function MonopolyPortfolio() {
         </div>
       </footer>
 
-      {/* Back to Top Button */}
+      {/* Back to Top Button (Frosted Amber Glass) */}
       {showToTop && (
         <button
           type="button"
           onClick={() => {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="fixed bottom-5 right-5 z-40 mono-btn bg-[#F6C324] text-[#141A17] w-11 h-11"
+          className="totop-glass fixed bottom-5 right-5 z-40 w-11 h-11 rounded-xl flex items-center justify-center cursor-pointer"
           aria-label="Back to top"
           title="Back to GO"
         >
-          <ArrowUp className="w-5 h-5" />
+          <ArrowUp className="w-5 h-5 stroke-[2.5]" />
         </button>
       )}
 
