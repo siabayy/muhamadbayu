@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Building2 } from "lucide-react";
 import { ORG_EXPERIENCE, type PropertyColor } from "@/data/portfolio";
@@ -160,6 +161,23 @@ export function OrganizationalPageClient() {
                 ? "lg:col-span-4"
                 : "lg:col-span-3"
               : "";
+            const photoMap: Record<string, { src: string; pos: string }> = {
+              "himsi-spiritual": {
+                src: "/org-spiritual.jpg",
+                pos: "object-[50%_18%]",
+              },
+              "himsi-internal": {
+                src: "/org-internal.jpg",
+                pos: "object-[50%_15%]",
+              },
+            };
+            const photo = photoMap[org.id];
+            const bannerHeightClass =
+              isAllView && idx < 3
+                ? "h-48 sm:h-52"
+                : photo
+                  ? "h-44 sm:h-48"
+                  : "h-36 sm:h-40";
 
             return (
               <article
@@ -168,8 +186,21 @@ export function OrganizationalPageClient() {
               >
                 {/* Activity Visual Banner + Overlapping Colored Glass Period Pill */}
                 <div className="relative">
-                  <div className="h-36 sm:h-40 w-full rounded-xl overflow-hidden bg-[#CBDAD0] border border-white/70 shadow-inner">
-                    <OrgSceneArtwork id={org.id} />
+                  <div
+                    className={`relative ${bannerHeightClass} w-full rounded-xl overflow-hidden bg-[#CBDAD0] border border-white/70 shadow-inner`}
+                  >
+                    {photo ? (
+                      <Image
+                        src={photo.src}
+                        alt={`${org.role.en} — ${org.org}`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className={`object-cover ${photo.pos}`}
+                        priority
+                      />
+                    ) : (
+                      <OrgSceneArtwork id={org.id} />
+                    )}
                   </div>
                   <span
                     style={{

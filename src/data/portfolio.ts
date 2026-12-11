@@ -341,10 +341,10 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
     deedValue: "$320M",
     bullets: {
       en: [
-        'Coordinating all religious programs to foster spiritual values and noble character among Information Systems students through initiatives such as "One Mission One Sadaqah", donation drives, and kindness content ("One Week, One Ayat" and viral acts of kindness), plus "Ramadan Series" and "Himsi Peduli".',
+        'Coordinated two work programs to foster spiritual values and noble character among Information Systems students through initiatives such as "One Mission One Sadaqah," donation, and the creation of content promoting goodness (including "One Week, One Ayat" and viral acts of kindness), alongside achievements beyond the core programs specifically the "Ramadan Series" and "Himsi Peduli" that encouraged the entire Information Systems student body to participate in acts of kindness.',
       ],
       id: [
-        'Mengkoordinasikan seluruh program keagamaan untuk menumbuhkan nilai spiritual dan akhlak mulia mahasiswa Sistem Informasi melalui inisiatif seperti "One Mission One Sadaqah", penggalangan donasi, konten kebaikan ("One Week, One Ayat" & aksi kebaikan), serta "Ramadan Series" dan "Himsi Peduli".',
+        'Mengkoordinasikan dua program kerja untuk menumbuhkan nilai spiritual dan akhlak mulia mahasiswa Sistem Informasi melalui inisiatif seperti "One Mission One Sadaqah", donasi, dan pembuatan konten kebaikan ("One Week, One Ayat" & aksi kebaikan), serta pencapaian di luar proker yaitu "Ramadan Series" dan "Himsi Peduli" yang mendorong partisipasi seluruh mahasiswa Sistem Informasi dalam aksi kebaikan.',
       ],
     },
   },
