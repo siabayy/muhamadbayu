@@ -442,29 +442,29 @@ export function InstagramIcon({ className = "w-4 h-4" }: { className?: string })
 export function HeroMonopolyPropsBackdrop() {
   return (
     <svg
-      viewBox="0 0 300 220"
+      viewBox="0 0 320 240"
       fill="none"
       className="absolute inset-0 w-full h-full pointer-events-none select-none"
       aria-hidden="true"
     >
-      {/* $500 Green Banknote (Top Left) */}
-      <g transform="translate(22, 48) rotate(-14)">
-        <rect width="52" height="26" rx="4" fill="#8CD7A8" stroke="#141A17" strokeWidth="1.8" />
-        <text x="26" y="17" textAnchor="middle" fill="#141A17" fontSize="11" fontWeight="800" fontFamily="monospace">
-          $500
-        </text>
-      </g>
-
-      {/* $100 Gold Banknote (Top Right) */}
-      <g transform="translate(226, 54) rotate(14)">
-        <rect width="48" height="24" rx="4" fill="#F6C324" stroke="#141A17" strokeWidth="1.8" />
-        <text x="24" y="16" textAnchor="middle" fill="#141A17" fontSize="10" fontWeight="800" fontFamily="monospace">
+      {/* $100 Green Banknote (Top Left) */}
+      <g transform="translate(26, 60) rotate(-14)">
+        <rect width="50" height="25" rx="4" fill="#8CD7A8" stroke="#141A17" strokeWidth="1.8" />
+        <text x="25" y="16" textAnchor="middle" fill="#141A17" fontSize="10.5" fontWeight="800" fontFamily="monospace">
           $100
         </text>
       </g>
 
+      {/* $200 Gold Banknote (Top Right) */}
+      <g transform="translate(238, 66) rotate(14)">
+        <rect width="50" height="25" rx="4" fill="#F6C324" stroke="#141A17" strokeWidth="1.8" />
+        <text x="25" y="16" textAnchor="middle" fill="#141A17" fontSize="10.5" fontWeight="800" fontFamily="monospace">
+          $200
+        </text>
+      </g>
+
       {/* Black Top Hat Token (Middle Left) */}
-      <g transform="translate(24, 108) rotate(-12)">
+      <g transform="translate(18, 114) rotate(-12)">
         <ellipse cx="22" cy="34" rx="18" ry="4.5" fill="#141A17" />
         <path d="M11 32L14 9H30L33 32H11Z" fill="#232B27" stroke="#141A17" strokeWidth="2" />
         <rect x="12" y="24" width="20" height="4.5" fill="#D92B2B" />
@@ -472,14 +472,14 @@ export function HeroMonopolyPropsBackdrop() {
       </g>
 
       {/* Green Monopoly House (Bottom Left) */}
-      <g transform="translate(36, 162) rotate(-8)">
+      <g transform="translate(36, 174) rotate(-8)">
         <path d="M16 2L30 13H2L16 2Z" fill="#16A34A" stroke="#141A17" strokeWidth="1.8" strokeLinejoin="round" />
         <rect x="5" y="13" width="22" height="17" fill="#22C55E" stroke="#141A17" strokeWidth="1.8" />
         <rect x="12" y="19" width="7" height="11" fill="#FFFDF7" stroke="#141A17" strokeWidth="1.4" />
       </g>
 
       {/* Red Monopoly Hotel (Middle Right) */}
-      <g transform="translate(230, 118) rotate(8)">
+      <g transform="translate(248, 128) rotate(8)">
         <path d="M18 2L34 13H2L18 2Z" fill="#DC2626" stroke="#141A17" strokeWidth="1.8" strokeLinejoin="round" />
         <rect x="5" y="13" width="26" height="20" fill="#EF4444" stroke="#141A17" strokeWidth="1.8" />
         <rect x="10" y="18" width="5" height="5" fill="#FFFDF7" />
@@ -487,7 +487,7 @@ export function HeroMonopolyPropsBackdrop() {
       </g>
 
       {/* Mini Analytics Bar Chart (Bottom Right) */}
-      <g transform="translate(238, 174)">
+      <g transform="translate(254, 184)">
         <rect x="0" y="14" width="7" height="14" rx="1.5" fill="#1D8A4E" stroke="#141A17" strokeWidth="1.2" />
         <rect x="10" y="8" width="7" height="20" rx="1.5" fill="#F6C324" stroke="#141A17" strokeWidth="1.2" />
         <rect x="20" y="2" width="7" height="26" rx="1.5" fill="#D92B2B" stroke="#141A17" strokeWidth="1.2" />

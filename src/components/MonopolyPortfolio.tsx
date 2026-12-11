@@ -53,7 +53,7 @@ export function MonopolyPortfolio() {
   const [showToTop, setShowToTop] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const [activeHeroIdx, setActiveHeroIdx] = useState(0);
+  const [activeHeroIdx, setActiveHeroIdx] = useState(2);
   const [activeFilter, setActiveFilter] = useState<
     "all" | "data" | "outreach" | "leadership"
   >("all");
@@ -181,41 +181,34 @@ export function MonopolyPortfolio() {
         }}
       />
 
-      {/* Sticky Frosted-Glass Monopoly Navbar */}
-      <header className="sticky top-0 z-30 bg-white/75 backdrop-blur-md border-b border-white/70 shadow-[0_4px_18px_rgba(12,35,64,0.08)]">
-        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <a
-            href="#hero"
-            className="flex items-center gap-2.5 group shrink-0"
-          >
-            <span className="w-9 h-9 rounded-lg bg-[#D92B2B] text-[#FFFDF7] border border-white/60 shadow-sm flex items-center justify-center font-display font-bold text-lg group-hover:bg-[#F6C324] group-hover:text-[#141A17] transition-colors">
-              GO
-            </span>
-            <span className="font-display font-bold text-lg tracking-wide uppercase hidden sm:inline text-[#141A17]">
-              BAYU<span className="text-[#D92B2B]">.</span>BOARD
-            </span>
-          </a>
-
+      {/* Clear Frosted-Glass Monopoly Navbar (No GO BAYU.BOARD brand text) */}
+      <header className="fixed top-0 inset-x-0 z-30 bg-white/42 backdrop-blur-xl border-b border-white/55 shadow-[0_4px_24px_rgba(12,35,64,0.08)]">
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between lg:justify-center gap-4 lg:gap-8">
           <nav className="hidden lg:flex items-center gap-6">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="font-display font-bold uppercase text-sm tracking-wide text-[#141A17] hover:text-[#D92B2B] transition-colors"
+                className="font-display font-bold uppercase text-sm tracking-wide text-[#141A17] hover:text-[#D92B2B] transition-colors drop-shadow-[0_1px_0_rgba(255,255,255,0.65)]"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          {/* Mobile Compact Nav Hint */}
+          <span className="lg:hidden font-display font-bold uppercase text-sm tracking-wide text-[#141A17]">
+            PORTFOLIO MENU
+          </span>
+
+          <div className="flex items-center gap-2.5 lg:ml-6">
             {/* Language Switcher */}
             <button
               type="button"
               onClick={() => {
                 setLang((prev) => (prev === "en" ? "id" : "en"));
               }}
-              className="px-3 py-1.5 rounded-xl bg-white/70 backdrop-blur-sm border border-[#141A17]/20 shadow-xs font-mono-code text-xs font-bold cursor-pointer hover:bg-[#F6C324] transition-colors"
+              className="px-3 py-1 rounded-xl bg-white/50 hover:bg-[#F6C324] backdrop-blur-md border border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] font-mono-code text-xs font-bold cursor-pointer transition-colors"
               aria-label="Toggle language"
               title={
                 lang === "en"
@@ -223,11 +216,11 @@ export function MonopolyPortfolio() {
                   : "Switch to English"
               }
             >
-              <span className={lang === "en" ? "text-[#D92B2B]" : "opacity-50"}>
+              <span className={lang === "en" ? "text-[#D92B2B]" : "opacity-55"}>
                 EN
               </span>
               <span className="mx-1 opacity-40">/</span>
-              <span className={lang === "id" ? "text-[#D92B2B]" : "opacity-50"}>
+              <span className={lang === "id" ? "text-[#D92B2B]" : "opacity-55"}>
                 ID
               </span>
             </button>
@@ -238,7 +231,7 @@ export function MonopolyPortfolio() {
               onClick={() => {
                 setDiceModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 rounded-xl bg-white/80 hover:bg-[#F6C324] text-[#141A17] border border-[#141A17]/20 shadow-sm px-3.5 sm:px-4 py-1.5 font-display font-bold uppercase tracking-wide text-xs sm:text-sm cursor-pointer transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-white/55 hover:bg-[#F6C324] backdrop-blur-md text-[#141A17] border border-white/80 shadow-[0_2px_10px_rgba(12,35,64,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] px-3.5 sm:px-4 py-1 font-display font-bold uppercase tracking-wide text-xs sm:text-sm cursor-pointer transition-colors"
             >
               <Dices className="w-4 h-4" />
               <span>{lang === "en" ? "ROLL DICE" : "KOCOK DADU"}</span>
@@ -248,7 +241,7 @@ export function MonopolyPortfolio() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden p-1.5 rounded-xl bg-white/80 border border-[#141A17]/20 shadow-xs cursor-pointer"
+              className="lg:hidden p-1.5 rounded-xl bg-white/60 backdrop-blur-md border border-white/80 shadow-xs cursor-pointer"
               aria-label="Toggle mobile menu"
             >
               {mobileMenuOpen ? (
@@ -262,7 +255,7 @@ export function MonopolyPortfolio() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white/90 backdrop-blur-md border-t border-[#141A17]/15 px-4 py-3 grid grid-cols-2 gap-2">
+          <div className="lg:hidden bg-white/85 backdrop-blur-xl border-t border-white/60 px-4 py-3 grid grid-cols-2 gap-2">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -270,7 +263,7 @@ export function MonopolyPortfolio() {
                 onClick={() => {
                   setMobileMenuOpen(false);
                 }}
-                className="px-3 py-2 rounded-xl bg-white/80 border border-[#141A17]/15 font-display font-bold uppercase text-sm text-center"
+                className="px-3 py-2 rounded-xl bg-white/75 border border-white/90 font-display font-bold uppercase text-sm text-center"
               >
                 {item.label}
               </a>
@@ -284,7 +277,7 @@ export function MonopolyPortfolio() {
           ============================================ */}
       <section
         id="hero"
-        className="relative bg-[#1666B1] border-b-4 border-[#141A17] pt-7 pb-6 md:pt-9 md:pb-8 overflow-hidden"
+        className="relative bg-[#1666B1] border-b-4 border-[#141A17] pt-20 pb-6 md:pt-22 md:pb-8 overflow-hidden"
       >
         {/* Static 3D Monopoly World Board Background */}
         <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
@@ -426,28 +419,28 @@ export function MonopolyPortfolio() {
                 </span>
               </div>
 
-              {/* Cutout Portrait Frame with Floating Monopoly Props */}
-              <div className="relative my-1.5 mx-auto w-full max-w-[330px] h-[252px] flex items-end justify-center">
+              {/* Cutout Portrait Frame (Zoomed-In & Crisp) with Floating Monopoly Props */}
+              <div className="relative mx-auto w-full max-w-[340px] h-[278px] sm:h-[290px] -mt-3 -mb-1 flex items-end justify-center">
                 {/* Inner Frosted Mint Card Behind Cutout */}
                 <div
-                  className="absolute inset-x-8 top-4 bottom-2 rounded-2xl bg-[#DDF0E8]/75 border border-white/90 shadow-inner overflow-hidden"
+                  className="absolute inset-x-10 top-6 bottom-2 rounded-2xl bg-[#DDF0E8]/75 border border-white/90 shadow-inner overflow-hidden"
                   aria-hidden="true"
                 />
                 <HeroMonopolyPropsBackdrop />
-                <div className="relative z-10 w-full h-full">
+                <div className="relative z-10 w-[86%] h-full">
                   <Image
                     src="/bayu-hero-cutout.png"
                     alt="Muhamad Bayu Khayatullah"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 90vw, 330px"
-                    className="object-contain object-bottom drop-shadow-[0_10px_16px_rgba(12,35,64,0.25)]"
+                    sizes="(max-width: 1024px) 90vw, 320px"
+                    className="object-contain object-bottom drop-shadow-[0_10px_18px_rgba(12,35,64,0.28)]"
                   />
                 </div>
               </div>
 
               {/* Bottom Identity Bar */}
-              <div className="bg-white/80 backdrop-blur-md border border-white/90 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-xs">
+              <div className="relative z-20 bg-white/82 backdrop-blur-md border border-white/95 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-xs">
                 <div>
                   <div className="font-display text-lg font-bold uppercase leading-tight text-[#141A17]">
                     {PROFILE.name}
