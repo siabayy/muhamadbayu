@@ -293,15 +293,15 @@ export function MonopolyPortfolio() {
         </div>
 
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 relative z-10 flex flex-col justify-between">
-          {/* Glossy Rounded Red Monopoly Title Banner */}
+          {/* Clear Frosted Colored Glass Title Banner & Subtitle */}
           <div className="text-center space-y-2.5">
-            <div className="inline-block rounded-2xl bg-gradient-to-b from-[#EF3B3B]/95 to-[#C81E1E]/92 backdrop-blur-md border border-white/55 shadow-[0_14px_30px_rgba(0,0,0,0.3)] px-6 sm:px-11 py-2.5 sm:py-3.5 -rotate-1">
-              <h1 className="font-display text-3xl sm:text-5xl md:text-[54px] font-bold text-[#FFFDF7] uppercase tracking-wider drop-shadow-[2px_3px_0_rgba(20,26,23,0.55)] leading-none">
+            <div className="banner-red-glass inline-block rounded-2xl px-6 sm:px-11 py-2.5 sm:py-3.5 -rotate-1">
+              <h1 className="font-display text-3xl sm:text-5xl md:text-[54px] font-bold text-[#FFFDF7] uppercase tracking-wider drop-shadow-[2px_3px_0_rgba(20,26,23,0.45)] leading-none">
                 {PROFILE.name}
               </h1>
             </div>
             <div>
-              <span className="inline-block rounded-xl bg-[#F6C324]/95 backdrop-blur-sm border border-white/70 shadow-[0_6px_16px_rgba(0,0,0,0.22)] px-4 py-1 font-mono-code text-xs sm:text-sm font-bold uppercase text-[#141A17]">
+              <span className="banner-gold-glass inline-block rounded-xl px-4 py-1 font-mono-code text-xs sm:text-sm font-bold uppercase text-[#141A17]">
                 {PROFILE.role[lang]}
               </span>
             </div>
@@ -419,28 +419,34 @@ export function MonopolyPortfolio() {
                 </span>
               </div>
 
-              {/* Cutout Portrait Frame Attached Flush to Bottom Name Layer */}
-              <div className="relative mx-auto w-full max-w-[340px] h-[284px] sm:h-[296px] -mt-2 mb-0 flex items-end justify-center">
+              {/* Cutout Portrait Frame Centered & Attached Flush to Bottom Name Layer */}
+              <div className="relative mx-auto w-full max-w-[340px] h-[288px] sm:h-[300px] -mt-2 mb-0 flex items-end justify-center">
                 {/* Inner Frosted Mint Card Sitting Flush Against Name Bar */}
                 <div
-                  className="absolute inset-x-10 top-6 bottom-0 rounded-t-2xl bg-[#DDF0E8]/80 backdrop-blur-sm border-x-2 border-t-2 border-white/95 shadow-[inset_0_2px_10px_rgba(255,255,255,0.7)] overflow-hidden"
+                  className="absolute inset-x-10 top-6 bottom-0 rounded-t-2xl bg-[#DDF0E8]/78 backdrop-blur-sm border-x-2 border-t-2 border-white/95 shadow-[inset_0_2px_10px_rgba(255,255,255,0.7)] overflow-hidden"
                   aria-hidden="true"
                 />
                 <HeroMonopolyPropsBackdrop />
-                <div className="relative z-20 w-[88%] h-full translate-y-2.5">
+                <div
+                  className="relative z-20 h-full aspect-[474/826] translate-x-[24px] sm:translate-x-[26px] translate-y-[25px] sm:translate-y-[26px]"
+                  style={{
+                    clipPath:
+                      "polygon(0% 0%, 100% 0%, 100% 100%, 62% 100%, 62% 91.3%, 0% 91.3%)",
+                  }}
+                >
                   <Image
                     src="/bayu-hero-cutout.png"
                     alt="Muhamad Bayu Khayatullah"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 90vw, 320px"
+                    sizes="(max-width: 1024px) 220px, 220px"
                     className="object-contain object-bottom drop-shadow-[0_10px_18px_rgba(12,35,64,0.28)]"
                   />
                 </div>
               </div>
 
-              {/* Bottom Identity Bar (Attached Flush Beneath Photo & Inner Mint Layer) */}
-              <div className="relative z-10 bg-white/80 backdrop-blur-md border border-white/95 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_6px_18px_rgba(12,35,64,0.12),inset_0_1px_1px_rgba(255,255,255,0.95)]">
+              {/* Bottom Identity Bar (Frosted Glass Beneath Unclipped Sneaker) */}
+              <div className="relative z-10 bg-white/64 backdrop-blur-xl border border-white/90 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_6px_18px_rgba(12,35,64,0.12),inset_0_1px_1px_rgba(255,255,255,0.95)]">
                 <div>
                   <div className="font-display text-lg font-bold uppercase leading-tight text-[#141A17]">
                     {PROFILE.name}
