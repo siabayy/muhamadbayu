@@ -459,12 +459,20 @@ export function MonopolyPortfolio() {
           ============================================ */}
       <section
         id="about"
-        className="py-16 md:py-20 bg-[#FAF6EB] border-b-4 border-[#141A17]"
+        className="relative py-16 md:py-20 bg-[#F2ECE0] border-b-4 border-[#141A17] overflow-hidden"
       >
-        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-6">
-          {/* Top Header Layer Card */}
-          <div className="bg-[#FFFDF7] border-2 border-[#E3DAC6] rounded-2xl shadow-[0_6px_18px_rgba(20,26,23,0.06)] px-6 sm:px-8 py-6 space-y-2.5">
-            <span className="inline-block font-mono-code text-[11px] font-bold tracking-wider px-3.5 py-1 rounded-full bg-[#FAF6EB] border border-[#E3DAC6] text-[#C81E1E] uppercase">
+        {/* Ambient Soft Color Glows Visible Through Frosted Glass Layers */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+          <div className="absolute -top-24 right-[6%] w-80 h-80 rounded-full bg-[#F6C324]/28 blur-3xl" />
+          <div className="absolute top-1/3 -left-20 w-72 h-72 rounded-full bg-[#7AD0F5]/30 blur-3xl" />
+          <div className="absolute -bottom-24 right-[28%] w-80 h-80 rounded-full bg-[#1D8A4E]/18 blur-3xl" />
+          <div className="absolute bottom-8 left-[18%] w-64 h-64 rounded-full bg-[#D92B2B]/12 blur-3xl" />
+        </div>
+
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-6 relative z-10">
+          {/* Top Header Glass Layer */}
+          <div className="glass-layer rounded-2xl px-6 sm:px-8 py-6 space-y-2.5">
+            <span className="glass-pill inline-block font-mono-code text-[11px] font-bold tracking-wider px-3.5 py-1 rounded-full text-[#C81E1E] uppercase">
               {lang === "en" ? "SPACE 01 : PLAYER" : "PETAK 01 : PEMAIN"}
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-[#141A17]">
@@ -480,19 +488,19 @@ export function MonopolyPortfolio() {
           </div>
 
           <div className="grid lg:grid-cols-[340px_1fr] gap-6 items-start">
-            {/* Left Layer Card: PLAYER PROFILE + Real Photo + Progress + Connect */}
-            <div className="bg-[#FFFDF7] border-2 border-[#E3DAC6] rounded-2xl shadow-[0_8px_22px_rgba(20,26,23,0.07)] p-5 space-y-4">
+            {/* Left Glass Layer: PLAYER PROFILE + Real Photo + Progress + Connect */}
+            <div className="glass-layer rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="font-display text-sm font-bold tracking-wider uppercase text-[#141A17]">
                   PLAYER PROFILE
                 </span>
-                <span className="font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF6EB] border border-[#E3DAC6] text-[#435249]">
+                <span className="glass-pill font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-full text-[#435249]">
                   TANGSEL, ID
                 </span>
               </div>
 
               {/* Clear Portrait Photo Frame */}
-              <div className="relative rounded-xl overflow-hidden border-2 border-[#E3DAC6] bg-[#CBD5E1] aspect-[4/4.3]">
+              <div className="relative rounded-xl overflow-hidden border border-white/80 shadow-sm bg-[#CBD5E1] aspect-[4/4.3]">
                 <Image
                   src="/bayu-profile.jpg"
                   alt="Muhamad Bayu Khayatullah"
@@ -501,10 +509,10 @@ export function MonopolyPortfolio() {
                   className="object-cover object-[50%_14%] brightness-[1.03] contrast-[1.02]"
                 />
                 <div
-                  className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#141A17]/55 via-[#141A17]/15 to-transparent pointer-events-none"
+                  className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#141A17]/50 via-[#141A17]/12 to-transparent pointer-events-none"
                   aria-hidden="true"
                 />
-                <div className="absolute inset-x-2.5 bottom-2.5 rounded-lg bg-[#166E3E]/92 backdrop-blur-xs border border-[#FFFDF7]/25 px-3 py-1.5 text-[#FFFDF7] shadow-md">
+                <div className="absolute inset-x-2.5 bottom-2.5 rounded-lg bg-[#156E3E]/72 backdrop-blur-md border border-white/35 px-3 py-1.5 text-[#FFFDF7] shadow-md">
                   <div className="flex items-center gap-1.5 font-mono-code text-[10px] font-bold tracking-wide">
                     <span className="w-2 h-2 rounded-full bg-[#4ADE80] shrink-0" />
                     <span>
@@ -527,7 +535,7 @@ export function MonopolyPortfolio() {
                   </span>
                   <span className="text-[#1D8A4E]">2024 – 2027</span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-[#DCECE2] overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-white/55 border border-white/80 overflow-hidden">
                   <div className="h-full bg-[#1D8A4E] w-[62%] rounded-full" />
                 </div>
                 <div className="text-[11px] text-[#435249] font-medium">
@@ -539,7 +547,7 @@ export function MonopolyPortfolio() {
               <div className="space-y-2 pt-1">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAF6EB]/65 border border-[#E3DAC6] hover:bg-[#FFF3C4] hover:border-[#141A17] transition-colors font-medium text-sm text-[#141A17]"
+                  className="glass-pill flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm text-[#141A17]"
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
                     <Mail className="w-4 h-4 text-[#D92B2B] shrink-0" />
@@ -551,7 +559,7 @@ export function MonopolyPortfolio() {
                   href={PROFILE.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAF6EB]/65 border border-[#E3DAC6] hover:bg-[#CBE6D4] hover:border-[#141A17] transition-colors font-medium text-sm text-[#141A17]"
+                  className="glass-pill flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm text-[#141A17]"
                 >
                   <span className="flex items-center gap-2.5">
                     <MessageCircle className="w-4 h-4 text-[#1D8A4E] shrink-0" />
@@ -563,7 +571,7 @@ export function MonopolyPortfolio() {
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAF6EB]/65 border border-[#E3DAC6] hover:bg-[#E6F2FC] hover:border-[#141A17] transition-colors font-medium text-sm text-[#141A17]"
+                  className="glass-pill flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm text-[#141A17]"
                 >
                   <span className="flex items-center gap-2.5">
                     <LinkedInIcon className="w-4 h-4 text-[#15489C] shrink-0" />
@@ -575,7 +583,7 @@ export function MonopolyPortfolio() {
                   href={PROFILE.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAF6EB]/65 border border-[#E3DAC6] hover:bg-[#FCE7F3] hover:border-[#141A17] transition-colors font-medium text-sm text-[#141A17]"
+                  className="glass-pill flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm text-[#141A17]"
                 >
                   <span className="flex items-center gap-2.5">
                     <InstagramIcon className="w-4 h-4 text-[#D93B8A] shrink-0" />
@@ -586,10 +594,10 @@ export function MonopolyPortfolio() {
               </div>
             </div>
 
-            {/* Right Column: Layered Profile Card, Education Card, and 3 Metrics */}
+            {/* Right Column: Clear Frosted Glass Profile, Education, and 3 Metrics */}
             <div className="space-y-5">
-              {/* Layer Card 1: > MY PROFILE */}
-              <div className="bg-[#FFFDF7] border-2 border-[#E3DAC6] rounded-2xl shadow-[0_8px_22px_rgba(20,26,23,0.07)] p-6 space-y-3.5">
+              {/* Glass Layer 1: > MY PROFILE */}
+              <div className="glass-layer rounded-2xl p-6 space-y-3.5">
                 <div className="font-mono-code text-xs font-bold text-[#C81E1E] tracking-wider uppercase">
                   &gt; {lang === "en" ? "MY PROFILE" : "PROFIL SAYA"}
                 </div>
@@ -610,7 +618,7 @@ export function MonopolyPortfolio() {
                   ].map((focus) => (
                     <span
                       key={focus}
-                      className="font-mono-code text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FAF6EB] border border-[#E3DAC6] text-[#141A17]"
+                      className="glass-pill font-mono-code text-[11px] font-bold px-2.5 py-1 rounded-lg text-[#141A17]"
                     >
                       #{focus}
                     </span>
@@ -618,15 +626,15 @@ export function MonopolyPortfolio() {
                 </div>
               </div>
 
-              {/* Layer Card 2: > EDUCATION */}
-              <div className="bg-[#FFFDF7] border-2 border-[#E3DAC6] rounded-2xl shadow-[0_8px_22px_rgba(20,26,23,0.07)] p-6 space-y-3.5">
+              {/* Glass Layer 2: > EDUCATION */}
+              <div className="glass-layer rounded-2xl p-6 space-y-3.5">
                 <div className="font-mono-code text-xs font-bold text-[#C81E1E] tracking-wider uppercase">
                   &gt; {lang === "en" ? "EDUCATION" : "PENDIDIKAN"}
                 </div>
                 <p className="text-sm sm:text-[15px] text-[#141A17] leading-relaxed">
                   {PROFILE.educationSummary[lang]}
                 </p>
-                <div className="pt-3 border-t border-[#ECE4D2] space-y-0.5">
+                <div className="pt-3 border-t border-white/70 space-y-0.5">
                   <div className="font-bold text-sm text-[#141A17]">
                     {lang === "en"
                       ? "Undergraduate Education (Aug 2024 – Aug 2027 Expected)"
@@ -643,12 +651,12 @@ export function MonopolyPortfolio() {
                 </div>
               </div>
 
-              {/* Bottom Row: 3 Layered Metric Cards */}
+              {/* Bottom Row: 3 Clear Glass Metric Cards */}
               <div className="grid sm:grid-cols-3 gap-4">
                 {PROFILE.metrics.map((m) => (
                   <div
                     key={m.value}
-                    className="bg-[#FFFDF7] border-2 border-[#E3DAC6] rounded-2xl shadow-[0_6px_18px_rgba(20,26,23,0.06)] px-4 py-5 text-center space-y-1"
+                    className="glass-layer rounded-2xl px-4 py-5 text-center space-y-1"
                   >
                     <div className="font-mono-code text-2xl font-extrabold text-[#141A17]">
                       {m.value}
