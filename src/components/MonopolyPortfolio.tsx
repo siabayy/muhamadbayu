@@ -34,6 +34,7 @@ import {
 } from "@/data/portfolio";
 import {
   BankerPortrait,
+  InstagramIcon,
   LinkedInIcon,
   PropertyVisual,
   ToolIcon,
@@ -454,117 +455,153 @@ export function MonopolyPortfolio() {
       </section>
 
       {/* ============================================
-          STAGE 01: PLAYER BANK & BIO (ABOUT)
+          STAGE 01: PLAYER PROFILE & BIO (ABOUT)
           ============================================ */}
-      <section id="about" className="py-16 md:py-20 bg-[#FAF6EB] border-b-4 border-[#141A17]">
-        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-10">
-          <div className="max-w-3xl space-y-2">
-            <span className="inline-block font-mono-code text-xs font-bold px-3 py-1 bg-[#D92B2B] text-[#FFFDF7] border-2 border-[#141A17] shadow-[3px_3px_0_#141A17]">
-              {lang === "en"
-                ? "SPACE 01 : PLAYER BANK & PASSBOOK"
-                : "PETAK 01 : BUKU BANK & PROFIL PEMAIN"}
+      <section
+        id="about"
+        className="py-16 md:py-20 bg-[#FAF6EB] border-b-4 border-[#141A17]"
+      >
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-6">
+          {/* Top Header Layer Card */}
+          <div className="bg-[#FFFDF7] border-2 border-[#E3DAC6] rounded-2xl shadow-[0_6px_18px_rgba(20,26,23,0.06)] px-6 sm:px-8 py-6 space-y-2.5">
+            <span className="inline-block font-mono-code text-[11px] font-bold tracking-wider px-3.5 py-1 rounded-full bg-[#FAF6EB] border border-[#E3DAC6] text-[#C81E1E] uppercase">
+              {lang === "en" ? "SPACE 01 : PLAYER" : "PETAK 01 : PEMAIN"}
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-[#141A17]">
               {lang === "en"
-                ? "Hello, I'm Muhamad Bayu!"
-                : "Halo, Saya Muhamad Bayu!"}
+                ? "HELLO, I'M MUHAMAD BAYU!"
+                : "HALO, SAYA MUHAMAD BAYU!"}
             </h2>
-            <p className="text-[#435249] text-base md:text-lg">
+            <p className="text-[#435249] text-sm sm:text-base">
               {lang === "en"
-                ? "Information Systems student at UIN Syarif Hidayatullah Jakarta with hands-on experience in data management, database reconciliation, dashboards, and campus leadership."
-                : "Mahasiswa Sistem Informasi UIN Syarif Hidayatullah Jakarta dengan pengalaman nyata di manajemen data, rekonsiliasi basis data, dashboard visualisasi, dan kepemimpinan organisasi."}
+                ? "Information Systems student at UIN Syarif Hidayatullah Jakarta"
+                : "Mahasiswa Sistem Informasi di UIN Syarif Hidayatullah Jakarta"}
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-[360px_1fr] gap-7 items-start">
-            {/* Player Passbook Card */}
-            <div className="deed-card-static overflow-hidden">
-              <div className="bg-[#1D8A4E] text-[#FFFDF7] px-5 py-3 border-b-3 border-[#141A17] flex items-center justify-between">
-                <span className="font-mono-code text-xs font-bold">
-                  PLAYER PASSBOOK
+          <div className="grid lg:grid-cols-[340px_1fr] gap-6 items-start">
+            {/* Left Layer Card: PLAYER PROFILE + Real Photo + Progress + Connect */}
+            <div className="bg-[#FFFDF7] border-2 border-[#E3DAC6] rounded-2xl shadow-[0_8px_22px_rgba(20,26,23,0.07)] p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="font-display text-sm font-bold tracking-wider uppercase text-[#141A17]">
+                  PLAYER PROFILE
                 </span>
-                <span className="font-mono-code text-xs font-bold bg-[#141A17] px-2 py-0.5 text-[#F6C324]">
+                <span className="font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF6EB] border border-[#E3DAC6] text-[#435249]">
                   TANGSEL, ID
                 </span>
               </div>
 
-              <div className="p-5 space-y-5">
-                {/* Academic Progress Bar */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between font-mono-code text-xs font-bold">
+              {/* Clear Portrait Photo Frame */}
+              <div className="relative rounded-xl overflow-hidden border-2 border-[#E3DAC6] bg-[#CBD5E1] aspect-[4/4.3]">
+                <Image
+                  src="/bayu-profile.jpg"
+                  alt="Muhamad Bayu Khayatullah"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 320px"
+                  className="object-cover object-[50%_14%] brightness-[1.03] contrast-[1.02]"
+                />
+                <div
+                  className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#141A17]/55 via-[#141A17]/15 to-transparent pointer-events-none"
+                  aria-hidden="true"
+                />
+                <div className="absolute inset-x-2.5 bottom-2.5 rounded-lg bg-[#166E3E]/92 backdrop-blur-xs border border-[#FFFDF7]/25 px-3 py-1.5 text-[#FFFDF7] shadow-md">
+                  <div className="flex items-center gap-1.5 font-mono-code text-[10px] font-bold tracking-wide">
+                    <span className="w-2 h-2 rounded-full bg-[#4ADE80] shrink-0" />
                     <span>
                       {lang === "en"
-                        ? "DEGREE PROGRESS"
-                        : "PROGRES STUDI S1"}
+                        ? "READY TO HIRE · OPEN TO OPPORTUNITIES"
+                        : "SIAP BERKOLABORASI · TERBUKA PELUANG"}
                     </span>
-                    <span className="text-[#1D8A4E]">2024 – 2027</span>
                   </div>
-                  <div className="w-full h-4 bg-[#CBE6D4] border-2 border-[#141A17] p-0.5">
-                    <div className="h-full bg-[#1D8A4E] w-[62%]" />
-                  </div>
-                  <div className="text-xs text-[#435249] font-semibold">
-                    UIN Syarif Hidayatullah Jakarta · Information Systems
+                  <div className="font-mono-code text-[10px] text-[#DCFCE7] pl-3.5 mt-0.5">
+                    PLAYER #01 : DATA SPECIALIST &amp; LEADER
                   </div>
                 </div>
+              </div>
 
-                {/* Quick Connect Buttons */}
-                <div className="space-y-2.5">
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="flex items-center justify-between px-3.5 py-2.5 bg-[#FFFDF7] border-2 border-[#141A17] shadow-[3px_3px_0_#141A17] hover:bg-[#F6C324] transition-colors font-semibold text-sm"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Mail className="w-4 h-4 text-[#D92B2B]" />
-                      {PROFILE.email}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={PROFILE.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between px-3.5 py-2.5 bg-[#FFFDF7] border-2 border-[#141A17] shadow-[3px_3px_0_#141A17] hover:bg-[#CBE6D4] transition-colors font-semibold text-sm"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <MessageCircle className="w-4 h-4 text-[#1D8A4E]" />
-                      WhatsApp ({PROFILE.phone})
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={PROFILE.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between px-3.5 py-2.5 bg-[#FFFDF7] border-2 border-[#141A17] shadow-[3px_3px_0_#141A17] hover:bg-[#E6F2FC] transition-colors font-semibold text-sm"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <LinkedInIcon className="w-4 h-4 text-[#15489C]" />
-                      LinkedIn Profile
-                    </span>
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+              {/* Academic Degree Progress Bar */}
+              <div className="space-y-1.5 pt-1">
+                <div className="flex items-center justify-between font-mono-code text-[11px] font-bold">
+                  <span className="text-[#141A17]">
+                    {lang === "en" ? "DEGREE PROGRESS" : "PROGRES STUDI"}
+                  </span>
+                  <span className="text-[#1D8A4E]">2024 – 2027</span>
                 </div>
+                <div className="w-full h-2 rounded-full bg-[#DCECE2] overflow-hidden">
+                  <div className="h-full bg-[#1D8A4E] w-[62%] rounded-full" />
+                </div>
+                <div className="text-[11px] text-[#435249] font-medium">
+                  UIN Syarif Hidayatullah Jakarta · Information Systems
+                </div>
+              </div>
+
+              {/* Social & Quick Connect List */}
+              <div className="space-y-2 pt-1">
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAF6EB]/65 border border-[#E3DAC6] hover:bg-[#FFF3C4] hover:border-[#141A17] transition-colors font-medium text-sm text-[#141A17]"
+                >
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <Mail className="w-4 h-4 text-[#D92B2B] shrink-0" />
+                    <span className="truncate">{PROFILE.email}</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-[#435249] shrink-0" />
+                </a>
+                <a
+                  href={PROFILE.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAF6EB]/65 border border-[#E3DAC6] hover:bg-[#CBE6D4] hover:border-[#141A17] transition-colors font-medium text-sm text-[#141A17]"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <MessageCircle className="w-4 h-4 text-[#1D8A4E] shrink-0" />
+                    <span>WhatsApp ({PROFILE.phone})</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-[#435249] shrink-0" />
+                </a>
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAF6EB]/65 border border-[#E3DAC6] hover:bg-[#E6F2FC] hover:border-[#141A17] transition-colors font-medium text-sm text-[#141A17]"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <LinkedInIcon className="w-4 h-4 text-[#15489C] shrink-0" />
+                    <span>LinkedIn Profile</span>
+                  </span>
+                  <ExternalLink className="w-4 h-4 text-[#435249] shrink-0" />
+                </a>
+                <a
+                  href={PROFILE.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAF6EB]/65 border border-[#E3DAC6] hover:bg-[#FCE7F3] hover:border-[#141A17] transition-colors font-medium text-sm text-[#141A17]"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <InstagramIcon className="w-4 h-4 text-[#D93B8A] shrink-0" />
+                    <span>Instagram Profile</span>
+                  </span>
+                  <ExternalLink className="w-4 h-4 text-[#435249] shrink-0" />
+                </a>
               </div>
             </div>
 
-            {/* Bio Dialog & 3 Banknote Metrics */}
-            <div className="space-y-6">
-              <div className="bg-[#FFFDF7] border-3 border-[#141A17] shadow-[6px_6px_0_#141A17] p-6 space-y-4">
-                <div className="inline-flex items-center gap-2 font-mono-code text-xs font-bold text-[#D92B2B]">
-                  &gt;{" "}
-                  {lang === "en"
-                    ? "BANKER'S PLAYER DOSSIER"
-                    : "DOKUMEN PROFIL PEMAIN"}
+            {/* Right Column: Layered Profile Card, Education Card, and 3 Metrics */}
+            <div className="space-y-5">
+              {/* Layer Card 1: > MY PROFILE */}
+              <div className="bg-[#FFFDF7] border-2 border-[#E3DAC6] rounded-2xl shadow-[0_8px_22px_rgba(20,26,23,0.07)] p-6 space-y-3.5">
+                <div className="font-mono-code text-xs font-bold text-[#C81E1E] tracking-wider uppercase">
+                  &gt; {lang === "en" ? "MY PROFILE" : "PROFIL SAYA"}
                 </div>
                 {PROFILE.bio[lang].map((paragraph, i) => (
                   <p
                     key={i}
-                    className="text-base text-[#141A17] leading-relaxed"
+                    className="text-sm sm:text-[15px] text-[#141A17] leading-relaxed"
                   >
                     {paragraph}
                   </p>
                 ))}
-                <div className="pt-2 flex flex-wrap gap-2">
+                <div className="pt-1 flex flex-wrap gap-2">
                   {[
                     lang === "en" ? "Data Management" : "Manajemen Data",
                     lang === "en" ? "Administration" : "Administrasi",
@@ -573,7 +610,7 @@ export function MonopolyPortfolio() {
                   ].map((focus) => (
                     <span
                       key={focus}
-                      className="font-mono-code text-xs font-bold px-2.5 py-1 bg-[#CBE6D4] border-2 border-[#141A17]"
+                      className="font-mono-code text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FAF6EB] border border-[#E3DAC6] text-[#141A17]"
                     >
                       #{focus}
                     </span>
@@ -581,16 +618,42 @@ export function MonopolyPortfolio() {
                 </div>
               </div>
 
+              {/* Layer Card 2: > EDUCATION */}
+              <div className="bg-[#FFFDF7] border-2 border-[#E3DAC6] rounded-2xl shadow-[0_8px_22px_rgba(20,26,23,0.07)] p-6 space-y-3.5">
+                <div className="font-mono-code text-xs font-bold text-[#C81E1E] tracking-wider uppercase">
+                  &gt; {lang === "en" ? "EDUCATION" : "PENDIDIKAN"}
+                </div>
+                <p className="text-sm sm:text-[15px] text-[#141A17] leading-relaxed">
+                  {PROFILE.educationSummary[lang]}
+                </p>
+                <div className="pt-3 border-t border-[#ECE4D2] space-y-0.5">
+                  <div className="font-bold text-sm text-[#141A17]">
+                    {lang === "en"
+                      ? "Undergraduate Education (Aug 2024 – Aug 2027 Expected)"
+                      : "Pendidikan S1 (Agu 2024 – Agu 2027)"}
+                  </div>
+                  <div className="text-sm text-[#435249]">
+                    Universitas Islam Negeri Syarif Hidayatullah Jakarta, Indonesia
+                  </div>
+                  <div className="text-sm font-medium text-[#1D8A4E]">
+                    {lang === "en"
+                      ? "Undergraduate Information Systems"
+                      : "S1 Sistem Informasi"}
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Row: 3 Layered Metric Cards */}
               <div className="grid sm:grid-cols-3 gap-4">
                 {PROFILE.metrics.map((m) => (
                   <div
                     key={m.value}
-                    className="bg-[#CBE6D4] border-3 border-[#141A17] shadow-[5px_5px_0_#141A17] p-4 text-center space-y-1"
+                    className="bg-[#FFFDF7] border-2 border-[#E3DAC6] rounded-2xl shadow-[0_6px_18px_rgba(20,26,23,0.06)] px-4 py-5 text-center space-y-1"
                   >
                     <div className="font-mono-code text-2xl font-extrabold text-[#141A17]">
                       {m.value}
                     </div>
-                    <div className="text-xs font-bold uppercase text-[#14241C]">
+                    <div className="text-[11px] font-bold uppercase tracking-wide text-[#435249]">
                       {m.label[lang]}
                     </div>
                   </div>
@@ -1215,6 +1278,18 @@ export function MonopolyPortfolio() {
                 <span className="flex items-center gap-3 font-semibold">
                   <LinkedInIcon className="w-5 h-5 text-[#7AD0F5]" />
                   linkedin.com/in/muhamad-bayu-khayatullah
+                </span>
+                <ExternalLink className="w-4 h-4 text-[#F6C324]" />
+              </a>
+              <a
+                href={PROFILE.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between px-4 py-3 bg-[#1C3328] border-2 border-[#2D4D3D] hover:border-[#F6C324] transition-colors"
+              >
+                <span className="flex items-center gap-3 font-semibold">
+                  <InstagramIcon className="w-5 h-5 text-[#F472B6]" />
+                  @mhdbayyy · Instagram
                 </span>
                 <ExternalLink className="w-4 h-4 text-[#F6C324]" />
               </a>

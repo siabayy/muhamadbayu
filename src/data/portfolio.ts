@@ -130,15 +130,21 @@ export const PROFILE = {
   phone: "089636394107",
   whatsappUrl: "https://wa.me/6289636394107",
   linkedinUrl: "https://www.linkedin.com/in/muhamad-bayu-khayatullah",
+  instagramUrl:
+    "https://www.instagram.com/mhdbayyy?hvrq=MXdnZjl3b2dkeG1iZA%3D%3D&utm_source=qr",
   bio: {
     en: [
-      "I am an Information Systems undergraduate at UIN Syarif Hidayatullah Jakarta with a strong passion for data management, administration, and networking, driven by the courage to keep learning both on and off campus.",
-      "Experienced as a Staff Data Specialist at Career Center UIN Jakarta and an active leader in HIMSI UIN Jakarta, I enjoy building crucial projects—from database reconciliation (Pustipanda & PDDIKTI) and real-time dashboards to large-scale outreach and community initiatives—collaborating effectively in teams or independently.",
+      "A Data Specialist with experience at Career Center UIN Jakarta managing institutional data using tools such as KNIME Analytics, Looker Studio, Tableau, MySQL, and Microsoft Office—covering data extraction, cleaning, cross-validation (Pustipanda & PDDIKTI), and real-time visualization.",
+      "With strong analytical and problem-solving abilities, I turn raw datasets into clean, accurate insights and final evaluation reports that support operational and strategic decision-making.",
     ],
     id: [
-      "Saya adalah mahasiswa S1 Sistem Informasi di UIN Syarif Hidayatullah Jakarta dengan minat kuat di bidang manajemen data, administrasi, dan networking, serta semangat untuk terus belajar di dalam maupun di luar kampus.",
-      "Berpengalaman sebagai Staff Data Specialist di Career Center UIN Jakarta dan aktif memimpin di HIMSI UIN Jakarta, saya terbiasa mengerjakan proyek penting—mulai dari rekonsiliasi basis data (Pustipanda & PDDIKTI) dan dashboard real-time hingga koordinasi program dan penggalangan dana—baik dalam tim maupun secara mandiri.",
+      "Berpengalaman sebagai Staff Data Specialist di Career Center UIN Jakarta dalam mengelola siklus data menggunakan KNIME Analytics, Looker Studio, Tableau, MySQL, dan Microsoft Office—mulai dari ekstraksi, pembersihan, validasi silang (Pustipanda & PDDIKTI), hingga visualisasi real-time.",
+      "Dengan kemampuan analisis dan pemecahan masalah yang kuat, saya terbiasa mengolah data mentah menjadi insight akurat dan laporan evaluasi akhir untuk mendukung pengambilan keputusan.",
     ],
+  },
+  educationSummary: {
+    en: "I am an undergraduate Information Systems student at UIN Syarif Hidayatullah Jakarta with a strong interest in data management, administration, and networking. Through organizational leadership at HIMSI UIN Jakarta and team projects, I continue sharpening teamwork, critical thinking, communication, and time management.",
+    id: "Mahasiswa S1 Sistem Informasi di UIN Syarif Hidayatullah Jakarta dengan minat kuat pada manajemen data, administrasi, dan networking. Melalui peran aktif di HIMSI UIN Jakarta serta berbagai proyek tim, saya terus mengasah kerja sama tim, berpikir kritis, komunikasi, dan manajemen waktu.",
   },
   metrics: [
     {
@@ -214,8 +220,8 @@ export const HERO_MENU_ITEMS = [
     },
     tag: { en: "CONNECT", id: "KONTAK" },
     preview: {
-      en: "Connect via Email, WhatsApp (089636394107), LinkedIn, or send a direct message.",
-      id: "Terhubung lewat Email, WhatsApp (089636394107), LinkedIn, atau kirim pesan langsung.",
+      en: "Connect via Email, WhatsApp (089636394107), LinkedIn, Instagram, or send a direct message.",
+      id: "Terhubung lewat Email, WhatsApp (089636394107), LinkedIn, Instagram, atau kirim pesan langsung.",
     },
   },
 ];
