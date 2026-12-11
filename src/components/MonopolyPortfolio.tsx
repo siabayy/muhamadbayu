@@ -427,31 +427,25 @@ export function MonopolyPortfolio() {
                   aria-hidden="true"
                 />
                 <HeroMonopolyPropsBackdrop />
-                <div
-                  className="relative z-20 h-full aspect-[474/826] translate-x-[24px] sm:translate-x-[26px] translate-y-[25px] sm:translate-y-[26px]"
-                  style={{
-                    clipPath:
-                      "polygon(0% 0%, 100% 0%, 100% 100%, 62% 100%, 62% 91.3%, 0% 91.3%)",
-                  }}
-                >
+                <div className="relative z-20 h-full aspect-[474/826] translate-x-[22px] sm:translate-x-[24px] translate-y-[27px] sm:translate-y-[29px]">
                   <Image
                     src="/bayu-hero-cutout.png"
                     alt="Muhamad Bayu Khayatullah"
                     fill
                     priority
                     sizes="(max-width: 1024px) 220px, 220px"
-                    className="object-contain object-bottom drop-shadow-[0_10px_18px_rgba(12,35,64,0.28)]"
+                    className="object-contain object-bottom drop-shadow-[0_6px_12px_rgba(12,35,64,0.18)]"
                   />
                 </div>
               </div>
 
-              {/* Bottom Identity Bar (Frosted Glass Beneath Unclipped Sneaker) */}
-              <div className="relative z-10 bg-white/64 backdrop-blur-xl border border-white/90 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_6px_18px_rgba(12,35,64,0.12),inset_0_1px_1px_rgba(255,255,255,0.95)]">
-                <div>
-                  <div className="font-display text-lg font-bold uppercase leading-tight text-[#141A17]">
+              {/* Bottom Identity Bar (Frosted Ice Glass Beneath Unclipped Sneaker) */}
+              <div className="relative z-10 bg-gradient-to-br from-white/85 via-[#E8F3FB]/72 to-[#D4E9F8]/78 backdrop-blur-xl border-2 border-white/95 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-[0_10px_26px_rgba(12,35,64,0.16),inset_0_1.5px_2px_rgba(255,255,255,0.98)]">
+                <div className="min-w-0">
+                  <div className="font-display text-[15.5px] sm:text-[17px] font-bold uppercase leading-tight text-[#141A17] tracking-normal">
                     {PROFILE.name}
                   </div>
-                  <div className="font-mono-code text-[11px] text-[#435249] font-bold">
+                  <div className="font-mono-code text-[10px] sm:text-[10.5px] text-[#435249] font-bold">
                     UIN SYARIF HIDAYATULLAH JAKARTA
                   </div>
                 </div>
