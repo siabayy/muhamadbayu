@@ -66,7 +66,10 @@ export function MonopolyPortfolio() {
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
-  const [formSent, setFormSent] = useState(false);
+  const [formStatus, setFormStatus] = useState<
+    "idle" | "sending" | "sent" | "needs_activation" | "error"
+  >("idle");
+  const [formErrorMsg, setFormErrorMsg] = useState("");
 
   // Snappy Monopoly Preloader
   useEffect(() => {
@@ -119,16 +122,74 @@ export function MonopolyPortfolio() {
     return PROPERTY_PROJECTS.filter((p) => p.category === activeFilter);
   }, [activeFilter]);
 
-  const handleContactSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const openMailtoFallback = () => {
     const subject = encodeURIComponent(
-      `[Monopoly Portfolio] Message from ${contactName}`
+      `[Portfolio Inquiry] Message from ${contactName || "Recruiter"}`
     );
     const body = encodeURIComponent(
       `Name: ${contactName}\nEmail: ${contactEmail}\n\nMessage:\n${contactMessage}`
     );
     window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    setFormSent(true);
+  };
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (formStatus === "sending") return;
+
+    setFormStatus("sending");
+    setFormErrorMsg("");
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: contactName.trim(),
+          email: contactEmail.trim(),
+          _replyto: contactEmail.trim(),
+          _subject: `[Monopoly Portfolio] Direct Message from ${contactName.trim()}`,
+          _template: "table",
+          _captcha: "false",
+          message: contactMessage.trim(),
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        success?: string | boolean;
+        message?: string;
+      };
+
+      if (res.ok && (data.success === "true" || data.success === true)) {
+        setFormStatus("sent");
+        setContactName("");
+        setContactEmail("");
+        setContactMessage("");
+      } else if (
+        res.ok &&
+        typeof data.message === "string" &&
+        data.message.toLowerCase().includes("activat")
+      ) {
+        setFormStatus("needs_activation");
+      } else {
+        setFormStatus("error");
+        setFormErrorMsg(
+          data.message ||
+            (lang === "en"
+              ? "Unable to send directly right now. You can use the Email App button below."
+              : "Gagal mengirim langsung saat ini. Silakan gunakan tombol Buka Aplikasi Email di bawah.")
+        );
+      }
+    } catch {
+      setFormStatus("error");
+      setFormErrorMsg(
+        lang === "en"
+          ? "Network error while sending message. Please use the Email App button below."
+          : "Terjadi gangguan jaringan. Silakan gunakan tombol Buka Aplikasi Email di bawah."
+      );
+    }
   };
 
   const navItems = [
@@ -974,16 +1035,24 @@ export function MonopolyPortfolio() {
       </section>
 
       {/* ============================================
-          STAGE 03: FEATURED PROPERTIES (PROJECTS)
+          STAGE 03: FEATURED PROPERTIES (FROSTED COLORED GLASS)
           ============================================ */}
       <section
         id="projects"
-        className="py-16 md:py-20 bg-[#FAF6EB] border-b-4 border-[#141A17]"
+        className="relative py-16 md:py-20 bg-[#F2ECE0] border-b-4 border-[#141A17] overflow-hidden"
       >
-        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-8">
+        {/* Ambient Soft Glows Behind Frosted Glass Cards */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+          <div className="absolute -top-24 left-[10%] w-80 h-80 rounded-full bg-[#15489C]/16 blur-3xl" />
+          <div className="absolute top-1/3 right-[8%] w-80 h-80 rounded-full bg-[#1D8A4E]/18 blur-3xl" />
+          <div className="absolute bottom-8 left-[28%] w-72 h-72 rounded-full bg-[#D92B2B]/14 blur-3xl" />
+          <div className="absolute -bottom-20 right-[22%] w-80 h-80 rounded-full bg-[#F6C324]/24 blur-3xl" />
+        </div>
+
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-8 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div className="max-w-2xl space-y-2">
-              <span className="inline-block font-mono-code text-xs font-bold px-3 py-1 bg-[#1D8A4E] text-[#FFFDF7] border-2 border-[#141A17] shadow-[3px_3px_0_#141A17]">
+              <span className="glass-header-green inline-block font-mono-code text-xs font-bold px-3.5 py-1 rounded-full text-[#FFFDF7] border border-white/60 shadow-sm">
                 {lang === "en"
                   ? "SPACE 03 : OWNED PROPERTIES & INITIATIVES"
                   : "PETAK 03 : PROPERTI & PROYEK UTAMA"}
@@ -1026,10 +1095,10 @@ export function MonopolyPortfolio() {
                   onClick={() => {
                     setActiveFilter(tab.id);
                   }}
-                  className={`font-mono-code text-xs font-bold px-3.5 py-2 border-2 border-[#141A17] cursor-pointer transition-all ${
+                  className={`font-mono-code text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer transition-all ${
                     activeFilter === tab.id
-                      ? "bg-[#D92B2B] text-[#FFFDF7] shadow-[3px_3px_0_#141A17]"
-                      : "bg-[#FFFDF7] text-[#141A17] hover:bg-[#F6C324]"
+                      ? "glass-header-red text-[#FFFDF7] border border-white/60 shadow-md"
+                      : "glass-pill text-[#141A17]"
                   }`}
                 >
                   {tab.label}
@@ -1040,33 +1109,37 @@ export function MonopolyPortfolio() {
 
           <div className="grid md:grid-cols-2 gap-7">
             {filteredProjects.map((project) => {
-              const colorStyle = PROPERTY_COLOR_STYLES[project.color];
+              const headerClass =
+                project.color === "darkblue"
+                  ? "glass-header-blue text-[#FFFDF7]"
+                  : project.color === "green"
+                  ? "glass-header-green text-[#FFFDF7]"
+                  : project.color === "red"
+                  ? "glass-header-red text-[#FFFDF7]"
+                  : "glass-header-gold text-[#141A17]";
+
               return (
                 <article
                   key={project.id}
-                  className="deed-card flex flex-col justify-between overflow-hidden"
+                  className="glass-deed-card rounded-2xl flex flex-col justify-between overflow-hidden transition-transform duration-200 hover:-translate-y-1"
                 >
                   <div>
-                    {/* Classic Monopoly Deed Colored Header Band */}
+                    {/* Frosted Colored Monopoly Deed Header */}
                     <div
-                      className="px-5 py-3 border-b-3 border-[#141A17] flex items-center justify-between gap-2"
-                      style={{
-                        backgroundColor: colorStyle.bg,
-                        color: colorStyle.text,
-                      }}
+                      className={`${headerClass} px-5 py-3 flex items-center justify-between gap-2`}
                     >
                       <span className="font-mono-code text-[11px] font-bold">
                         {project.badge[lang]}
                       </span>
-                      <span className="font-mono-code text-[11px] font-bold px-2 py-0.5 bg-[#FFFDF7] text-[#141A17] border border-[#141A17]">
+                      <span className="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white/85 text-[#141A17] border border-white">
                         {project.metricChip}
                       </span>
                     </div>
 
                     {/* Visual Preview */}
-                    <div className="relative h-48 border-b-3 border-[#141A17] bg-[#141A17] overflow-hidden">
+                    <div className="relative h-48 border-b border-white/60 bg-[#141A17] overflow-hidden">
                       <PropertyVisual type={project.visualType} />
-                      <span className="absolute top-2.5 right-2.5 font-mono-code text-[10px] font-bold px-2 py-0.5 bg-[#F6C324] text-[#141A17] border-2 border-[#141A17]">
+                      <span className="banner-gold-glass absolute top-2.5 right-2.5 font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-lg text-[#141A17]">
                         {project.status[lang]}
                       </span>
                     </div>
@@ -1086,7 +1159,7 @@ export function MonopolyPortfolio() {
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="font-mono-code text-[11px] font-bold px-2 py-0.5 bg-[#CBE6D4] border border-[#141A17]"
+                            className="glass-pill font-mono-code text-[11px] font-bold px-2.5 py-1 rounded-lg text-[#141A17]"
                           >
                             {tag}
                           </span>
@@ -1101,7 +1174,7 @@ export function MonopolyPortfolio() {
                       onClick={() => {
                         setActiveModal({ type: "project", project });
                       }}
-                      className="mono-btn bg-[#F6C324] text-[#141A17] px-4 py-2 text-xs"
+                      className="banner-gold-glass inline-flex items-center gap-2 rounded-xl text-[#141A17] px-4 py-2 font-display font-bold uppercase tracking-wide text-xs cursor-pointer transition-transform hover:-translate-y-0.5"
                     >
                       {lang === "en"
                         ? "INSPECT PROPERTY DEED"
@@ -1120,15 +1193,22 @@ export function MonopolyPortfolio() {
       </section>
 
       {/* ============================================
-          STAGE 04: CHANCE & COMMUNITY CHEST (ACHIEVEMENTS)
+          STAGE 04: CHANCE & COMMUNITY CHEST (FROSTED GLASS)
           ============================================ */}
       <section
         id="achievements"
-        className="py-16 md:py-20 bg-[#CBE6D4] border-b-4 border-[#141A17]"
+        className="relative py-16 md:py-20 bg-[#D0E9DA] border-b-4 border-[#141A17] overflow-hidden"
       >
-        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-8">
+        {/* Ambient Soft Glows Behind Chance & Chest Glass Cards */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+          <div className="absolute -top-20 left-[14%] w-80 h-80 rounded-full bg-[#F37C22]/22 blur-3xl" />
+          <div className="absolute top-1/4 right-[12%] w-80 h-80 rounded-full bg-[#1C7ED6]/22 blur-3xl" />
+          <div className="absolute -bottom-24 left-[35%] w-80 h-80 rounded-full bg-[#F6C324]/22 blur-3xl" />
+        </div>
+
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-8 relative z-10">
           <div className="max-w-3xl space-y-2">
-            <span className="inline-block font-mono-code text-xs font-bold px-3 py-1 bg-[#F37C22] text-[#141A17] border-2 border-[#141A17] shadow-[3px_3px_0_#141A17]">
+            <span className="glass-header-orange inline-block font-mono-code text-xs font-bold px-3.5 py-1 rounded-full text-[#141A17] border border-white/75 shadow-sm">
               {lang === "en"
                 ? "SPACE 04 : CHANCE & COMMUNITY CHEST"
                 : "PETAK 04 : KARTU CHANCE & DANA UMUM"}
@@ -1155,17 +1235,17 @@ export function MonopolyPortfolio() {
                   onClick={() => {
                     setActiveModal({ type: "chance", card });
                   }}
-                  className={`deed-card text-left flex flex-col justify-between overflow-hidden cursor-pointer ${
-                    isChance ? "chance-pattern" : "chest-pattern"
+                  className={`rounded-2xl text-left flex flex-col justify-between overflow-hidden cursor-pointer ${
+                    isChance ? "glass-chance-card" : "glass-chest-card"
                   }`}
                 >
                   <div>
                     <div
-                      className="px-4 py-2.5 border-b-3 border-[#141A17] flex items-center justify-between"
-                      style={{
-                        backgroundColor: isChance ? "#F37C22" : "#1C7ED6",
-                        color: isChance ? "#141A17" : "#FFFDF7",
-                      }}
+                      className={`px-4 py-2.5 flex items-center justify-between ${
+                        isChance
+                          ? "glass-header-orange text-[#141A17]"
+                          : "glass-header-chest text-[#FFFDF7]"
+                      }`}
                     >
                       <span className="font-mono-code text-[10px] font-bold">
                         {card.category[lang]}
@@ -1175,7 +1255,7 @@ export function MonopolyPortfolio() {
                       </span>
                     </div>
                     <div className="p-4 space-y-2">
-                      <span className="inline-block font-mono-code text-[10px] font-bold px-2 py-0.5 bg-[#FFFDF7] border border-[#141A17]">
+                      <span className="glass-pill inline-block font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-md text-[#141A17]">
                         {card.year}
                       </span>
                       <h3 className="font-display text-lg font-bold uppercase text-[#141A17] leading-snug">
@@ -1200,8 +1280,8 @@ export function MonopolyPortfolio() {
             })}
           </div>
 
-          {/* Interactive Board Roll Strip Banner */}
-          <div className="bg-[#14241C] text-[#FFFDF7] border-4 border-[#141A17] shadow-[8px_8px_0_#141A17] p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          {/* Interactive Board Roll Strip Banner (Dark Frosted Glass) */}
+          <div className="glass-dark-panel rounded-2xl text-[#FFFDF7] p-6 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="space-y-1 text-center md:text-left">
               <div className="font-mono-code text-xs font-bold text-[#F6C324]">
                 {lang === "en"
@@ -1219,7 +1299,7 @@ export function MonopolyPortfolio() {
               onClick={() => {
                 setDiceModalOpen(true);
               }}
-              className="mono-btn bg-[#F6C324] text-[#141A17] px-6 py-3 text-sm shrink-0"
+              className="banner-gold-glass inline-flex items-center gap-2 rounded-xl text-[#141A17] px-6 py-3 font-display font-bold uppercase tracking-wide text-sm shrink-0 cursor-pointer transition-transform hover:-translate-y-0.5"
             >
               <Dices className="w-5 h-5" />
               {lang === "en" ? "OPEN MONOPOLY BOARD" : "BUKA PAPAN MONOPOLI"}
@@ -1229,24 +1309,31 @@ export function MonopolyPortfolio() {
       </section>
 
       {/* ============================================
-          STAGE 05: FREE PARKING / CONNECT (CONTACT)
+          CORNER SPACE: FREE PARKING / CONNECT (FROSTED GLASS)
           ============================================ */}
       <section
         id="contact"
-        className="py-16 md:py-20 bg-[#14241C] text-[#FFFDF7] border-b-4 border-[#141A17]"
+        className="relative py-16 md:py-20 bg-[#102019] text-[#FFFDF7] border-b-4 border-[#141A17] overflow-hidden"
       >
-        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-start">
+        {/* Ambient Emerald, Gold & Sky Glows Behind Glass Panels */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+          <div className="absolute -top-24 left-[8%] w-80 h-80 rounded-full bg-[#1D8A4E]/28 blur-3xl" />
+          <div className="absolute top-1/3 right-[10%] w-80 h-80 rounded-full bg-[#F6C324]/18 blur-3xl" />
+          <div className="absolute -bottom-24 left-[32%] w-80 h-80 rounded-full bg-[#1C7ED6]/20 blur-3xl" />
+        </div>
+
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-start relative z-10">
           <div className="space-y-6">
-            <div className="space-y-2">
-              <span className="inline-block font-mono-code text-xs font-bold px-3 py-1 bg-[#F6C324] text-[#141A17] border-2 border-[#141A17]">
+            <div className="space-y-2.5">
+              <span className="banner-gold-glass inline-block font-mono-code text-xs font-bold px-3.5 py-1 rounded-full text-[#141A17]">
                 {lang === "en"
                   ? "CORNER SPACE : FREE PARKING & CONNECT"
                   : "SUDUT PAPAN : FREE PARKING & KONTAK"}
               </span>
               <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase">
                 {lang === "en"
-                  ? "Let's Build & Collaborate!"
-                  : "Mari Berdiskusi & Berkolaborasi!"}
+                  ? "Let's know & Collaborate!"
+                  : "Mari Mengenal & Berkolaborasi!"}
               </h2>
               <p className="text-[#CBE6D4] text-base leading-relaxed">
                 {lang === "en"
@@ -1258,7 +1345,7 @@ export function MonopolyPortfolio() {
             <div className="space-y-3">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="flex items-center justify-between px-4 py-3 bg-[#1C3328] border-2 border-[#2D4D3D] hover:border-[#F6C324] transition-colors"
+                className="glass-dark-panel rounded-xl flex items-center justify-between px-4 py-3.5 hover:border-[#F6C324]/80 transition-all hover:-translate-y-0.5"
               >
                 <span className="flex items-center gap-3 font-semibold">
                   <Mail className="w-5 h-5 text-[#F6C324]" />
@@ -1270,10 +1357,10 @@ export function MonopolyPortfolio() {
                 href={PROFILE.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between px-4 py-3 bg-[#1C3328] border-2 border-[#2D4D3D] hover:border-[#F6C324] transition-colors"
+                className="glass-dark-panel rounded-xl flex items-center justify-between px-4 py-3.5 hover:border-[#F6C324]/80 transition-all hover:-translate-y-0.5"
               >
                 <span className="flex items-center gap-3 font-semibold">
-                  <MessageCircle className="w-5 h-5 text-[#1D8A4E]" />
+                  <MessageCircle className="w-5 h-5 text-[#4ADE80]" />
                   WhatsApp / Phone: {PROFILE.phone}
                 </span>
                 <ExternalLink className="w-4 h-4 text-[#F6C324]" />
@@ -1282,7 +1369,7 @@ export function MonopolyPortfolio() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between px-4 py-3 bg-[#1C3328] border-2 border-[#2D4D3D] hover:border-[#F6C324] transition-colors"
+                className="glass-dark-panel rounded-xl flex items-center justify-between px-4 py-3.5 hover:border-[#F6C324]/80 transition-all hover:-translate-y-0.5"
               >
                 <span className="flex items-center gap-3 font-semibold">
                   <LinkedInIcon className="w-5 h-5 text-[#7AD0F5]" />
@@ -1294,7 +1381,7 @@ export function MonopolyPortfolio() {
                 href={PROFILE.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between px-4 py-3 bg-[#1C3328] border-2 border-[#2D4D3D] hover:border-[#F6C324] transition-colors"
+                className="glass-dark-panel rounded-xl flex items-center justify-between px-4 py-3.5 hover:border-[#F6C324]/80 transition-all hover:-translate-y-0.5"
               >
                 <span className="flex items-center gap-3 font-semibold">
                   <InstagramIcon className="w-5 h-5 text-[#F472B6]" />
@@ -1305,21 +1392,23 @@ export function MonopolyPortfolio() {
             </div>
           </div>
 
-          {/* Direct Message Deed Form */}
+          {/* Direct Message Frosted Glass Form */}
           <form
             onSubmit={handleContactSubmit}
-            className="bg-[#FAF6EB] text-[#141A17] border-4 border-[#141A17] shadow-[8px_8px_0_#0d1812] p-6 space-y-4"
+            className="glass-deed-card rounded-2xl text-[#141A17] p-6 space-y-4 bg-white/82"
           >
-            <div className="font-mono-code text-xs font-bold text-[#D92B2B] uppercase border-b-2 border-[#141A17] pb-2">
-              {lang === "en"
-                ? "BANK TELEGRAM · SEND DIRECT OFFER"
-                : "TELEGRAM BANK · KIRIM PESAN LANGSUNG"}
+            <div className="border-b border-[#141A17]/15 pb-3">
+              <span className="banner-gold-glass inline-block font-mono-code text-xs font-bold px-3 py-1 rounded-lg text-[#141A17] uppercase">
+                {lang === "en"
+                  ? "SEND DIRECT MESSAGES"
+                  : "KIRIM PESAN LANGSUNG"}
+              </span>
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="cName"
-                className="block font-mono-code text-xs font-bold uppercase"
+                className="block font-mono-code text-xs font-bold uppercase text-[#141A17]"
               >
                 {lang === "en" ? "PLAYER NAME" : "NAMA ANDA"}
               </label>
@@ -1332,14 +1421,14 @@ export function MonopolyPortfolio() {
                 placeholder={
                   lang === "en" ? "e.g. Ahmad Fauzan" : "mis. Ahmad Fauzan"
                 }
-                className="w-full px-3.5 py-2.5 bg-[#FFFDF7] border-2 border-[#141A17] text-sm focus:outline-none focus:ring-2 focus:ring-[#F6C324]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/75 backdrop-blur-sm border border-[#141A17]/20 text-sm text-[#141A17] focus:outline-none focus:ring-2 focus:ring-[#F6C324]"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="cEmail"
-                className="block font-mono-code text-xs font-bold uppercase"
+                className="block font-mono-code text-xs font-bold uppercase text-[#141A17]"
               >
                 {lang === "en" ? "YOUR EMAIL" : "EMAIL ANDA"}
               </label>
@@ -1350,14 +1439,14 @@ export function MonopolyPortfolio() {
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full px-3.5 py-2.5 bg-[#FFFDF7] border-2 border-[#141A17] text-sm focus:outline-none focus:ring-2 focus:ring-[#F6C324]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/75 backdrop-blur-sm border border-[#141A17]/20 text-sm text-[#141A17] focus:outline-none focus:ring-2 focus:ring-[#F6C324]"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="cMsg"
-                className="block font-mono-code text-xs font-bold uppercase"
+                className="block font-mono-code text-xs font-bold uppercase text-[#141A17]"
               >
                 {lang === "en" ? "MESSAGE" : "PESAN"}
               </label>
@@ -1372,23 +1461,65 @@ export function MonopolyPortfolio() {
                     ? "Tell me about your project, role, or collaboration..."
                     : "Ceritakan proyek, peluang kerja, atau kolaborasi Anda..."
                 }
-                className="w-full px-3.5 py-2.5 bg-[#FFFDF7] border-2 border-[#141A17] text-sm focus:outline-none focus:ring-2 focus:ring-[#F6C324]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/75 backdrop-blur-sm border border-[#141A17]/20 text-sm text-[#141A17] focus:outline-none focus:ring-2 focus:ring-[#F6C324]"
               />
             </div>
 
             <button
               type="submit"
-              className="mono-btn bg-[#D92B2B] text-[#FFFDF7] w-full py-3 text-base"
+              disabled={formStatus === "sending"}
+              className="banner-red-glass rounded-xl text-[#FFFDF7] w-full py-3 font-display font-bold uppercase tracking-wide text-base cursor-pointer transition-transform hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {lang === "en" ? "SEND MESSAGE ➔" : "KIRIM PESAN ➔"}
+              {formStatus === "sending"
+                ? lang === "en"
+                  ? "SENDING MESSAGE..."
+                  : "MENGIRIM PESAN..."
+                : lang === "en"
+                ? "SEND MESSAGE ➔"
+                : "KIRIM PESAN ➔"}
             </button>
 
-            {formSent && (
-              <div className="p-3 bg-[#CBE6D4] border-2 border-[#141A17] font-mono-code text-xs font-bold text-[#141A17]">
+            {formStatus === "sent" && (
+              <div className="p-3.5 rounded-xl bg-[#DCFCE7]/85 border border-[#16A34A]/40 font-mono-code text-xs font-bold text-[#14532D]">
                 ✓{" "}
                 {lang === "en"
-                  ? "Message prepared! Opening your mail client..."
-                  : "Pesan siap dikirim! Membuka aplikasi email Anda..."}
+                  ? `Message delivered directly to ${PROFILE.email}! Thank you for reaching out.`
+                  : `Pesan berhasil terkirim langsung ke ${PROFILE.email}! Terima kasih telah menghubungi.`}
+              </div>
+            )}
+
+            {formStatus === "needs_activation" && (
+              <div className="p-3.5 rounded-xl bg-[#FEF3C7]/90 border border-[#D97706]/40 font-mono-code text-xs font-bold text-[#78350F] space-y-2">
+                <div>
+                  !{" "}
+                  {lang === "en"
+                    ? `Activation email sent to ${PROFILE.email}. Click "Activate Form" once in Gmail to complete direct delivery.`
+                    : `Email aktivasi dikirim ke ${PROFILE.email}. Klik "Activate Form" sekali di Gmail untuk mengaktifkan pengiriman langsung.`}
+                </div>
+                <button
+                  type="button"
+                  onClick={openMailtoFallback}
+                  className="underline cursor-pointer"
+                >
+                  {lang === "en"
+                    ? "Or send via Email App now →"
+                    : "Atau kirim lewat aplikasi Email sekarang →"}
+                </button>
+              </div>
+            )}
+
+            {formStatus === "error" && (
+              <div className="p-3.5 rounded-xl bg-[#FEE2E2]/90 border border-[#DC2626]/40 font-mono-code text-xs font-bold text-[#7F1D1D] space-y-2">
+                <div>✕ {formErrorMsg}</div>
+                <button
+                  type="button"
+                  onClick={openMailtoFallback}
+                  className="underline cursor-pointer"
+                >
+                  {lang === "en"
+                    ? "Open Email App to send directly →"
+                    : "Buka aplikasi Email untuk mengirim →"}
+                </button>
               </div>
             )}
           </form>
