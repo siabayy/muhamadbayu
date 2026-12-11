@@ -33,7 +33,7 @@ import {
   type Lang,
 } from "@/data/portfolio";
 import {
-  BankerPortrait,
+  HeroMonopolyPropsBackdrop,
   InstagramIcon,
   LinkedInIcon,
   PropertyVisual,
@@ -181,22 +181,22 @@ export function MonopolyPortfolio() {
         }}
       />
 
-      {/* Sticky Monopoly Board Navbar */}
-      <header className="sticky top-0 z-30 bg-[#FAF6EB]/95 backdrop-blur-xs border-b-3 border-[#141A17]">
+      {/* Sticky Frosted-Glass Monopoly Navbar */}
+      <header className="sticky top-0 z-30 bg-white/75 backdrop-blur-md border-b border-white/70 shadow-[0_4px_18px_rgba(12,35,64,0.08)]">
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <a
             href="#hero"
             className="flex items-center gap-2.5 group shrink-0"
           >
-            <span className="w-9 h-9 bg-[#D92B2B] text-[#FFFDF7] border-2 border-[#141A17] shadow-[2px_2px_0_#141A17] flex items-center justify-center font-display font-bold text-lg group-hover:bg-[#F6C324] group-hover:text-[#141A17] transition-colors">
+            <span className="w-9 h-9 rounded-lg bg-[#D92B2B] text-[#FFFDF7] border border-white/60 shadow-sm flex items-center justify-center font-display font-bold text-lg group-hover:bg-[#F6C324] group-hover:text-[#141A17] transition-colors">
               GO
             </span>
-            <span className="font-display font-bold text-lg tracking-wide uppercase hidden sm:inline">
+            <span className="font-display font-bold text-lg tracking-wide uppercase hidden sm:inline text-[#141A17]">
               BAYU<span className="text-[#D92B2B]">.</span>BOARD
             </span>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-5">
+          <nav className="hidden lg:flex items-center gap-6">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -208,14 +208,14 @@ export function MonopolyPortfolio() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             {/* Language Switcher */}
             <button
               type="button"
               onClick={() => {
                 setLang((prev) => (prev === "en" ? "id" : "en"));
               }}
-              className="px-2.5 py-1.5 bg-[#FFFDF7] border-2 border-[#141A17] shadow-[2px_2px_0_#141A17] font-mono-code text-xs font-bold cursor-pointer hover:bg-[#F6C324]"
+              className="px-3 py-1.5 rounded-xl bg-white/70 backdrop-blur-sm border border-[#141A17]/20 shadow-xs font-mono-code text-xs font-bold cursor-pointer hover:bg-[#F6C324] transition-colors"
               aria-label="Toggle language"
               title={
                 lang === "en"
@@ -238,7 +238,7 @@ export function MonopolyPortfolio() {
               onClick={() => {
                 setDiceModalOpen(true);
               }}
-              className="mono-btn bg-[#F6C324] text-[#141A17] px-3 sm:px-4 py-1.5 text-xs sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-xl bg-white/80 hover:bg-[#F6C324] text-[#141A17] border border-[#141A17]/20 shadow-sm px-3.5 sm:px-4 py-1.5 font-display font-bold uppercase tracking-wide text-xs sm:text-sm cursor-pointer transition-colors"
             >
               <Dices className="w-4 h-4" />
               <span>{lang === "en" ? "ROLL DICE" : "KOCOK DADU"}</span>
@@ -248,7 +248,7 @@ export function MonopolyPortfolio() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden p-1.5 bg-[#FFFDF7] border-2 border-[#141A17] shadow-[2px_2px_0_#141A17] cursor-pointer"
+              className="lg:hidden p-1.5 rounded-xl bg-white/80 border border-[#141A17]/20 shadow-xs cursor-pointer"
               aria-label="Toggle mobile menu"
             >
               {mobileMenuOpen ? (
@@ -262,7 +262,7 @@ export function MonopolyPortfolio() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#FAF6EB] border-t-2 border-[#141A17] px-4 py-3 grid grid-cols-2 gap-2">
+          <div className="lg:hidden bg-white/90 backdrop-blur-md border-t border-[#141A17]/15 px-4 py-3 grid grid-cols-2 gap-2">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -270,7 +270,7 @@ export function MonopolyPortfolio() {
                 onClick={() => {
                   setMobileMenuOpen(false);
                 }}
-                className="px-3 py-2 bg-[#FFFDF7] border-2 border-[#141A17] font-display font-bold uppercase text-sm text-center"
+                className="px-3 py-2 rounded-xl bg-white/80 border border-[#141A17]/15 font-display font-bold uppercase text-sm text-center"
               >
                 {item.label}
               </a>
@@ -300,15 +300,15 @@ export function MonopolyPortfolio() {
         </div>
 
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 relative z-10 flex flex-col justify-between">
-          {/* Classic Red Monopoly Title Banner */}
+          {/* Glossy Rounded Red Monopoly Title Banner */}
           <div className="text-center space-y-2.5">
-            <div className="inline-block bg-[#D92B2B] border-4 border-[#141A17] shadow-[7px_7px_0_#141A17] px-6 sm:px-11 py-2.5 sm:py-3.5 -rotate-1">
-              <h1 className="font-display text-3xl sm:text-5xl md:text-[54px] font-bold text-[#FFFDF7] uppercase tracking-wider drop-shadow-[3px_3px_0_#141A17] leading-none">
+            <div className="inline-block rounded-2xl bg-gradient-to-b from-[#EF3B3B]/95 to-[#C81E1E]/92 backdrop-blur-md border border-white/55 shadow-[0_14px_30px_rgba(0,0,0,0.3)] px-6 sm:px-11 py-2.5 sm:py-3.5 -rotate-1">
+              <h1 className="font-display text-3xl sm:text-5xl md:text-[54px] font-bold text-[#FFFDF7] uppercase tracking-wider drop-shadow-[2px_3px_0_rgba(20,26,23,0.55)] leading-none">
                 {PROFILE.name}
               </h1>
             </div>
             <div>
-              <span className="inline-block bg-[#F6C324] border-3 border-[#141A17] shadow-[4px_4px_0_#141A17] px-4 py-1 font-mono-code text-xs sm:text-sm font-bold uppercase text-[#141A17]">
+              <span className="inline-block rounded-xl bg-[#F6C324]/95 backdrop-blur-sm border border-white/70 shadow-[0_6px_16px_rgba(0,0,0,0.22)] px-4 py-1 font-mono-code text-xs sm:text-sm font-bold uppercase text-[#141A17]">
                 {PROFILE.role[lang]}
               </span>
             </div>
@@ -319,17 +319,17 @@ export function MonopolyPortfolio() {
             <AnimatedHeroDice onClick={() => setDiceModalOpen(true)} />
           </div>
 
-          {/* Two-Column Board Console (Menu + Framed Token Portrait) */}
+          {/* Two-Column Frosted Glass Board Console */}
           <div className="grid lg:grid-cols-[1.32fr_0.92fr] gap-5 items-stretch">
-            {/* Left: Interactive Monopoly Command Menu */}
+            {/* Left: Dark Frosted Smoke Glass Command Menu */}
             <div
-              className="bg-[#0e1a14]/95 backdrop-blur-xs text-[#FFFDF7] border-4 border-[#141A17] shadow-[8px_8px_0_#141A17] p-4 sm:p-5 flex flex-col justify-between focus:outline-none"
+              className="bg-[#0a1917]/60 backdrop-blur-xl text-[#FFFDF7] border border-white/30 rounded-2xl shadow-[0_18px_42px_rgba(6,20,38,0.34),inset_0_1px_1px_rgba(255,255,255,0.25)] p-4 sm:p-5 flex flex-col justify-between focus:outline-none"
               tabIndex={0}
               onKeyDown={handleHeroKeyDown}
               aria-label="Portfolio Board Navigation Menu"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-[#2A4738]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/15">
                   <span className="font-mono-code text-xs font-bold text-[#F6C324]">
                     &gt;{" "}
                     {lang === "en"
@@ -353,10 +353,10 @@ export function MonopolyPortfolio() {
                             setActiveHeroIdx(idx);
                           }
                         }}
-                        className={`flex items-center justify-between gap-3 px-3.5 py-2 border-2 transition-all ${
+                        className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border transition-all ${
                           isActive
-                            ? "bg-[#F6C324] text-[#141A17] border-[#FFFDF7] translate-x-1 shadow-[3px_3px_0_#141A17]"
-                            : "bg-[#192c22] text-[#FFFDF7] border-[#2D4D3D] hover:border-[#F6C324]"
+                            ? "bg-[#F6C324] text-[#141A17] border-white/80 shadow-[0_6px_18px_rgba(246,195,36,0.35)] translate-x-1"
+                            : "bg-white/10 text-[#FFFDF7] border-white/15 hover:bg-white/18 hover:border-[#F6C324]/60"
                         }`}
                       >
                         <span className="flex items-center gap-2.5 font-display text-base sm:text-lg font-bold uppercase">
@@ -370,10 +370,10 @@ export function MonopolyPortfolio() {
                           <span>{item.label[lang]}</span>
                         </span>
                         <span
-                          className={`font-mono-code text-[10px] font-bold px-2 py-0.5 border ${
+                          className={`font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-md border ${
                             isActive
                               ? "bg-[#141A17] text-[#F6C324] border-[#141A17]"
-                              : "bg-[#122019] text-[#CBE6D4] border-[#2D4D3D]"
+                              : "bg-black/30 text-[#CBE6D4] border-white/20"
                           }`}
                         >
                           {item.tag[lang]}
@@ -385,8 +385,8 @@ export function MonopolyPortfolio() {
               </div>
 
               {/* Info Preview + Quick Dice Trigger */}
-              <div className="space-y-2.5 pt-2 border-t-2 border-[#2A4738]">
-                <div className="bg-[#09120e] border-2 border-[#2D4D3D] px-3 py-2 font-mono-code text-xs text-[#CBE6D4] flex items-start gap-2">
+              <div className="space-y-2.5 pt-2 border-t border-white/15">
+                <div className="rounded-xl bg-black/35 border border-white/15 px-3 py-2 font-mono-code text-xs text-[#CBE6D4] flex items-start gap-2">
                   <span className="text-[#F6C324] font-bold shrink-0">
                     BANK&gt;
                   </span>
@@ -398,7 +398,7 @@ export function MonopolyPortfolio() {
                     onClick={() => {
                       setDiceModalOpen(true);
                     }}
-                    className="mono-btn bg-[#D92B2B] text-[#FFFDF7] px-4 py-1.5 text-xs sm:text-sm"
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#EF3B3B] to-[#C81E1E] hover:from-[#F04E4E] hover:to-[#D92B2B] text-[#FFFDF7] border border-white/40 shadow-md px-4 py-2 font-display font-bold uppercase tracking-wide text-xs sm:text-sm cursor-pointer transition-all"
                   >
                     <Dices className="w-4 h-4" />
                     {lang === "en"
@@ -414,33 +414,50 @@ export function MonopolyPortfolio() {
               </div>
             </div>
 
-            {/* Right: Framed Monopoly Tycoon Portrait Card */}
-            <div className="bg-[#FAF6EB] border-4 border-[#141A17] shadow-[8px_8px_0_#141A17] p-4 flex flex-col justify-between">
-              <div className="flex items-center justify-between pb-2.5 border-b-2 border-[#141A17]">
-                <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-bold bg-[#1D8A4E] text-[#FFFDF7] px-2.5 py-0.5 border-2 border-[#141A17]">
-                  <TopHatToken className="w-4 h-4" />
-                  TOKEN: TOP HAT
+            {/* Right: Clear Frosted White Glass Card with Bayu Cutout & Monopoly Props */}
+            <div className="bg-white/68 backdrop-blur-xl border border-white/85 rounded-2xl shadow-[0_18px_42px_rgba(6,20,38,0.28),inset_0_1.5px_1px_rgba(255,255,255,0.9)] p-4 flex flex-col justify-between">
+              <div className="flex items-center justify-between pb-2">
+                <span className="inline-flex items-center gap-1.5 font-mono-code text-[11px] font-bold rounded-full bg-[#16A34A] text-[#FFFDF7] px-3 py-1 shadow-xs">
+                  <GraduationCap className="w-3.5 h-3.5" />
+                  MAHASISWA
                 </span>
                 <span className="font-mono-code text-[11px] font-bold text-[#D92B2B]">
                   PLAYER #01
                 </span>
               </div>
 
-              <div className="my-2.5 border-3 border-[#141A17] bg-[#CBE6D4] overflow-hidden aspect-[4/3.8] max-h-[245px] mx-auto w-full">
-                <BankerPortrait className="w-full h-full object-contain" />
+              {/* Cutout Portrait Frame with Floating Monopoly Props */}
+              <div className="relative my-1.5 mx-auto w-full max-w-[330px] h-[252px] flex items-end justify-center">
+                {/* Inner Frosted Mint Card Behind Cutout */}
+                <div
+                  className="absolute inset-x-8 top-4 bottom-2 rounded-2xl bg-[#DDF0E8]/75 border border-white/90 shadow-inner overflow-hidden"
+                  aria-hidden="true"
+                />
+                <HeroMonopolyPropsBackdrop />
+                <div className="relative z-10 w-full h-full">
+                  <Image
+                    src="/bayu-hero-cutout.png"
+                    alt="Muhamad Bayu Khayatullah"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 90vw, 330px"
+                    className="object-contain object-bottom drop-shadow-[0_10px_16px_rgba(12,35,64,0.25)]"
+                  />
+                </div>
               </div>
 
-              <div className="bg-[#FFFDF7] border-2 border-[#141A17] p-3 flex items-center justify-between gap-2">
+              {/* Bottom Identity Bar */}
+              <div className="bg-white/80 backdrop-blur-md border border-white/90 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-xs">
                 <div>
-                  <div className="font-display text-lg font-bold uppercase leading-tight">
+                  <div className="font-display text-lg font-bold uppercase leading-tight text-[#141A17]">
                     {PROFILE.name}
                   </div>
                   <div className="font-mono-code text-[11px] text-[#435249] font-bold">
                     UIN SYARIF HIDAYATULLAH JAKARTA
                   </div>
                 </div>
-                <span className="font-mono-code text-[10px] font-bold px-2 py-1 bg-[#F6C324] border-2 border-[#141A17] shrink-0">
-                  IS &apos;24
+                <span className="font-mono-code text-[10px] font-bold px-2.5 py-1 rounded-lg bg-[#F6C324] border border-white/80 text-[#141A17] shrink-0 shadow-xs">
+                  SI &apos;24
                 </span>
               </div>
             </div>
