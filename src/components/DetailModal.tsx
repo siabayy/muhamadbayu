@@ -50,7 +50,7 @@ export function DetailModal({ modal, onClose, lang }: DetailModalProps) {
               >
                 <div>
                   <div className="font-mono-code text-[11px] font-bold opacity-90">
-                    {p.deedNumber} · {p.period}
+                    {p.period}
                   </div>
                   <h3 className="font-display text-2xl font-bold uppercase mt-0.5">
                     {p.title[lang]}
@@ -90,7 +90,7 @@ export function DetailModal({ modal, onClose, lang }: DetailModalProps) {
                   </div>
                   <div className="bg-[#FFFDF7] border-2 border-[#141A17] p-2.5">
                     <div className="font-mono-code text-[10px] text-[#435249] font-bold">
-                      {lang === "en" ? "DEED VALUE" : "NILAI PROPERTI"}
+                      {lang === "en" ? "PROPERTY VALUE" : "NILAI PROPERTI"}
                     </div>
                     <div className="font-mono-code text-xs font-bold text-[#D92B2B] mt-0.5">
                       {p.deedPrice}
@@ -104,7 +104,7 @@ export function DetailModal({ modal, onClose, lang }: DetailModalProps) {
 
                 <div className="bg-[#FFFDF7] border-2 border-[#141A17] p-4 space-y-2.5">
                   <div className="font-mono-code text-xs font-bold text-[#141A17] uppercase">
-                    {lang === "en" ? "TITLE DEED DELIVERABLES:" : "HASIL & KONTRIBUSI UTAMA:"}
+                    {lang === "en" ? "KEY DELIVERABLES:" : "HASIL & KONTRIBUSI UTAMA:"}
                   </div>
                   <ul className="space-y-2">
                     {p.highlights[lang].map((item, idx) => (
@@ -136,7 +136,7 @@ export function DetailModal({ modal, onClose, lang }: DetailModalProps) {
             <div className="bg-[#15489C] text-[#FFFDF7] px-6 py-4 border-b-4 border-[#141A17] flex items-center justify-between">
               <div>
                 <div className="font-mono-code text-[11px] font-bold">
-                  {lang === "en" ? "OFFICIAL TITLE DEED · WORK EXPERIENCE" : "SERTIFIKAT RESMI · PENGALAMAN KERJA"}
+                  {lang === "en" ? "WORK EXPERIENCE DETAILS" : "DETAIL PENGALAMAN KERJA"}
                 </div>
                 <h3 className="font-display text-2xl font-bold uppercase mt-0.5">
                   {WORK_EXPERIENCE[0].org}
@@ -186,7 +186,7 @@ export function DetailModal({ modal, onClose, lang }: DetailModalProps) {
               <div>
                 <div className="font-mono-code text-[11px] font-bold">
                   {lang === "en"
-                    ? "COMPLETE ORGANIZATIONAL LEDGER (7 ROLES)"
+                    ? "COMPLETE ORGANIZATIONAL ROLES (7 ROLES)"
                     : "DAFTAR LENGKAP PENGALAMAN ORGANISASI (7 PERAN)"}
                 </div>
                 <h3 className="font-display text-2xl font-bold uppercase mt-0.5">
@@ -214,24 +214,18 @@ export function DetailModal({ modal, onClose, lang }: DetailModalProps) {
                     className="bg-[#FFFDF7] border-3 border-[#141A17] shadow-[4px_4px_0_#141A17] overflow-hidden"
                   >
                     <div
-                      className="px-4 py-2 border-b-2 border-[#141A17] flex items-center justify-between gap-2"
+                      className="px-4 py-2 border-b-2 border-[#141A17] flex items-center justify-end gap-2"
                       style={{ backgroundColor: c.bg, color: c.text }}
                     >
-                      <span className="font-mono-code text-[11px] font-bold">
-                        {org.deedCode}
-                      </span>
                       <span className="font-mono-code text-[11px] font-bold">
                         {org.period}
                       </span>
                     </div>
                     <div className="p-4 space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
                         <h4 className="font-display text-lg font-bold uppercase text-[#141A17]">
                           {org.role[lang]}
                         </h4>
-                        <span className="font-mono-code text-[11px] font-bold px-2 py-0.5 bg-[#CBE6D4] border border-[#141A17]">
-                          {org.deedValue}
-                        </span>
                       </div>
                       <div className="flex flex-wrap items-center gap-3 text-xs text-[#435249] font-semibold">
                         <span className="inline-flex items-center gap-1">

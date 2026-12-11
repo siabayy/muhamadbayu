@@ -781,7 +781,7 @@ export function MonopolyPortfolio() {
                       <Briefcase className="w-5 h-5" />
                       <span className="font-display text-xl font-bold uppercase">
                         {lang === "en"
-                          ? "WORK EXPERIENCE DEED"
+                          ? "WORK EXPERIENCE"
                           : "PENGALAMAN KERJA"}
                       </span>
                     </div>
@@ -792,9 +792,6 @@ export function MonopolyPortfolio() {
 
                   <div className="p-5 space-y-4">
                     <div>
-                      <div className="font-mono-code text-[11px] font-bold text-[#1D8A4E]">
-                        {work.deedCode}
-                      </div>
                       <h3 className="font-display text-2xl font-bold uppercase text-[#141A17]">
                         {work.role[lang]}
                       </h3>
@@ -838,7 +835,7 @@ export function MonopolyPortfolio() {
                       className="inline-flex items-center gap-2 rounded-xl bg-[#1E293B]/90 hover:bg-[#0F172A] text-[#FFFDF7] border border-white/25 shadow-md px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs cursor-pointer transition-all"
                     >
                       {lang === "en"
-                        ? "INSPECT FULL WORK DEED"
+                        ? "INSPECT FULL WORK DETAILS"
                         : "LIHAT DETAIL PENGALAMAN KERJA"}
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
@@ -846,28 +843,23 @@ export function MonopolyPortfolio() {
                 </div>
               ))}
 
-              {/* Education Railroads (Dark Frosted Glass) */}
+              {/* Education (Dark Frosted Glass) */}
               <div className="glass-deed-card rounded-2xl overflow-hidden">
                 <div className="glass-header-dark text-[#FFFDF7] px-5 py-3.5 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <GraduationCap className="w-5 h-5 text-[#F6C324]" />
                     <span className="font-display text-xl font-bold uppercase">
-                      {lang === "en"
-                        ? "EDUCATION RAILROADS"
-                        : "RIWAYAT PENDIDIKAN"}
+                      {lang === "en" ? "EDUCATION" : "RIWAYAT PENDIDIKAN"}
                     </span>
                   </div>
                   <span className="font-mono-code text-[11px] px-2.5 py-0.5 rounded-md bg-white/10 border border-[#F6C324]/45 text-[#F6C324] font-bold">
-                    4 STATIONS
+                    4 LEVELS
                   </span>
                 </div>
                 <div className="p-5 divide-y divide-white/65">
                   {EDUCATION_ITEMS.map((edu) => (
                     <div key={edu.id} className="py-3 first:pt-0 last:pb-0">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="glass-pill font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-md text-[#141A17]">
-                          {edu.deedCode}
-                        </span>
+                      <div className="flex flex-wrap items-center justify-end gap-2">
                         <span
                           className={`font-mono-code text-[11px] font-bold ${
                             edu.active ? "text-[#1D8A4E]" : "text-[#435249]"
@@ -920,9 +912,6 @@ export function MonopolyPortfolio() {
                           >
                             {org.period}
                           </span>
-                          <span className="font-mono-code text-[10px] font-bold text-[#1D8A4E]">
-                            {org.deedValue}
-                          </span>
                         </div>
                         <h4 className="font-display text-lg font-bold uppercase text-[#141A17]">
                           {org.role[lang]}
@@ -946,7 +935,7 @@ export function MonopolyPortfolio() {
                     className="banner-gold-glass inline-flex items-center justify-center gap-2 rounded-xl text-[#141A17] px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs w-full cursor-pointer transition-transform hover:-translate-y-0.5"
                   >
                     {lang === "en"
-                      ? "OPEN ALL 7 ORGANIZATIONAL DEEDS (MILAD, PR, ENGLISH CLUB)"
+                      ? "OPEN ALL 7 ORGANIZATIONAL ROLES (MILAD, PR, ENGLISH CLUB)"
                       : "LIHAT SEMUA 7 PERAN ORGANISASI (MILAD, HUMAS, ENGLISH CLUB)"}
                     <ArrowRight className="w-4 h-4" />
                   </button>
@@ -1051,22 +1040,12 @@ export function MonopolyPortfolio() {
 
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-8 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-            <div className="max-w-2xl space-y-2">
-              <span className="glass-header-green inline-block font-mono-code text-xs font-bold px-3.5 py-1 rounded-full text-[#FFFDF7] border border-white/60 shadow-sm">
-                {lang === "en"
-                  ? "SPACE 03 : OWNED PROPERTIES & INITIATIVES"
-                  : "PETAK 03 : PROPERTI & PROYEK UTAMA"}
-              </span>
+            <div className="max-w-2xl">
               <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-[#141A17]">
                 {lang === "en"
                   ? "Featured Portfolio Properties"
                   : "Properti & Studi Kasus Pilihan"}
               </h2>
-              <p className="text-[#435249] text-base">
-                {lang === "en"
-                  ? "Key data pipelines, large-scale outreach campaigns, training evaluations, and fundraising initiatives from Bayu's CV."
-                  : "Pipeline data, kampanye outreach berskala besar, evaluasi pelatihan, dan inisiatif penggalangan dana dari CV Bayu."}
-              </p>
             </div>
 
             {/* Category Filter Tabs */}
@@ -1177,7 +1156,7 @@ export function MonopolyPortfolio() {
                       className="banner-gold-glass inline-flex items-center gap-2 rounded-xl text-[#141A17] px-4 py-2 font-display font-bold uppercase tracking-wide text-xs cursor-pointer transition-transform hover:-translate-y-0.5"
                     >
                       {lang === "en"
-                        ? "INSPECT PROPERTY DEED"
+                        ? "INSPECT PROPERTY"
                         : "BUKA DETAIL PROPERTI"}
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
@@ -1207,22 +1186,12 @@ export function MonopolyPortfolio() {
         </div>
 
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-8 relative z-10">
-          <div className="max-w-3xl space-y-2">
-            <span className="glass-header-orange inline-block font-mono-code text-xs font-bold px-3.5 py-1 rounded-full text-[#141A17] border border-white/75 shadow-sm">
-              {lang === "en"
-                ? "SPACE 04 : CHANCE & COMMUNITY CHEST"
-                : "PETAK 04 : KARTU CHANCE & DANA UMUM"}
-            </span>
+          <div className="max-w-3xl">
             <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-[#141A17]">
               {lang === "en"
                 ? "Achievements, Courses & Milestones"
                 : "Prestasi, Kursus & Pencapaian"}
             </h2>
-            <p className="text-[#14241C] text-base">
-              {lang === "en"
-                ? "Click any Chance (?) or Community Chest card to inspect Bayu's competition recognition, 6-year English course, and milestones."
-                : "Klik kartu Chance (?) atau Community Chest untuk melihat detail prestasi lomba, kursus Bahasa Inggris 6 tahun, dan pencapaian lainnya."}
-            </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -1278,32 +1247,6 @@ export function MonopolyPortfolio() {
                 </button>
               );
             })}
-          </div>
-
-          {/* Interactive Board Roll Strip Banner (Dark Frosted Glass) */}
-          <div className="glass-dark-panel rounded-2xl text-[#FFFDF7] p-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="space-y-1 text-center md:text-left">
-              <div className="font-mono-code text-xs font-bold text-[#F6C324]">
-                {lang === "en"
-                  ? "INTERACTIVE BOARD MINI-GAME"
-                  : "MINI-GAME PAPAN MONOPOLI"}
-              </div>
-              <h3 className="font-display text-2xl font-bold uppercase">
-                {lang === "en"
-                  ? "Want to roll the dice and explore Bayu's Monopoly Board?"
-                  : "Ingin mengocok dadu dan menelusuri papan Monopoli Bayu?"}
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setDiceModalOpen(true);
-              }}
-              className="banner-gold-glass inline-flex items-center gap-2 rounded-xl text-[#141A17] px-6 py-3 font-display font-bold uppercase tracking-wide text-sm shrink-0 cursor-pointer transition-transform hover:-translate-y-0.5"
-            >
-              <Dices className="w-5 h-5" />
-              {lang === "en" ? "OPEN MONOPOLY BOARD" : "BUKA PAPAN MONOPOLI"}
-            </button>
           </div>
         </div>
       </section>
