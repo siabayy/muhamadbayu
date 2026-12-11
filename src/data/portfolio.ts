@@ -46,6 +46,7 @@ export interface EducationItem {
 export interface OrgExperience {
   id: string;
   deedCode: string;
+  category: "himsi" | "other";
   color: PropertyColor;
   period: string;
   active?: boolean;
@@ -327,8 +328,9 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
   {
     id: "himsi-spiritual",
     deedCode: "DEED #02 · GREEN",
+    category: "himsi",
     color: "green",
-    period: "Jul 2026 – Present",
+    period: "Jul 2026 - Present",
     active: true,
     role: {
       en: "Head of Spiritual Division",
@@ -349,8 +351,9 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
   {
     id: "himsi-internal",
     deedCode: "DEED #03 · RED",
+    category: "himsi",
     color: "red",
-    period: "Jul 2025 – May 2026",
+    period: "Jul 2025 - May 2026",
     role: {
       en: "Staff Biro Internal",
       id: "Staff Biro Internal",
@@ -370,8 +373,9 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
   {
     id: "meetup-16",
     deedCode: "DEED #04 · ORANGE",
+    category: "himsi",
     color: "orange",
-    period: "Oct 2025 – Nov 2025",
+    period: "Oct 2025 - Nov 2025",
     role: {
       en: "Mentor — Meet UP 16.0",
       id: "Mentor — Meet UP 16.0",
@@ -381,9 +385,8 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
     deedValue: "$200M",
     bullets: {
       en: [
-        "Provided guidance to new Information Systems students to familiarize them with the internal environment of the study program.",
+        "Guided new Information Systems students to familiarize them with the internal environment of the study program.",
         "Accompanied and facilitated students throughout activities, from the dance performance to the closing ceremony.",
-        "Guided new students continuously from the beginning of the activity until departure.",
       ],
       id: [
         "Membimbing mahasiswa baru Sistem Informasi agar mengenal lingkungan internal program studi.",
@@ -395,6 +398,7 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
   {
     id: "milad-himsi",
     deedCode: "DEED #05 · YELLOW",
+    category: "himsi",
     color: "yellow",
     period: "Oct 2025",
     role: {
@@ -418,6 +422,7 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
   {
     id: "networking-himsi",
     deedCode: "DEED #06 · PINK",
+    category: "himsi",
     color: "pink",
     period: "Sep 2025",
     role: {
@@ -439,6 +444,7 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
   {
     id: "ramadhan-himsi",
     deedCode: "DEED #07 · LIGHT BLUE",
+    category: "himsi",
     color: "lightblue",
     period: "Mar 2025",
     role: {
@@ -460,8 +466,9 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
   {
     id: "english-club",
     deedCode: "DEED #08 · BROWN",
+    category: "other",
     color: "brown",
-    period: "May 2022 – Feb 2023",
+    period: "May 2022 - Feb 2023",
     role: {
       en: "Head of The Activity Science Division",
       id: "Ketua Divisi Activity Science",

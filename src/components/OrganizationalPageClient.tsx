@@ -1,0 +1,226 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, Building2 } from "lucide-react";
+import { ORG_EXPERIENCE, type PropertyColor } from "@/data/portfolio";
+import { OrgSceneArtwork } from "@/components/OrgSceneArtwork";
+
+type FilterCategory = "all" | "himsi" | "other";
+
+const ORG_PILL_GLASS_STYLES: Record<
+  PropertyColor,
+  { background: string; color: string; shadow: string }
+> = {
+  green: {
+    background:
+      "linear-gradient(135deg, rgba(29, 138, 78, 0.92), rgba(21, 128, 61, 0.78))",
+    color: "#FFFFFF",
+    shadow: "0 6px 14px rgba(29, 138, 78, 0.28)",
+  },
+  red: {
+    background:
+      "linear-gradient(135deg, rgba(217, 43, 43, 0.92), rgba(185, 28, 28, 0.78))",
+    color: "#FFFFFF",
+    shadow: "0 6px 14px rgba(217, 43, 43, 0.28)",
+  },
+  orange: {
+    background:
+      "linear-gradient(135deg, rgba(243, 124, 34, 0.94), rgba(234, 88, 12, 0.8))",
+    color: "#FFFFFF",
+    shadow: "0 6px 14px rgba(243, 124, 34, 0.28)",
+  },
+  yellow: {
+    background:
+      "linear-gradient(135deg, rgba(235, 179, 24, 0.94), rgba(217, 152, 8, 0.8))",
+    color: "#FFFFFF",
+    shadow: "0 6px 14px rgba(217, 152, 8, 0.26)",
+  },
+  pink: {
+    background:
+      "linear-gradient(135deg, rgba(223, 74, 147, 0.92), rgba(190, 24, 93, 0.78))",
+    color: "#FFFFFF",
+    shadow: "0 6px 14px rgba(217, 59, 138, 0.26)",
+  },
+  lightblue: {
+    background:
+      "linear-gradient(135deg, rgba(94, 194, 238, 0.94), rgba(56, 172, 224, 0.8))",
+    color: "#FFFFFF",
+    shadow: "0 6px 14px rgba(56, 172, 224, 0.26)",
+  },
+  brown: {
+    background:
+      "linear-gradient(135deg, rgba(164, 140, 116, 0.94), rgba(133, 110, 88, 0.82))",
+    color: "#FFFFFF",
+    shadow: "0 6px 14px rgba(133, 110, 88, 0.26)",
+  },
+  darkblue: {
+    background:
+      "linear-gradient(135deg, rgba(21, 72, 156, 0.92), rgba(37, 99, 235, 0.78))",
+    color: "#FFFFFF",
+    shadow: "0 6px 14px rgba(21, 72, 156, 0.26)",
+  },
+  railroad: {
+    background:
+      "linear-gradient(135deg, rgba(20, 26, 23, 0.9), rgba(51, 65, 85, 0.78))",
+    color: "#FFFFFF",
+    shadow: "0 6px 14px rgba(20, 26, 23, 0.24)",
+  },
+  utility: {
+    background:
+      "linear-gradient(135deg, rgba(71, 85, 105, 0.92), rgba(51, 65, 85, 0.78))",
+    color: "#FFFFFF",
+    shadow: "0 6px 14px rgba(71, 85, 105, 0.24)",
+  },
+};
+
+export function OrganizationalPageClient() {
+  const [filter, setFilter] = useState<FilterCategory>("all");
+
+  const filteredRoles = ORG_EXPERIENCE.filter((item) => {
+    if (filter === "all") return true;
+    return item.category === filter;
+  });
+
+  const isAllView = filter === "all";
+
+  return (
+    <main className="min-h-screen bg-[#D0E9DA] text-[#141A17] relative overflow-x-clip py-8 sm:py-12">
+      {/* Subtle Pastel Ambient Glows matching Space 02 frosted canvas */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute -top-20 left-8 w-80 h-80 rounded-full bg-[#FFFFFF]/55 blur-3xl" />
+        <div className="absolute top-28 right-12 w-96 h-96 rounded-full bg-[#A8E0C2]/55 blur-3xl" />
+        <div className="absolute bottom-12 left-1/3 w-96 h-96 rounded-full bg-[#FFF2CC]/55 blur-3xl" />
+        <div className="absolute bottom-0 right-16 w-80 h-80 rounded-full bg-[#B7D7F2]/45 blur-3xl" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Back button */}
+        <Link
+          href="/#deeds"
+          className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3B4A41]"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          BACK TO EXPERIENCE
+        </Link>
+
+        {/* Title & Filter Pills */}
+        <div className="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-[54px] font-bold uppercase tracking-tight text-[#141A17] leading-none">
+            ORGANIZATIONAL
+          </h1>
+
+          <div
+            role="tablist"
+            aria-label="Filter organizational roles"
+            className="glass-pill inline-flex items-center self-start sm:self-auto rounded-full p-1 gap-1"
+          >
+            {(
+              [
+                { id: "all", label: `ALL (${ORG_EXPERIENCE.length})` },
+                { id: "himsi", label: "HIMSI" },
+                { id: "other", label: "OTHER" },
+              ] as const
+            ).map((tab) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(tab.id)}
+                  className={`rounded-full px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                    active
+                      ? "bg-gradient-to-br from-[#1D8A4E] to-[#15803D] text-white border border-white/60 shadow-[0_4px_12px_rgba(29,138,78,0.28)]"
+                      : "text-[#3B4A41] hover:bg-white/55"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Frosted Glass Organizational Bento Grid (3 top + 4 bottom on ALL view) */}
+        <div
+          className={`mt-8 grid gap-5 ${
+            isAllView
+              ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-12"
+              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+          }`}
+        >
+          {filteredRoles.map((org, idx) => {
+            const pillStyle = ORG_PILL_GLASS_STYLES[org.color];
+            const isParagraphStyle =
+              org.id === "himsi-spiritual" || org.id === "himsi-internal";
+            const colSpanClass = isAllView
+              ? idx < 3
+                ? "lg:col-span-4"
+                : "lg:col-span-3"
+              : "";
+
+            return (
+              <article
+                key={org.id}
+                className={`glass-deed-card rounded-2xl p-2.5 flex flex-col h-full transition-transform duration-200 hover:-translate-y-0.5 ${colSpanClass}`}
+              >
+                {/* Activity Visual Banner + Overlapping Colored Glass Period Pill */}
+                <div className="relative">
+                  <div className="h-36 sm:h-40 w-full rounded-xl overflow-hidden bg-[#CBDAD0] border border-white/70 shadow-inner">
+                    <OrgSceneArtwork id={org.id} />
+                  </div>
+                  <span
+                    style={{
+                      background: pillStyle.background,
+                      color: pillStyle.color,
+                      boxShadow: pillStyle.shadow,
+                    }}
+                    className="absolute -bottom-3 left-3 z-10 inline-flex items-center rounded-full px-3 py-1 font-mono text-[11px] font-bold tracking-wide border border-white/80 backdrop-blur-md"
+                  >
+                    {org.period}
+                  </span>
+                </div>
+
+                {/* Card Content */}
+                <div className="pt-5 px-2.5 pb-2.5 flex-1 flex flex-col">
+                  <h2 className="font-display text-[17px] font-bold uppercase leading-snug text-[#141A17] tracking-tight">
+                    {org.role.en}
+                  </h2>
+
+                  <p className="mt-1 flex items-start gap-1.5 text-[11.5px] font-medium text-[#54635A] leading-snug">
+                    <Building2 className="w-3.5 h-3.5 text-[#7B8B82] shrink-0 mt-0.5" />
+                    <span>
+                      {org.org} &bull; {org.location}
+                    </span>
+                  </p>
+
+                  {isParagraphStyle ? (
+                    <p className="mt-2.5 text-[12px] leading-relaxed text-[#2D3831]">
+                      {org.bullets.en[0]}
+                    </p>
+                  ) : (
+                    <ul className="mt-2.5 space-y-1.5 text-[12px] leading-relaxed text-[#2D3831]">
+                      {org.bullets.en.map((bullet, bIdx) => (
+                        <li key={bIdx} className="flex items-start gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="text-[#4E5F55] font-bold leading-relaxed"
+                          >
+                            &bull;
+                          </span>
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </main>
+  );
+}

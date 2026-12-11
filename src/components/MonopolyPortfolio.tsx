@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUp,
@@ -927,18 +928,15 @@ export function MonopolyPortfolio() {
                     );
                   })}
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveModal({ type: "org" });
-                    }}
+                  <Link
+                    href="/organizational"
                     className="banner-gold-glass inline-flex items-center justify-center gap-2 rounded-xl text-[#141A17] px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs w-full cursor-pointer transition-transform hover:-translate-y-0.5"
                   >
                     {lang === "en"
                       ? "OPEN ALL 7 ORGANIZATIONAL ROLES (MILAD, PR, ENGLISH CLUB)"
                       : "LIHAT SEMUA 7 PERAN ORGANISASI (MILAD, HUMAS, ENGLISH CLUB)"}
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
               </div>
 
