@@ -136,47 +136,106 @@ export function MonopolyPortfolio() {
     e.preventDefault();
     if (formStatus === "sending") return;
 
+    const trimmedName = contactName.trim();
+    const trimmedEmail = contactEmail.trim();
+    const trimmedMessage = contactMessage.trim();
+
     setFormStatus("sending");
     setFormErrorMsg("");
 
+    const fetchWithTimeout = async (
+      url: string,
+      options: RequestInit,
+      timeoutMs = 9000
+    ) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+      // 1. Try Next.js server-side email endpoint (/api/contact via Gmail SMTP or Resend)
+      const apiRes = await fetchWithTimeout("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: contactName.trim(),
-          email: contactEmail.trim(),
-          _replyto: contactEmail.trim(),
-          _subject: `[Monopoly Portfolio] Direct Message from ${contactName.trim()}`,
-          _template: "table",
-          _captcha: "false",
-          message: contactMessage.trim(),
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
         }),
       });
 
-      const data = (await res.json().catch(() => ({}))) as {
+      const apiData = (await apiRes.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        needsProviderFallback?: boolean;
+      };
+
+      if (apiRes.ok && apiData.ok) {
+        setFormStatus("sent");
+        setContactName("");
+        setContactEmail("");
+        setContactMessage("");
+        return;
+      }
+
+      if (!apiRes.ok && !apiData.needsProviderFallback) {
+        setFormStatus("error");
+        setFormErrorMsg(
+          apiData.error ||
+            (lang === "en"
+              ? "Please verify your name, email, and message."
+              : "Mohon periksa kembali nama, email, dan pesan Anda.")
+        );
+        return;
+      }
+
+      // 2. Fallback: FormSubmit AJAX with FormData + strict timeout (never hangs)
+      const formTarget =
+        process.env.NEXT_PUBLIC_FORMSUBMIT_ID || PROFILE.email;
+      const formData = new FormData();
+      formData.append("name", trimmedName);
+      formData.append("email", trimmedEmail);
+      formData.append("_replyto", trimmedEmail);
+      formData.append(
+        "_subject",
+        `[Monopoly Portfolio] Direct Message from ${trimmedName}`
+      );
+      formData.append("_template", "table");
+      formData.append("message", trimmedMessage);
+
+      const fsRes = await fetchWithTimeout(
+        `https://formsubmit.co/ajax/${formTarget}`,
+        {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData,
+        }
+      );
+
+      const fsData = (await fsRes.json().catch(() => ({}))) as {
         success?: string | boolean;
         message?: string;
       };
 
-      if (res.ok && (data.success === "true" || data.success === true)) {
+      if (fsRes.ok && (fsData.success === "true" || fsData.success === true)) {
         setFormStatus("sent");
         setContactName("");
         setContactEmail("");
         setContactMessage("");
       } else if (
-        res.ok &&
-        typeof data.message === "string" &&
-        data.message.toLowerCase().includes("activat")
+        typeof fsData.message === "string" &&
+        fsData.message.toLowerCase().includes("activat")
       ) {
         setFormStatus("needs_activation");
       } else {
         setFormStatus("error");
         setFormErrorMsg(
-          data.message ||
+          fsData.message ||
             (lang === "en"
               ? "Unable to send directly right now. You can use the Email App button below."
               : "Gagal mengirim langsung saat ini. Silakan gunakan tombol Buka Aplikasi Email di bawah.")
@@ -186,8 +245,8 @@ export function MonopolyPortfolio() {
       setFormStatus("error");
       setFormErrorMsg(
         lang === "en"
-          ? "Network error while sending message. Please use the Email App button below."
-          : "Terjadi gangguan jaringan. Silakan gunakan tombol Buka Aplikasi Email di bawah."
+          ? "Request timed out or blocked by browser. Please use the Email App button below."
+          : "Koneksi timeout atau diblokir browser. Silakan gunakan tombol Buka Aplikasi Email di bawah."
       );
     }
   };
