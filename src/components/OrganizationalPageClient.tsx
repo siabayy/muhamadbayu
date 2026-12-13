@@ -83,8 +83,6 @@ export function OrganizationalPageClient() {
     return item.category === filter;
   });
 
-  const isAllView = filter === "all";
-
   return (
     <main className="min-h-screen bg-[#D0E9DA] text-[#141A17] relative overflow-x-clip py-8 sm:py-12">
       {/* Subtle Pastel Ambient Glows matching Space 02 frosted canvas */}
@@ -144,25 +142,27 @@ export function OrganizationalPageClient() {
           </div>
         </div>
 
-        {/* Frosted Glass Organizational Bento Grid (3 top + 4 bottom on ALL view) */}
-        <div
-          className={`mt-8 grid gap-5 ${
-            isAllView
-              ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-12"
-              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-          }`}
-        >
-          {filteredRoles.map((org, idx) => {
+        {/* Frosted Glass Organizational Bento Grid */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+          {filteredRoles.map((org) => {
             const pillStyle = ORG_PILL_GLASS_STYLES[org.color];
             const isParagraphStyle =
-              org.id === "himsi-spiritual" || org.id === "himsi-internal";
-            const colSpanClass = isAllView
-              ? idx === 0
-                ? "lg:col-span-5"
-                : idx === 1
-                  ? "lg:col-span-4"
-                  : "lg:col-span-3"
-              : "";
+              org.id === "himsi-spiritual" ||
+              org.id === "himsi-internal" ||
+              org.id === "meetup-16" ||
+              org.id === "pusat-karier-persami";
+
+            const spanMap: Record<string, string> = {
+              "himsi-spiritual": "lg:col-span-5",
+              "himsi-internal": "lg:col-span-4",
+              "meetup-16": "lg:col-span-3",
+              "milad-himsi": "lg:col-span-3",
+              "networking-himsi": "lg:col-span-3",
+              "ramadhan-himsi": "md:col-span-2 lg:col-span-6",
+              "pusat-karier-persami": "lg:col-span-7",
+              "english-club": "lg:col-span-5",
+            };
+            const colSpanClass = spanMap[org.id] ?? "lg:col-span-4";
 
             if (org.id === "himsi-spiritual") {
               return (
@@ -177,6 +177,7 @@ export function OrganizationalPageClient() {
                       alt={`${org.role.en} — ${org.org}`}
                       width={200}
                       height={475}
+                      unoptimized
                       className="h-[270px] sm:h-full max-h-[360px] w-auto object-contain object-bottom drop-shadow-[0_10px_18px_rgba(20,26,23,0.16)]"
                       priority
                     />
@@ -218,19 +219,38 @@ export function OrganizationalPageClient() {
               );
             }
 
-            const photoMap: Record<string, { src: string; pos: string }> = {
+            const photoMap: Record<
+              string,
+              { src: string; pos: string; height: string }
+            > = {
               "himsi-internal": {
                 src: "/org-internal.jpg",
                 pos: "object-[50%_15%]",
+                height: "h-48 sm:h-52",
+              },
+              "meetup-16": {
+                src: "/org-meetup16.jpg",
+                pos: "object-[50%_20%]",
+                height: "h-48 sm:h-52",
+              },
+              "milad-himsi": {
+                src: "/org-milad.jpg",
+                pos: "object-[50%_22%]",
+                height: "h-44 sm:h-48",
+              },
+              "ramadhan-himsi": {
+                src: "/org-ramadhan.jpg",
+                pos: "object-[50%_25%]",
+                height: "h-52 sm:h-60",
+              },
+              "pusat-karier-persami": {
+                src: "/org-pusat-karier.jpg",
+                pos: "object-[50%_22%]",
+                height: "h-52 sm:h-60",
               },
             };
             const photo = photoMap[org.id];
-            const bannerHeightClass =
-              isAllView && idx < 3
-                ? "h-48 sm:h-52"
-                : photo
-                  ? "h-44 sm:h-48"
-                  : "h-36 sm:h-40";
+            const bannerHeightClass = photo ? photo.height : "h-44 sm:h-48";
 
             return (
               <article
@@ -247,7 +267,8 @@ export function OrganizationalPageClient() {
                         src={photo.src}
                         alt={`${org.role.en} — ${org.org}`}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        unoptimized
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 55vw"
                         className={`object-cover ${photo.pos}`}
                         priority
                       />
@@ -281,9 +302,11 @@ export function OrganizationalPageClient() {
                   </p>
 
                   {isParagraphStyle ? (
-                    <p className="mt-2.5 text-[12px] leading-relaxed text-[#2D3831]">
-                      {org.bullets.en[0]}
-                    </p>
+                    <div className="mt-2.5 space-y-2 text-[12px] leading-relaxed text-[#2D3831]">
+                      {org.bullets.en.map((paragraph, pIdx) => (
+                        <p key={pIdx}>{paragraph}</p>
+                      ))}
+                    </div>
                   ) : (
                     <ul className="mt-2.5 space-y-1.5 text-[12px] leading-relaxed text-[#2D3831]">
                       {org.bullets.en.map((bullet, bIdx) => (

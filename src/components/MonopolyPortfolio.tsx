@@ -894,7 +894,7 @@ export function MonopolyPortfolio() {
                     </span>
                   </div>
                   <span className="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white/15 border border-white/40 text-[#FFFDF7]">
-                    7 ROLES
+                    {ORG_EXPERIENCE.length} ROLES
                   </span>
                 </div>
 
@@ -933,8 +933,8 @@ export function MonopolyPortfolio() {
                     className="banner-gold-glass inline-flex items-center justify-center gap-2 rounded-xl text-[#141A17] px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs w-full cursor-pointer transition-transform hover:-translate-y-0.5"
                   >
                     {lang === "en"
-                      ? "OPEN ALL 7 ORGANIZATIONAL ROLES (MILAD, PR, ENGLISH CLUB)"
-                      : "LIHAT SEMUA 7 PERAN ORGANISASI (MILAD, HUMAS, ENGLISH CLUB)"}
+                      ? `OPEN ALL ${ORG_EXPERIENCE.length} ORGANIZATIONAL ROLES (MILAD, PR, PERSAMI, ENGLISH CLUB)`
+                      : `LIHAT SEMUA ${ORG_EXPERIENCE.length} PERAN ORGANISASI (MILAD, HUMAS, PERSAMI, ENGLISH CLUB)`}
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>

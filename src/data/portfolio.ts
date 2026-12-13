@@ -195,8 +195,8 @@ export const HERO_MENU_ITEMS = [
     },
     tag: { en: "EXPERIENCE", id: "PENGALAMAN" },
     preview: {
-      en: "Review Career Center UIN Jakarta data specialist work, 7 organizational roles, education, and 10+ analytics tools.",
-      id: "Telusuri pengalaman Staff Data Specialist Career Center UIN Jakarta, 7 peran organisasi, pendidikan & toolkit.",
+      en: "Review Career Center UIN Jakarta data specialist work, 8 organizational roles, education, and 10+ analytics tools.",
+      id: "Telusuri pengalaman Staff Data Specialist Career Center UIN Jakarta, 8 peran organisasi, pendidikan & toolkit.",
     },
   },
   {
@@ -386,12 +386,11 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
     bullets: {
       en: [
         "Guided new Information Systems students to familiarize them with the internal environment of the study program.",
-        "Accompanied and facilitated students throughout activities, from the dance performance to the closing ceremony.",
+        "Supporting and facilitating students throughout the entire series of activities, from the beginning to the end of the study program's internal orientation event.",
       ],
       id: [
         "Membimbing mahasiswa baru Sistem Informasi agar mengenal lingkungan internal program studi.",
-        "Mendampingi dan memfasilitasi peserta sepanjang rangkaian acara, dari penampilan tari hingga upacara penutupan.",
-        "Mengawal mahasiswa baru sejak awal kegiatan hingga selesai.",
+        "Mendampingi dan memfasilitasi mahasiswa sepanjang seluruh rangkaian kegiatan, dari awal hingga akhir acara orientasi internal program studi.",
       ],
     },
   },
@@ -464,8 +463,30 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
     },
   },
   {
+    id: "pusat-karier-persami",
+    deedCode: "DEED #08 · DARK BLUE",
+    category: "other",
+    color: "darkblue",
+    period: "Nov 2025 - Jul 2026",
+    role: {
+      en: "Core Team Persami 1-6 & Growth Buddy 1-2",
+      id: "Core Team Persami 1-6 & Growth Buddy 1-2",
+    },
+    org: "Pusat Karier UIN Jakarta",
+    location: "South Tangerang",
+    deedValue: "500+ CERTS",
+    bullets: {
+      en: [
+        "Managed registration and analyzed feedback dashboards for event evaluation. Streamlined operations by cleaning data and automating the mass distribution of 500+ certificates via Autocrat/Document Studio.",
+      ],
+      id: [
+        "Mengelola pendaftaran dan menganalisis dashboard umpan balik untuk evaluasi kegiatan. Menyederhanakan operasional melalui pembersihan data dan otomatisasi distribusi massal lebih dari 500 sertifikat melalui Autocrat/Document Studio.",
+      ],
+    },
+  },
+  {
     id: "english-club",
-    deedCode: "DEED #08 · BROWN",
+    deedCode: "DEED #09 · BROWN",
     category: "other",
     color: "brown",
     period: "May 2022 - Feb 2023",
