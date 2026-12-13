@@ -13,6 +13,7 @@ import {
   Dices,
   ExternalLink,
   GraduationCap,
+  HeartHandshake,
   Mail,
   MapPin,
   Menu,
@@ -30,8 +31,10 @@ import {
   PROFILE,
   PROPERTY_PROJECTS,
   SOFT_SKILLS,
+  VOLUNTEER_EXPERIENCE,
   WORK_EXPERIENCE,
   type Lang,
+  type OrgExperience,
 } from "@/data/portfolio";
 import {
   HeroMonopolyPropsBackdrop,
@@ -882,63 +885,94 @@ export function MonopolyPortfolio() {
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Organizational (Red Glass) + Skills (Gold Glass) */}
+            {/* RIGHT COLUMN: Organizational (Red Glass) + Volunteer (Green Glass) + Skills (Gold Glass) */}
             <div className="space-y-7">
-              {/* Organizational Deeds Summary (Red Frosted Glass) */}
-              <div className="glass-deed-card rounded-2xl overflow-hidden">
-                <div className="glass-header-red text-[#FFFDF7] px-5 py-3.5 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Users className="w-5 h-5" />
-                    <span className="font-display text-xl font-bold uppercase">
-                      {lang === "en" ? "ORGANIZATIONAL" : "ORGANISASI"}
+              {[
+                {
+                  key: "organizational",
+                  headerClass: "glass-header-red",
+                  icon: <Users className="w-5 h-5" />,
+                  title: lang === "en" ? "ORGANIZATIONAL" : "ORGANISASI",
+                  badge: `${ORG_EXPERIENCE.length} ROLES`,
+                  items: ORG_EXPERIENCE,
+                  href: "/organizational",
+                  cta:
+                    lang === "en"
+                      ? `OPEN ALL ${ORG_EXPERIENCE.length} ORGANIZATIONAL ROLES`
+                      : `LIHAT SEMUA ${ORG_EXPERIENCE.length} PERAN ORGANISASI`,
+                },
+                {
+                  key: "volunteer",
+                  headerClass: "glass-header-green",
+                  icon: <HeartHandshake className="w-5 h-5" />,
+                  title: "VOLUNTEER",
+                  badge: `${VOLUNTEER_EXPERIENCE.length} ROLES`,
+                  items: VOLUNTEER_EXPERIENCE.slice(0, 2),
+                  href: "/volunteer",
+                  cta:
+                    lang === "en"
+                      ? `OPEN ALL ${VOLUNTEER_EXPERIENCE.length} VOLUNTEER ROLES (MILAD, PR, PERSAMI, ENGLISH CLUB)`
+                      : `LIHAT SEMUA ${VOLUNTEER_EXPERIENCE.length} PERAN VOLUNTEER (MILAD, HUMAS, PERSAMI, ENGLISH CLUB)`,
+                },
+              ].map((section) => (
+                <div
+                  key={section.key}
+                  className="glass-deed-card rounded-2xl overflow-hidden"
+                >
+                  <div
+                    className={`${section.headerClass} text-[#FFFDF7] px-5 py-3.5 flex items-center justify-between`}
+                  >
+                    <div className="flex items-center gap-2">
+                      {section.icon}
+                      <span className="font-display text-xl font-bold uppercase">
+                        {section.title}
+                      </span>
+                    </div>
+                    <span className="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white/15 border border-white/40 text-[#FFFDF7]">
+                      {section.badge}
                     </span>
                   </div>
-                  <span className="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white/15 border border-white/40 text-[#FFFDF7]">
-                    {ORG_EXPERIENCE.length} ROLES
-                  </span>
-                </div>
 
-                <div className="p-5 space-y-4">
-                  {ORG_EXPERIENCE.slice(0, 3).map((org) => {
-                    const c = PROPERTY_COLOR_STYLES[org.color];
-                    return (
-                      <div
-                        key={org.id}
-                        className="glass-subcard rounded-xl p-4 space-y-1.5"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span
-                            className="font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-white/50 shadow-xs"
-                            style={{ backgroundColor: c.bg, color: c.text }}
-                          >
-                            {org.period}
-                          </span>
+                  <div className="p-5 space-y-4">
+                    {section.items.map((org: OrgExperience) => {
+                      const c = PROPERTY_COLOR_STYLES[org.color];
+                      return (
+                        <div
+                          key={org.id}
+                          className="glass-subcard rounded-xl p-4 space-y-1.5"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span
+                              className="font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-white/50 shadow-xs"
+                              style={{ backgroundColor: c.bg, color: c.text }}
+                            >
+                              {org.period}
+                            </span>
+                          </div>
+                          <h4 className="font-display text-lg font-bold uppercase text-[#141A17]">
+                            {org.role[lang]}
+                          </h4>
+                          <div className="text-xs font-bold text-[#435249] flex items-center gap-1.5">
+                            <Building2 className="w-3.5 h-3.5" />
+                            {org.org} · {org.location}
+                          </div>
+                          <p className="text-xs sm:text-sm text-[#141A17] leading-relaxed">
+                            {org.bullets[lang][0]}
+                          </p>
                         </div>
-                        <h4 className="font-display text-lg font-bold uppercase text-[#141A17]">
-                          {org.role[lang]}
-                        </h4>
-                        <div className="text-xs font-bold text-[#435249] flex items-center gap-1.5">
-                          <Building2 className="w-3.5 h-3.5" />
-                          {org.org} · {org.location}
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#141A17] leading-relaxed">
-                          {org.bullets[lang][0]}
-                        </p>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
 
-                  <Link
-                    href="/organizational"
-                    className="banner-gold-glass inline-flex items-center justify-center gap-2 rounded-xl text-[#141A17] px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs w-full cursor-pointer transition-transform hover:-translate-y-0.5"
-                  >
-                    {lang === "en"
-                      ? `OPEN ALL ${ORG_EXPERIENCE.length} ORGANIZATIONAL ROLES (MILAD, PR, PERSAMI, ENGLISH CLUB)`
-                      : `LIHAT SEMUA ${ORG_EXPERIENCE.length} PERAN ORGANISASI (MILAD, HUMAS, PERSAMI, ENGLISH CLUB)`}
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                    <Link
+                      href={section.href}
+                      className="banner-gold-glass inline-flex items-center justify-center gap-2 rounded-xl text-[#141A17] px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs w-full cursor-pointer transition-transform hover:-translate-y-0.5"
+                    >
+                      {section.cta}
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              ))}
 
               {/* Skills (Gold Frosted Glass) */}
               <div id="skills" className="glass-deed-card rounded-2xl overflow-hidden">

@@ -195,8 +195,8 @@ export const HERO_MENU_ITEMS = [
     },
     tag: { en: "EXPERIENCE", id: "PENGALAMAN" },
     preview: {
-      en: "Review Career Center UIN Jakarta data specialist work, 8 organizational roles, education, and 10+ analytics tools.",
-      id: "Telusuri pengalaman Staff Data Specialist Career Center UIN Jakarta, 8 peran organisasi, pendidikan & toolkit.",
+      en: "Review Career Center UIN Jakarta data specialist work, 2 core organizational & 6 volunteer roles, education, and 10+ analytics tools.",
+      id: "Telusuri pengalaman Staff Data Specialist Career Center UIN Jakarta, 2 peran organisasi & 6 volunteer, pendidikan & toolkit.",
     },
   },
   {
@@ -370,6 +370,9 @@ export const ORG_EXPERIENCE: OrgExperience[] = [
       ],
     },
   },
+];
+
+export const VOLUNTEER_EXPERIENCE: OrgExperience[] = [
   {
     id: "meetup-16",
     deedCode: "DEED #04 · ORANGE",
