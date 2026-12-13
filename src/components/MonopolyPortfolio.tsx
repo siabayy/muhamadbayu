@@ -831,18 +831,13 @@ export function MonopolyPortfolio() {
                       ))}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveModal({ type: "work" });
-                      }}
+                    <Link
+                      href="/work"
                       className="inline-flex items-center gap-2 rounded-xl bg-[#1E293B]/90 hover:bg-[#0F172A] text-[#FFFDF7] border border-white/25 shadow-md px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs cursor-pointer transition-all"
                     >
-                      {lang === "en"
-                        ? "INSPECT FULL WORK DETAILS"
-                        : "LIHAT DETAIL PENGALAMAN KERJA"}
+                      OPEN ALL
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                    </Link>
                   </div>
                 </div>
               ))}
