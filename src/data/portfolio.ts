@@ -109,6 +109,19 @@ export interface ChanceCardItem {
   badgeText: string;
 }
 
+export interface CertificationItem {
+  id: string;
+  code: string;
+  year: string;
+  color: PropertyColor;
+  category: LocalizedText;
+  title: LocalizedText;
+  issuer: LocalizedText;
+  description: LocalizedText;
+  credentialId: string;
+  image?: string;
+}
+
 export interface BoardSquare {
   id: number;
   label: LocalizedText;
@@ -827,6 +840,109 @@ export const CHANCE_CARDS: ChanceCardItem[] = [
       id: "Berhasil memasarkan produk camilan 'Kriuk' di Fakultas Sains dan Teknologi hingga terkumpul Rp 2.450.000 dalam empat minggu.",
     },
     badgeText: "Rp 2.45M IN 4 WKS",
+  },
+];
+
+export const CERTIFICATION_ITEMS: CertificationItem[] = [
+  {
+    id: "cert-01",
+    code: "CERT #01",
+    year: "2024",
+    color: "orange",
+    category: { en: "COMPETITION CERTIFICATE", id: "SERTIFIKAT KOMPETISI" },
+    title: {
+      en: "Top 50 — Digiconomic Fest Essay Competition",
+      id: "Top 50 — Kompetisi Esai Digiconomic Fest",
+    },
+    issuer: {
+      en: "Digiconomic Fest · National Essay",
+      id: "Digiconomic Fest · Esai Nasional",
+    },
+    description: {
+      en: "Certificate slot ready for your Digiconomic Fest Top 50 Finalist document. Click Back anytime to inspect other certificates.",
+      id: "Template sertifikat siap diisi dokumen Finalis Top 50 Digiconomic Fest Anda.",
+    },
+    credentialId: "TEMPLATE-SLOT-01",
+  },
+  {
+    id: "cert-02",
+    code: "CERT #02",
+    year: "2023",
+    color: "darkblue",
+    category: { en: "LANGUAGE CERTIFICATION", id: "SERTIFIKAT BAHASA" },
+    title: {
+      en: "English For All — 6-Year Program Graduate",
+      id: "English For All — Lulusan Program 6 Tahun",
+    },
+    issuer: {
+      en: "English For All (SBB to Intermediate 2)",
+      id: "English For All (SBB s.d. Intermediate 2)",
+    },
+    description: {
+      en: "Certificate slot ready for your 6-year English For All completion certificate (2017–2023).",
+      id: "Template sertifikat siap diisi dokumen kelulusan kursus English For All 6 tahun (2017–2023).",
+    },
+    credentialId: "TEMPLATE-SLOT-02",
+  },
+  {
+    id: "cert-03",
+    code: "CERT #03",
+    year: "2025",
+    color: "green",
+    category: { en: "DATA ANALYTICS SLOT", id: "SLOT ANALITIK DATA" },
+    title: {
+      en: "Data Analytics & BI Certification Template",
+      id: "Template Sertifikat Data Analytics & BI",
+    },
+    issuer: {
+      en: "Template Issuer · Ready for Upload",
+      id: "Penerbit Sertifikat · Siap Diisi",
+    },
+    description: {
+      en: "Placeholder template prepared for your data analytics, SQL, Looker Studio, or Tableau certificate upload.",
+      id: "Template siap diisi sertifikat pelatihan atau kompetensi Data Analytics, SQL, maupun Dashboard BI Anda.",
+    },
+    credentialId: "TEMPLATE-SLOT-03",
+  },
+  {
+    id: "cert-04",
+    code: "CERT #04",
+    year: "2025",
+    color: "red",
+    category: { en: "ORGANIZATION CERTIFICATE", id: "SERTIFIKAT ORGANISASI" },
+    title: {
+      en: "HIMSI & Leadership Certificate Template",
+      id: "Template Sertifikat HIMSI & Kepemimpinan",
+    },
+    issuer: {
+      en: "HIMSI UIN Jakarta · Ready for Upload",
+      id: "HIMSI UIN Jakarta · Siap Diisi",
+    },
+    description: {
+      en: "Placeholder template prepared for your organizational leadership or committee appreciation certificate.",
+      id: "Template siap diisi piagam atau sertifikat kepengurusan dan kepanitiaan organisasi Anda.",
+    },
+    credentialId: "TEMPLATE-SLOT-04",
+  },
+  {
+    id: "cert-05",
+    code: "CERT #05",
+    year: "2026",
+    color: "yellow",
+    category: { en: "WORK & VOLUNTEER SLOT", id: "SLOT KERJA & VOLUNTEER" },
+    title: {
+      en: "Career Center & Volunteer Certificate Template",
+      id: "Template Sertifikat Career Center & Volunteer",
+    },
+    issuer: {
+      en: "Pusat Karier UIN Jakarta · Ready for Upload",
+      id: "Pusat Karier UIN Jakarta · Siap Diisi",
+    },
+    description: {
+      en: "Placeholder template prepared for your Career Center / Persami / Growth Buddy appreciation certificate.",
+      id: "Template siap diisi sertifikat penghargaan Career Center / Persami / Growth Buddy Anda.",
+    },
+    credentialId: "TEMPLATE-SLOT-05",
   },
 ];
 

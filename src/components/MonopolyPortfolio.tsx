@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUp,
   Award,
@@ -23,7 +24,7 @@ import {
   X,
 } from "lucide-react";
 import {
-  CHANCE_CARDS,
+  CERTIFICATION_ITEMS,
   EDUCATION_ITEMS,
   HARD_SKILLS,
   HERO_MENU_ITEMS,
@@ -33,6 +34,7 @@ import {
   SOFT_SKILLS,
   VOLUNTEER_EXPERIENCE,
   WORK_EXPERIENCE,
+  type CertificationItem,
   type Lang,
   type OrgExperience,
 } from "@/data/portfolio";
@@ -45,6 +47,8 @@ import {
   TopHatToken,
 } from "./MonopolyArtwork";
 import { AnimatedHeroDice } from "./AnimatedHeroDice";
+import { CertificateVisual } from "./CertificateArtwork";
+import { ORG_PILL_GLASS_STYLES } from "./ExperienceShowcaseCard";
 import { PROPERTY_COLOR_STYLES } from "./BoardHelpers";
 import { DiceBoardModal } from "./DiceBoardModal";
 import { DetailModal, type ActiveModal } from "./DetailModal";
@@ -66,6 +70,18 @@ export function MonopolyPortfolio() {
   const [diceModalOpen, setDiceModalOpen] = useState(false);
   const [boardPosition, setBoardPosition] = useState(0);
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
+  const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(
+    null
+  );
+
+  useEffect(() => {
+    if (!selectedCert) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedCert(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedCert]);
 
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
@@ -203,7 +219,7 @@ export function MonopolyPortfolio() {
     { href: "#deeds", label: lang === "en" ? "EXPERIENCE" : "PENGALAMAN" },
     {
       href: "#achievements",
-      label: lang === "en" ? "CHANCE CARDS" : "PENCAPAIAN",
+      label: lang === "en" ? "CERTIFICATION" : "SERTIFIKASI",
     },
     { href: "#contact", label: lang === "en" ? "CONTACT" : "KONTAK" },
   ];
@@ -1199,81 +1215,106 @@ export function MonopolyPortfolio() {
       </section>
 
       {/* ============================================
-          STAGE 04: CHANCE & COMMUNITY CHEST (FROSTED GLASS)
+          STAGE 04: CERTIFICATION (1-ROW CONTINUOUS LTR MARQUEE)
           ============================================ */}
       <section
         id="achievements"
         className="relative py-16 md:py-20 bg-[#D0E9DA] border-b-4 border-[#141A17] overflow-hidden"
       >
-        {/* Ambient Soft Glows Behind Chance & Chest Glass Cards */}
+        {/* Ambient Soft Glows Behind Certification Glass Cards */}
         <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
           <div className="absolute -top-20 left-[14%] w-80 h-80 rounded-full bg-[#F37C22]/22 blur-3xl" />
           <div className="absolute top-1/4 right-[12%] w-80 h-80 rounded-full bg-[#1C7ED6]/22 blur-3xl" />
           <div className="absolute -bottom-24 left-[35%] w-80 h-80 rounded-full bg-[#F6C324]/22 blur-3xl" />
         </div>
 
-        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 space-y-8 relative z-10">
-          <div className="max-w-3xl">
-            <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-[#141A17]">
-              {lang === "en"
-                ? "Achievements, Courses & Milestones"
-                : "Prestasi, Kursus & Pencapaian"}
-            </h2>
-          </div>
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 mb-8 relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-[#141A17]">
+            {lang === "en" ? "CERTIFICATION" : "SERTIFIKASI"}
+          </h2>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {CHANCE_CARDS.map((card) => {
-              const isChance = card.deck === "chance";
-              return (
-                <button
-                  key={card.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveModal({ type: "chance", card });
-                  }}
-                  className={`rounded-2xl text-left flex flex-col justify-between overflow-hidden cursor-pointer ${
-                    isChance ? "glass-chance-card" : "glass-chest-card"
-                  }`}
-                >
-                  <div>
-                    <div
-                      className={`px-4 py-2.5 flex items-center justify-between ${
-                        isChance
-                          ? "glass-header-orange text-[#141A17]"
-                          : "glass-header-chest text-[#FFFDF7]"
-                      }`}
+          <span className="glass-pill inline-flex items-center self-start sm:self-auto gap-2 rounded-full px-4 py-1.5 font-mono-code text-[11px] font-bold uppercase tracking-wider text-[#141A17]">
+            <span
+              className={`w-2 h-2 rounded-full ${
+                selectedCert ? "bg-[#D92B2B]" : "bg-[#1D8A4E] animate-pulse"
+              }`}
+            />
+            {selectedCert
+              ? lang === "en"
+                ? "PAUSED · VIEWING CERTIFICATE"
+                : "BERHENTI · MELIHAT SERTIFIKAT"
+              : lang === "en"
+                ? "CLICK ANY CERTIFICATE TO INSPECT"
+                : "KLIK SERTIFIKAT UNTUK MELIHAT JELAS"}
+          </span>
+        </div>
+
+        {/* Continuous Left-to-Right 1-Row Certification Marquee */}
+        <div className="cert-marquee-viewport relative z-10 w-full overflow-hidden py-3">
+          <div
+            className={`cert-marquee-track ${
+              selectedCert ? "cert-marquee-paused" : ""
+            }`}
+          >
+            {[0, 1].map((dupIdx) => (
+              <div
+                key={dupIdx}
+                className="flex items-stretch gap-5 pr-5 shrink-0"
+                aria-hidden={dupIdx === 1}
+              >
+                {CERTIFICATION_ITEMS.map((cert) => {
+                  const pillStyle = ORG_PILL_GLASS_STYLES[cert.color];
+                  return (
+                    <button
+                      key={`${dupIdx}-${cert.id}`}
+                      type="button"
+                      tabIndex={dupIdx === 1 ? -1 : 0}
+                      onClick={() => setSelectedCert(cert)}
+                      className="w-[290px] sm:w-[330px] shrink-0 glass-deed-card rounded-2xl p-2.5 text-left flex flex-col justify-between cursor-pointer transition-transform duration-200 hover:-translate-y-1"
                     >
-                      <span className="font-mono-code text-[10px] font-bold">
-                        {card.category[lang]}
-                      </span>
-                      <span className="font-display text-lg font-bold leading-none">
-                        {isChance ? "?" : "★"}
-                      </span>
-                    </div>
-                    <div className="p-4 space-y-2">
-                      <span className="glass-pill inline-block font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-md text-[#141A17]">
-                        {card.year}
-                      </span>
-                      <h3 className="font-display text-lg font-bold uppercase text-[#141A17] leading-snug">
-                        {card.title[lang]}
-                      </h3>
-                      <p className="text-xs text-[#435249] line-clamp-3">
-                        {card.detail[lang]}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-4 pb-4 pt-1 flex items-center justify-between font-mono-code text-[11px] font-bold text-[#141A17]">
-                    <span className="inline-flex items-center gap-1">
-                      <Award className="w-3.5 h-3.5 text-[#D92B2B]" />
-                      {card.badgeText}
-                    </span>
-                    <span className="underline">
-                      {lang === "en" ? "OPEN" : "BUKA"} →
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
+                      <div>
+                        <div className="relative h-44 w-full rounded-xl overflow-hidden border border-white/80 shadow-inner">
+                          <CertificateVisual
+                            cert={cert}
+                            lang={lang}
+                            variant="card"
+                          />
+                        </div>
+
+                        <div className="pt-3.5 px-2 space-y-1.5">
+                          <span
+                            style={{
+                              background: pillStyle.background,
+                              color: pillStyle.color,
+                              boxShadow: pillStyle.shadow,
+                            }}
+                            className="inline-flex items-center rounded-full px-2.5 py-0.5 font-mono-code text-[10px] font-bold tracking-wide border border-white/75"
+                          >
+                            {cert.year} &bull; {cert.code}
+                          </span>
+                          <h3 className="font-display text-lg font-bold uppercase text-[#141A17] leading-snug line-clamp-2">
+                            {cert.title[lang]}
+                          </h3>
+                          <p className="text-xs font-medium text-[#435249] line-clamp-1">
+                            {cert.issuer[lang]}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="px-2 pt-3 pb-1 flex items-center justify-between font-mono-code text-[11px] font-bold text-[#141A17]">
+                        <span className="inline-flex items-center gap-1 text-[#1D8A4E]">
+                          <Award className="w-3.5 h-3.5" />
+                          {cert.credentialId}
+                        </span>
+                        <span className="underline">
+                          {lang === "en" ? "VIEW" : "LIHAT"} →
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -1546,6 +1587,74 @@ export function MonopolyPortfolio() {
         onClose={() => setActiveModal(null)}
         lang={lang}
       />
+
+      {/* Full Clear Frosted-Glass Certificate Viewer (Pauses Marquee & Returns Back) */}
+      {selectedCert && (
+        <div
+          className="fixed inset-0 z-50 bg-[#0d1812]/70 backdrop-blur-md overflow-y-auto py-8 px-4 sm:px-6 flex items-center justify-center"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCert.title[lang]}
+          onClick={() => setSelectedCert(null)}
+        >
+          <div
+            className="w-full max-w-4xl glass-deed-card rounded-3xl p-4 sm:p-6 space-y-4 my-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top Back Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setSelectedCert(null)}
+                className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono-code text-xs font-bold uppercase tracking-wider text-[#141A17] cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                {lang === "en"
+                  ? "BACK TO CERTIFICATION"
+                  : "KEMBALI KE SERTIFIKASI"}
+              </button>
+
+              <span className="glass-pill inline-flex items-center rounded-full px-3.5 py-1.5 font-mono-code text-[11px] font-bold text-[#1D8A4E]">
+                {selectedCert.code} &bull; {selectedCert.year}
+              </span>
+            </div>
+
+            {/* Large Clear Certificate Preview */}
+            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border-2 border-white/85 shadow-lg bg-white/80">
+              <CertificateVisual
+                cert={selectedCert}
+                lang={lang}
+                variant="detail"
+              />
+            </div>
+
+            {/* Certificate Details & Quick Navigation */}
+            <div className="glass-subcard rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-[#141A17]">
+                  {selectedCert.title[lang]}
+                </h3>
+                <p className="text-xs sm:text-sm font-semibold text-[#15489C]">
+                  {selectedCert.issuer[lang]} &bull; ID:{" "}
+                  {selectedCert.credentialId}
+                </p>
+                <p className="text-xs sm:text-sm text-[#3B4A41] leading-relaxed">
+                  {selectedCert.description[lang]}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedCert(null)}
+                className="banner-gold-glass shrink-0 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-display font-bold uppercase tracking-wide text-xs text-[#141A17] cursor-pointer transition-transform hover:-translate-y-0.5"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                {lang === "en" ? "SEE OTHER CERTIFICATES" : "LIHAT SERTIFIKAT LAINNYA"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
