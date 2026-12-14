@@ -1,0 +1,399 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  BarChart3,
+  CheckCircle2,
+  Database,
+  ExternalLink,
+  Layers,
+  Maximize2,
+  X,
+} from "lucide-react";
+import type { PropertyProject } from "@/data/portfolio";
+import { PropertyVisual } from "@/components/MonopolyArtwork";
+import { ORG_PILL_GLASS_STYLES } from "@/components/ExperienceShowcaseCard";
+
+export function ProjectDetailClient({
+  project,
+}: {
+  project: PropertyProject;
+}) {
+  const [zoomedItem, setZoomedItem] = useState<{
+    title: string;
+    caption: string;
+    image: string;
+  } | null>(null);
+
+  const pillStyle = ORG_PILL_GLASS_STYLES[project.color];
+  const mainMonitor = project.gallery?.[0];
+  const secondaryGallery = project.gallery?.slice(1) ?? [];
+
+  return (
+    <main className="min-h-screen bg-[#D0E9DA] text-[#141A17] relative overflow-x-clip py-8 sm:py-12">
+      {/* Subtle Pastel Ambient Glows */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute -top-20 left-8 w-80 h-80 rounded-full bg-[#FFFFFF]/55 blur-3xl" />
+        <div className="absolute top-28 right-12 w-96 h-96 rounded-full bg-[#A8E0C2]/55 blur-3xl" />
+        <div className="absolute bottom-12 left-1/3 w-96 h-96 rounded-full bg-[#B7D7F2]/55 blur-3xl" />
+        <div className="absolute bottom-0 right-16 w-80 h-80 rounded-full bg-[#FFF2CC]/55 blur-3xl" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+        {/* Top Back Link */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/#projects"
+            className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3B4A41]"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            BACK TO PROJECTS
+          </Link>
+
+          <span
+            style={{
+              background: pillStyle.background,
+              color: pillStyle.color,
+              boxShadow: pillStyle.shadow,
+            }}
+            className="inline-flex items-center rounded-full px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider border border-white/80 backdrop-blur-md"
+          >
+            {project.badge.en} &bull; {project.period}
+          </span>
+        </div>
+
+        {/* Project Hero Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="space-y-2.5 max-w-3xl">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-[52px] font-bold uppercase tracking-tight text-[#141A17] leading-none">
+              {project.title.en}
+            </h1>
+
+            {project.tools && project.tools.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {project.tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-[11px] font-bold text-[#141A17]"
+                  >
+                    <Layers className="w-3.5 h-3.5 text-[#15489C]" />
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Primary External Actions */}
+          {(project.dashboardUrl || project.datasetUrl) && (
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              {project.dashboardUrl && (
+                <a
+                  href={project.dashboardUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-header-blue inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs text-[#FFFDF7] border border-white/70 shadow-md transition-transform hover:-translate-y-0.5"
+                >
+                  <BarChart3 className="w-4 h-4" />
+                  LIVE TABLEAU DASHBOARD
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+              {project.datasetUrl && (
+                <a
+                  href={project.datasetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-header-green inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs text-[#FFFDF7] border border-white/70 shadow-md transition-transform hover:-translate-y-0.5"
+                >
+                  <Database className="w-4 h-4" />
+                  GOOGLE SHEETS DATASET
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Dataset Scope KPI Strip */}
+        {project.datasetStats && project.datasetStats.length > 0 && (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {project.datasetStats.map((stat) => (
+              <div
+                key={stat.label.en}
+                className="glass-deed-card rounded-2xl p-4 sm:p-5 flex flex-col justify-center"
+              >
+                <div className="font-display text-3xl sm:text-4xl font-bold text-[#15489C] leading-none">
+                  {stat.value}
+                </div>
+                <div className="mt-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#435249]">
+                  {stat.label.en}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Featured Dashboard Monitor Showcase OR Default Visual */}
+        {mainMonitor ? (
+          <article className="glass-deed-card rounded-3xl p-3 sm:p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div className="flex items-center gap-2">
+                <span className="glass-pill rounded-full px-3 py-1 font-mono text-[10.5px] font-bold text-[#15489C]">
+                  {mainMonitor.badge}
+                </span>
+                <h2 className="font-display text-lg sm:text-xl font-bold uppercase text-[#141A17]">
+                  {mainMonitor.title.en}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setZoomedItem({
+                    title: mainMonitor.title.en,
+                    caption: mainMonitor.caption.en,
+                    image: mainMonitor.image,
+                  })
+                }
+                className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold text-[#141A17] cursor-pointer"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                ZOOM VIEW
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                setZoomedItem({
+                  title: mainMonitor.title.en,
+                  caption: mainMonitor.caption.en,
+                  image: mainMonitor.image,
+                })
+              }
+              className="relative block w-full aspect-[837/434] rounded-2xl overflow-hidden bg-white border border-white/85 shadow-inner cursor-pointer group"
+            >
+              <Image
+                src={mainMonitor.image}
+                alt={mainMonitor.title.en}
+                fill
+                unoptimized
+                priority
+                sizes="(max-width: 1280px) 95vw, 1200px"
+                className="object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+              />
+            </button>
+
+            <p className="px-1 text-xs sm:text-sm text-[#3B4A41] leading-relaxed">
+              {mainMonitor.caption.en}
+            </p>
+          </article>
+        ) : (
+          <div className="glass-deed-card rounded-3xl p-3 sm:p-4">
+            <div className="relative h-56 sm:h-72 w-full rounded-2xl overflow-hidden bg-[#13253D] border border-white/80">
+              <PropertyVisual type={project.visualType} />
+            </div>
+          </div>
+        )}
+
+        {/* Purpose & Key Findings Bento Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <section className="glass-deed-card rounded-2xl p-5 sm:p-6 lg:col-span-6 flex flex-col justify-between space-y-4">
+            <div className="space-y-2.5">
+              <span className="glass-pill inline-block rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#15489C]">
+                DASHBOARD PURPOSE & DESIGN
+              </span>
+              <h2 className="font-display text-2xl font-bold uppercase text-[#141A17]">
+                Project Overview
+              </h2>
+              <p className="text-sm leading-relaxed text-[#2D3831]">
+                {project.summary.en}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 pt-2">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="glass-pill font-mono text-[11px] font-bold px-2.5 py-1 rounded-full text-[#141A17]"
+                >
+                  #{tag.replace(/\s+/g, "")}
+                </span>
+              ))}
+            </div>
+          </section>
+
+          <section className="glass-deed-card rounded-2xl p-5 sm:p-6 lg:col-span-6 space-y-3">
+            <span className="glass-pill inline-block rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#1D8A4E]">
+              INSIGHTS & STRATEGIC IMPACT
+            </span>
+            <h2 className="font-display text-2xl font-bold uppercase text-[#141A17]">
+              {project.insights
+                ? "Seasonal Dip, Supply Chain & Heatmap Anomaly Detection"
+                : "Key Project Highlights"}
+            </h2>
+            {project.insights && (
+              <p className="text-sm leading-relaxed text-[#2D3831]">
+                {project.insights.en}
+              </p>
+            )}
+
+            <div className="space-y-2 pt-1">
+              {project.highlights.en.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="glass-subcard rounded-xl px-3.5 py-2.5 flex items-start gap-2.5 text-xs sm:text-sm text-[#141A17]"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-[#1D8A4E] shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* Supporting Documentation Showcase (Map + Cleaned Dataset) */}
+        {secondaryGallery.length > 0 && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {secondaryGallery.map((item, idx) => (
+              <article
+                key={item.id}
+                className={`glass-deed-card rounded-2xl p-3 sm:p-4 flex flex-col justify-between space-y-3 ${
+                  idx === 0 ? "lg:col-span-7" : "lg:col-span-5"
+                }`}
+              >
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="glass-pill rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#141A17]">
+                      {item.badge}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setZoomedItem({
+                          title: item.title.en,
+                          caption: item.caption.en,
+                          image: item.image,
+                        })
+                      }
+                      className="glass-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-bold text-[#141A17] cursor-pointer"
+                    >
+                      <Maximize2 className="w-3 h-3" />
+                      ENLARGE
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setZoomedItem({
+                        title: item.title.en,
+                        caption: item.caption.en,
+                        image: item.image,
+                      })
+                    }
+                    className={`relative block w-full ${
+                      idx === 0 ? "h-64 sm:h-72" : "h-64 sm:h-72"
+                    } rounded-xl overflow-hidden bg-white border border-white/85 shadow-inner cursor-pointer group`}
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.title.en}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 1024px) 95vw, 55vw"
+                      className="object-contain p-1 transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </button>
+
+                  <div className="px-1 space-y-1">
+                    <h3 className="font-display text-xl font-bold uppercase text-[#141A17]">
+                      {item.title.en}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#3B4A41] leading-relaxed">
+                      {item.caption.en}
+                    </p>
+                  </div>
+                </div>
+
+                {idx === 0 && project.dashboardUrl && (
+                  <a
+                    href={project.dashboardUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="banner-gold-glass inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs text-[#141A17] transition-transform hover:-translate-y-0.5"
+                  >
+                    OPEN INTERACTIVE TABLEAU PUBLIC VIZ
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+
+                {idx === 1 && project.datasetUrl && (
+                  <a
+                    href={project.datasetUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="banner-gold-glass inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs text-[#141A17] transition-transform hover:-translate-y-0.5"
+                  >
+                    OPEN FULL GOOGLE SHEETS DATASET
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Lightbox Zoom Overlay */}
+      {zoomedItem && (
+        <div
+          className="fixed inset-0 z-50 bg-[#0d1812]/75 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center"
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomedItem.title}
+          onClick={() => setZoomedItem(null)}
+        >
+          <div
+            className="w-full max-w-5xl glass-deed-card rounded-3xl p-4 sm:p-5 space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="font-display text-lg sm:text-2xl font-bold uppercase text-[#141A17]">
+                {zoomedItem.title}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setZoomedItem(null)}
+                className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-bold text-[#141A17] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+                CLOSE
+              </button>
+            </div>
+
+            <div className="relative h-[58vh] sm:h-[68vh] w-full rounded-2xl overflow-hidden bg-white border border-white/90">
+              <Image
+                src={zoomedItem.image}
+                alt={zoomedItem.title}
+                fill
+                unoptimized
+                sizes="95vw"
+                className="object-contain p-2"
+              />
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#3B4A41]">
+              {zoomedItem.caption}
+            </p>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}

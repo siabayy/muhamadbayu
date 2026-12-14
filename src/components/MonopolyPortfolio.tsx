@@ -1160,7 +1160,18 @@ export function MonopolyPortfolio() {
 
                     {/* Visual Preview */}
                     <div className="relative h-48 border-b border-white/60 bg-[#141A17] overflow-hidden">
-                      <PropertyVisual type={project.visualType} />
+                      {project.previewImage ? (
+                        <Image
+                          src={project.previewImage}
+                          alt={project.title[lang]}
+                          fill
+                          unoptimized
+                          sizes="(max-width: 768px) 100vw, 560px"
+                          className="object-cover object-top"
+                        />
+                      ) : (
+                        <PropertyVisual type={project.visualType} />
+                      )}
                       <span className="banner-gold-glass absolute top-2.5 right-2.5 font-mono-code text-[10px] font-bold px-2.5 py-0.5 rounded-lg text-[#141A17]">
                         {project.status[lang]}
                       </span>
@@ -1191,18 +1202,13 @@ export function MonopolyPortfolio() {
                   </div>
 
                   <div className="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveModal({ type: "project", project });
-                      }}
+                    <Link
+                      href={`/projects/${project.id}`}
                       className="banner-gold-glass inline-flex items-center gap-2 rounded-xl text-[#141A17] px-4 py-2 font-display font-bold uppercase tracking-wide text-xs cursor-pointer transition-transform hover:-translate-y-0.5"
                     >
-                      {lang === "en"
-                        ? "INSPECT PROPERTY"
-                        : "BUKA DETAIL PROPERTI"}
+                      OPEN PROJECT
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                    </Link>
                     <span className="font-mono-code text-xs font-bold text-[#1D8A4E]">
                       {project.deedPrice}
                     </span>

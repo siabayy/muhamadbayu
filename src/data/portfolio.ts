@@ -57,6 +57,14 @@ export interface OrgExperience {
   bullets: { en: string[]; id: string[] };
 }
 
+export interface ProjectVisualShowcaseItem {
+  id: string;
+  badge: string;
+  title: LocalizedText;
+  caption: LocalizedText;
+  image: string;
+}
+
 export interface PropertyProject {
   id: string;
   deedNumber: string;
@@ -71,6 +79,13 @@ export interface PropertyProject {
   org: string;
   period: string;
   summary: LocalizedText;
+  insights?: LocalizedText;
+  tools?: string[];
+  datasetStats?: { value: string; label: LocalizedText }[];
+  dashboardUrl?: string;
+  datasetUrl?: string;
+  previewImage?: string;
+  gallery?: ProjectVisualShowcaseItem[];
   highlights: { en: string[]; id: string[] };
   tags: string[];
   visualType: "dashboard" | "outreach" | "percussion" | "community";
@@ -195,8 +210,8 @@ export const HERO_MENU_ITEMS = [
     },
     tag: { en: "PROPERTIES", id: "PROPERTI" },
     preview: {
-      en: "Inspect 4 key Title Deed case studies: Tracer Study BI, WhatsApp Outreach, HIMSI Percussion & Community Impact.",
-      id: "Lihat 4 studi kasus utama: Dashboard Tracer Study, Outreach WhatsApp, HIMSI Percussion & Program Komunitas.",
+      en: "Inspect 4 key project case studies: Chocolate Sales Tableau BI, WhatsApp Outreach, HIMSI Percussion & Community Impact.",
+      id: "Lihat 4 studi kasus utama: Dashboard Tableau Chocolate Sales, Outreach WhatsApp, HIMSI Percussion & Program Komunitas.",
     },
   },
   {
@@ -522,38 +537,98 @@ export const VOLUNTEER_EXPERIENCE: OrgExperience[] = [
 
 export const PROPERTY_PROJECTS: PropertyProject[] = [
   {
-    id: "tracer-study-pipeline",
-    deedNumber: "TITLE DEED 01",
+    id: "chocolate-sales",
+    deedNumber: "PROJECT 01",
     color: "darkblue",
     category: "data",
-    badge: { en: "PROPERTY 01 · BOARDWALK", id: "PROPERTI 01 · BOARDWALK" },
-    status: { en: "OWNED · ACTIVE", id: "TERSELESAIKAN" },
-    metricChip: "PUSTIPANDA × PDDIKTI",
-    deedPrice: "$400M",
-    rentValue: "REAL-TIME BI",
+    badge: { en: "PROJECT 01 · TABLEAU BI", id: "PROYEK 01 · TABLEAU BI" },
+    status: { en: "LIVE DASHBOARD", id: "DASHBOARD AKTIF" },
+    metricChip: "2,900+ ROWS · 6 COUNTRIES",
+    deedPrice: "TABLEAU",
+    rentValue: "GOOGLE SHEETS",
     title: {
-      en: "Tracer Study ETL, Database Reconciliation & BI Dashboard",
-      id: "Pipeline ETL Tracer Study, Rekonsiliasi DB & Dashboard BI",
+      en: "Chocolate Sales Performance Analysis",
+      id: "Analisis Performa Penjualan Cokelat",
     },
-    org: "Career Center UIN Jakarta",
-    period: "Nov 2025 – Jul 2026",
+    org: "Tableau & Google Sheets Project",
+    period: "2022 – 2024 Dataset",
     summary: {
-      en: "End-to-end university tracer study data pipeline: extracted and cleaned raw Google Forms survey responses, reconciled internal Pustipanda records with the ministry's PDDIKTI database, and built live dashboards for executive evaluation.",
-      id: "Pipeline data tracer study universitas end-to-end: ekstraksi & pembersihan data Google Forms, rekonsiliasi data internal Pustipanda dengan PDDIKTI kementerian, serta pembuatan dashboard real-time untuk laporan evaluasi akhir.",
+      en: "This sales dashboard is designed to evaluate global revenue trends, map regional market dominance, and measure sales team performance consistency, thereby supporting data-driven decision-making regarding marketing strategies and product prioritization.",
+      id: "Dashboard penjualan ini dirancang untuk mengevaluasi tren pendapatan global, memetakan dominasi pasar regional, serta mengukur konsistensi kinerja tim sales guna mendukung pengambilan keputusan berbasis data dalam strategi pemasaran dan prioritas produk.",
     },
+    insights: {
+      en: "Data monitoring revealed a seasonal dip in revenue during the first quarter, prompting management to focus promotions on the start of the year and secure the supply chain for the five best-selling products. Additionally, a heatmap-based evaluation successfully detected sales performance anomalies in the field, driving innovations grounded in consistent monthly target achievement.",
+      id: "Pemantauan data mengungkap adanya penurunan pendapatan musiman di kuartal pertama, mendorong manajemen memfokuskan promosi pada awal tahun dan mengamankan rantai pasok lima produk terlaris. Selain itu, evaluasi berbasis heatmap berhasil mendeteksi anomali kinerja sales di lapangan dan mendorong inovasi berbasis pencapaian target bulanan yang konsisten.",
+    },
+    tools: [
+      "Tableau (Dashboarding & Visualization)",
+      "Google Sheets (Data Cleaning & Preparation)",
+    ],
+    datasetStats: [
+      { value: "2,900+", label: { en: "Transaction Lines", id: "Baris Transaksi" } },
+      { value: "6", label: { en: "Countries", id: "Negara" } },
+      { value: "22", label: { en: "Product Variants", id: "Varian Produk" } },
+      { value: "25", label: { en: "Salespeople", id: "Tenaga Penjual" } },
+    ],
+    dashboardUrl:
+      "https://public.tableau.com/app/profile/muhamad.bayu.khayatullah/viz/FinalProject_MuhamadBayuKhayatullah/Dashboard1",
+    datasetUrl:
+      "https://docs.google.com/spreadsheets/d/1idU9Pjla7qPh17qiEP9TaiyUEgKdwsyKgEolAL1kM3A/edit?usp=sharing",
+    previewImage: "/project-chocolate-dashboard.jpg",
+    gallery: [
+      {
+        id: "dashboard",
+        badge: "MAIN MONITOR · TABLEAU PUBLIC",
+        title: {
+          en: "Chocolate Sales Executive Dashboard",
+          id: "Dashboard Utama Penjualan Cokelat",
+        },
+        caption: {
+          en: "Unified interactive Tableau monitor combining Country Sales Map, Revenue Trend, Top 5 Best-Selling Products, and Sales Consistency Heatmap.",
+          id: "Monitor Tableau interaktif terpadu yang menggabungkan peta penjualan negara, tren pendapatan, Top 5 produk terlaris, dan heatmap konsistensi sales.",
+        },
+        image: "/project-chocolate-dashboard.jpg",
+      },
+      {
+        id: "map",
+        badge: "REGIONAL MARKET DOMINANCE",
+        title: {
+          en: "Global Country Sales Map (Peta Penjualan Negara)",
+          id: "Peta Dominasi Pasar 6 Negara",
+        },
+        caption: {
+          en: "Choropleth market distribution comparing net IDR revenue across Australia, UK, India, USA, Canada, and New Zealand.",
+          id: "Distribusi geografis pendapatan bersih (IDR) di 6 negara utama: Australia, Inggris, India, Amerika Serikat, Kanada, dan Selandia Baru.",
+        },
+        image: "/project-chocolate-map.png",
+      },
+      {
+        id: "dataset",
+        badge: "CLEANED DATA SOURCE · GOOGLE SHEETS",
+        title: {
+          en: "Structured Transaction Sample Dataset (Table1)",
+          id: "Sampel Dataset Transaksi Terstruktur (Google Sheets)",
+        },
+        caption: {
+          en: "Over 2,900 cleaned sales records across 22 chocolate product variants and 25 salespeople with standardized Amount, IDR conversion, and Box Shipped fields.",
+          id: "Lebih dari 2.900 baris transaksi bersih mencakup 22 varian produk dan 25 tenaga penjual dengan konversi USD/IDR serta jumlah box terkirim.",
+        },
+        image: "/project-chocolate-dataset.jpg",
+      },
+    ],
     highlights: {
       en: [
-        "Standardized raw Google Forms exports by eliminating format inconsistencies, anomalies, and duplicate records.",
-        "Cross-validated internal Pustipanda records against external Ministry PDDIKTI records to guarantee data integrity.",
-        "Built real-time visualization dashboards tracking active collection progress and compiled the final evaluation report.",
+        "Evaluated Q1 seasonal revenue dips to prioritize early-year marketing campaigns and protect supply chain continuity for top 5 products.",
+        "Built a monthly salesperson consistency heatmap to surface performance anomalies in the field.",
+        "Cleaned and standardized 2,900+ transaction lines across 6 countries, 22 product variants, and 25 salespeople in Google Sheets.",
       ],
       id: [
-        "Menstandarkan data mentah Google Forms dengan menghilangkan inkonsistensi format, anomali, dan duplikasi.",
-        "Memvalidasi silang data internal Pustipanda terhadap database PDDIKTI kementerian untuk memastikan akurasi tinggi.",
-        "Membangun dashboard visualisasi real-time untuk memantau progres pengumpulan data dan menyusun laporan evaluasi akhir.",
+        "Mengevaluasi penurunan musiman Q1 untuk memfokuskan promosi awal tahun serta menjaga stok 5 produk terlaris.",
+        "Membangun heatmap konsistensi bulanan tenaga penjual guna mendeteksi anomali kinerja di lapangan.",
+        "Membersihkan dan menstandarkan 2.900+ baris transaksi lintas 6 negara, 22 varian produk, dan 25 tenaga penjual di Google Sheets.",
       ],
     },
-    tags: ["Data Cleaning", "PDDIKTI Reconciliation", "Looker / Tableau", "Report Aggregation"],
+    tags: ["Tableau", "Google Sheets", "Data Cleaning", "Sales Heatmap", "BI Dashboard"],
     visualType: "dashboard",
   },
   {
