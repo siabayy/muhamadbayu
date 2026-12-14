@@ -7,10 +7,13 @@ import {
   ArrowLeft,
   BarChart3,
   CheckCircle2,
+  Compass,
   Database,
   ExternalLink,
   Layers,
   Maximize2,
+  Sparkles,
+  Wrench,
   X,
 } from "lucide-react";
 import type { PropertyProject } from "@/data/portfolio";
@@ -88,8 +91,10 @@ export function ProjectDetailClient({
           </div>
 
           {/* Primary External Actions */}
-          {(project.dashboardUrl || project.datasetUrl) && (
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+          {(project.dashboardUrl ||
+            project.datasetUrl ||
+            project.questInfo?.kaggleUrl) && (
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               {project.dashboardUrl && (
                 <a
                   href={project.dashboardUrl}
@@ -102,6 +107,18 @@ export function ProjectDetailClient({
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
+              {project.questInfo?.kaggleUrl && (
+                <a
+                  href={project.questInfo.kaggleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="banner-gold-glass inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs text-[#141A17] shadow-md transition-transform hover:-translate-y-0.5"
+                >
+                  <Database className="w-4 h-4" />
+                  OPEN DATASET ON KAGGLE
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
               {project.datasetUrl && (
                 <a
                   href={project.datasetUrl}
@@ -110,7 +127,7 @@ export function ProjectDetailClient({
                   className="glass-header-green inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs text-[#FFFDF7] border border-white/70 shadow-md transition-transform hover:-translate-y-0.5"
                 >
                   <Database className="w-4 h-4" />
-                  GOOGLE SHEETS DATASET
+                  GOOGLE SHEETS
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
@@ -200,61 +217,199 @@ export function ProjectDetailClient({
           </div>
         )}
 
-        {/* Purpose & Key Findings Bento Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <section className="glass-deed-card rounded-2xl p-5 sm:p-6 lg:col-span-6 flex flex-col justify-between space-y-4">
-            <div className="space-y-2.5">
-              <span className="glass-pill inline-block rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#15489C]">
-                DASHBOARD PURPOSE & DESIGN
+        {/* Quest Information + Background Project & Skills Bento Row */}
+        {project.questInfo || project.backgroundProject ? (
+          <div className="space-y-5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              {/* QUEST INFORMATION CARD */}
+              {project.questInfo && (
+                <section className="glass-deed-card rounded-2xl overflow-hidden lg:col-span-5 flex flex-col justify-between">
+                  <div>
+                    <div className="glass-header-blue text-[#FFFDF7] px-5 py-3 flex items-center justify-between">
+                      <span className="inline-flex items-center gap-2 font-display text-lg font-bold uppercase">
+                        <Compass className="w-4 h-4 text-[#F6C324]" />
+                        QUEST INFORMATION
+                      </span>
+                      <span className="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 border border-white/40">
+                        {project.deedNumber}
+                      </span>
+                    </div>
+
+                    <div className="p-5 space-y-3">
+                      <div className="glass-subcard rounded-xl p-3.5">
+                        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#54635A]">
+                          PROJECT TITLE
+                        </div>
+                        <div className="mt-1 font-display text-lg font-bold uppercase text-[#141A17]">
+                          {project.questInfo.projectTitle}
+                        </div>
+                      </div>
+
+                      <div className="glass-subcard rounded-xl p-3.5">
+                        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#54635A]">
+                          PLATFORM / TOOLS
+                        </div>
+                        <div className="mt-1 text-xs sm:text-sm font-semibold text-[#15489C]">
+                          {project.questInfo.platformTools}
+                        </div>
+                      </div>
+
+                      <div className="glass-subcard rounded-xl p-3.5 space-y-2.5">
+                        <div>
+                          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#54635A]">
+                            DATASET SOURCE
+                          </div>
+                          <div className="mt-1 text-xs sm:text-sm font-semibold text-[#141A17]">
+                            {project.questInfo.datasetSourceName}
+                          </div>
+                        </div>
+
+                        <a
+                          href={project.questInfo.kaggleUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="banner-gold-glass inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2 font-display font-bold uppercase tracking-wide text-xs text-[#141A17] transition-transform hover:-translate-y-0.5"
+                        >
+                          OPEN DATASET ON KAGGLE
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              )}
+
+              {/* BACKGROUND PROJECT + SKILLS & TECHNOLOGIES */}
+              <section
+                className={`glass-deed-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5 ${
+                  project.questInfo ? "lg:col-span-7" : "lg:col-span-12"
+                }`}
+              >
+                <div className="space-y-3">
+                  <span className="glass-pill inline-block rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#15489C]">
+                    DATASET & CONTEXT
+                  </span>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#141A17]">
+                    Background Project
+                  </h2>
+                  {project.backgroundProject && (
+                    <p className="text-sm leading-relaxed text-[#2D3831]">
+                      {project.backgroundProject.en}
+                    </p>
+                  )}
+                  <p className="text-sm leading-relaxed text-[#3B4A41]">
+                    {project.summary.en}
+                  </p>
+                </div>
+
+                {project.skillsTechnologies &&
+                  project.skillsTechnologies.length > 0 && (
+                    <div className="glass-subcard rounded-2xl p-4 space-y-2.5">
+                      <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#141A17]">
+                        <Wrench className="w-3.5 h-3.5 text-[#15489C]" />
+                        SKILLS &amp; TECHNOLOGIES
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {project.skillsTechnologies.map((skill) => (
+                          <span
+                            key={skill}
+                            className="glass-pill rounded-full px-3 py-1 font-mono text-[11px] font-bold text-[#141A17]"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+              </section>
+            </div>
+
+            {/* KEY BUSINESS INSIGHTS */}
+            {project.keyBusinessInsights &&
+              project.keyBusinessInsights.length > 0 && (
+                <section className="glass-deed-card rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="space-y-1">
+                      <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#1D8A4E]">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        TO-THE-POINT FINDINGS
+                      </span>
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#141A17]">
+                        Key Business Insights
+                      </h2>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    {project.keyBusinessInsights.map((insight, idx) => (
+                      <div
+                        key={idx}
+                        className="glass-subcard rounded-xl p-4 flex items-start gap-3"
+                      >
+                        <CheckCircle2 className="w-5 h-5 text-[#1D8A4E] shrink-0 mt-0.5" />
+                        <div className="space-y-1">
+                          <h3 className="font-display text-base font-bold uppercase text-[#141A17]">
+                            {insight.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-[#2D3831] leading-relaxed">
+                            {insight.detail}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <section className="glass-deed-card rounded-2xl p-5 sm:p-6 lg:col-span-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-2.5">
+                <span className="glass-pill inline-block rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#15489C]">
+                  DASHBOARD PURPOSE & DESIGN
+                </span>
+                <h2 className="font-display text-2xl font-bold uppercase text-[#141A17]">
+                  Project Overview
+                </h2>
+                <p className="text-sm leading-relaxed text-[#2D3831]">
+                  {project.summary.en}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 pt-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="glass-pill font-mono text-[11px] font-bold px-2.5 py-1 rounded-full text-[#141A17]"
+                  >
+                    #{tag.replace(/\s+/g, "")}
+                  </span>
+                ))}
+              </div>
+            </section>
+
+            <section className="glass-deed-card rounded-2xl p-5 sm:p-6 lg:col-span-6 space-y-3">
+              <span className="glass-pill inline-block rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#1D8A4E]">
+                INSIGHTS & STRATEGIC IMPACT
               </span>
               <h2 className="font-display text-2xl font-bold uppercase text-[#141A17]">
-                Project Overview
+                Key Project Highlights
               </h2>
-              <p className="text-sm leading-relaxed text-[#2D3831]">
-                {project.summary.en}
-              </p>
-            </div>
 
-            <div className="flex flex-wrap gap-1.5 pt-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="glass-pill font-mono text-[11px] font-bold px-2.5 py-1 rounded-full text-[#141A17]"
-                >
-                  #{tag.replace(/\s+/g, "")}
-                </span>
-              ))}
-            </div>
-          </section>
-
-          <section className="glass-deed-card rounded-2xl p-5 sm:p-6 lg:col-span-6 space-y-3">
-            <span className="glass-pill inline-block rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#1D8A4E]">
-              INSIGHTS & STRATEGIC IMPACT
-            </span>
-            <h2 className="font-display text-2xl font-bold uppercase text-[#141A17]">
-              {project.insights
-                ? "Seasonal Dip, Supply Chain & Heatmap Anomaly Detection"
-                : "Key Project Highlights"}
-            </h2>
-            {project.insights && (
-              <p className="text-sm leading-relaxed text-[#2D3831]">
-                {project.insights.en}
-              </p>
-            )}
-
-            <div className="space-y-2 pt-1">
-              {project.highlights.en.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="glass-subcard rounded-xl px-3.5 py-2.5 flex items-start gap-2.5 text-xs sm:text-sm text-[#141A17]"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-[#1D8A4E] shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
+              <div className="space-y-2 pt-1">
+                {project.highlights.en.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="glass-subcard rounded-xl px-3.5 py-2.5 flex items-start gap-2.5 text-xs sm:text-sm text-[#141A17]"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#1D8A4E] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
 
         {/* Supporting Documentation Showcase (Map + Cleaned Dataset) */}
         {secondaryGallery.length > 0 && (

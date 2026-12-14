@@ -79,6 +79,15 @@ export interface PropertyProject {
   org: string;
   period: string;
   summary: LocalizedText;
+  backgroundProject?: LocalizedText;
+  questInfo?: {
+    projectTitle: string;
+    platformTools: string;
+    datasetSourceName: string;
+    kaggleUrl: string;
+  };
+  skillsTechnologies?: string[];
+  keyBusinessInsights?: { title: string; detail: string }[];
   insights?: LocalizedText;
   tools?: string[];
   datasetStats?: { value: string; label: LocalizedText }[];
@@ -556,6 +565,50 @@ export const PROPERTY_PROJECTS: PropertyProject[] = [
       en: "This sales dashboard is designed to evaluate global revenue trends, map regional market dominance, and measure sales team performance consistency, thereby supporting data-driven decision-making regarding marketing strategies and product prioritization.",
       id: "Dashboard penjualan ini dirancang untuk mengevaluasi tren pendapatan global, memetakan dominasi pasar regional, serta mengukur konsistensi kinerja tim sales guna mendukung pengambilan keputusan berbasis data dalam strategi pemasaran dan prioritas produk.",
     },
+    backgroundProject: {
+      en: "This project analyzes the Chocolate Sales dataset from Kaggle — a structured multi-year transaction table containing 2,900+ sales rows across 6 countries (Australia, UK, India, USA, Canada, New Zealand), 22 chocolate product variants, and 25 salespeople from 2022–2024. The raw Kaggle dataset records Sales Person, Country, Product, Date, USD Amount, and Boxes Shipped, which were cleaned and converted into net IDR in Google Sheets before building an interactive executive monitor in Tableau Public.",
+      id: "Proyek ini menganalisis dataset Chocolate Sales dari Kaggle — dataset transaksi penjualan cokelat multi-tahun berisi 2.900+ baris transaksi di 6 negara, 22 varian produk, dan 25 tenaga penjual (2022–2024) yang dibersihkan dan dikonversi ke IDR di Google Sheets sebelum divisualisasikan di Tableau Public.",
+    },
+    questInfo: {
+      projectTitle: "Chocolate Sales Performance Analysis",
+      platformTools:
+        "Tableau (Dashboarding & Visualization) · Google Sheets (Data Cleaning & Preparation)",
+      datasetSourceName: "Kaggle — Chocolate Sales Dataset (atharvasoundankar)",
+      kaggleUrl:
+        "https://www.kaggle.com/datasets/atharvasoundankar/chocolate-sales/data",
+    },
+    skillsTechnologies: [
+      "Tableau Public",
+      "Google Sheets",
+      "Data Cleaning & Preparation",
+      "USD–IDR Currency Conversion",
+      "Geographic Choropleth Mapping",
+      "Sales Consistency Heatmap",
+      "Seasonal Revenue Analysis",
+      "Supply Chain Prioritization",
+    ],
+    keyBusinessInsights: [
+      {
+        title: "Q1 Seasonal Revenue Dip",
+        detail:
+          "Consistent Q1 revenue slowdowns across 2022–2024 signal management to concentrate promotional campaigns at the start of the year.",
+      },
+      {
+        title: "Top 5 Product Supply Priority",
+        detail:
+          "Securing inventory for Smooth Silky Salty, 50% Dark Bites, White Choc, Peanut Butter Cubes, and Eclairs protects core revenue drivers.",
+      },
+      {
+        title: "Heatmap Anomaly Detection",
+        detail:
+          "Monthly salesperson heatmap exposes performance drop-offs and outliers in the field, enabling coaching toward steady monthly targets.",
+      },
+      {
+        title: "Regional Market Leadership",
+        detail:
+          "Country revenue mapping highlights Australia (Rp 53.6B), UK (Rp 49.7B), and India (Rp 49.3B) as leading market anchors.",
+      },
+    ],
     insights: {
       en: "Data monitoring revealed a seasonal dip in revenue during the first quarter, prompting management to focus promotions on the start of the year and secure the supply chain for the five best-selling products. Additionally, a heatmap-based evaluation successfully detected sales performance anomalies in the field, driving innovations grounded in consistent monthly target achievement.",
       id: "Pemantauan data mengungkap adanya penurunan pendapatan musiman di kuartal pertama, mendorong manajemen memfokuskan promosi pada awal tahun dan mengamankan rantai pasok lima produk terlaris. Selain itu, evaluasi berbasis heatmap berhasil mendeteksi anomali kinerja sales di lapangan dan mendorong inovasi berbasis pencapaian target bulanan yang konsisten.",
