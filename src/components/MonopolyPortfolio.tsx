@@ -1159,7 +1159,13 @@ export function MonopolyPortfolio() {
                     </div>
 
                     {/* Visual Preview */}
-                    <div className="relative h-48 border-b border-white/60 bg-[#141A17] overflow-hidden">
+                    <div
+                      className={`relative border-b border-white/60 overflow-hidden ${
+                        project.previewImage
+                          ? "aspect-[16/9] bg-white"
+                          : "h-48 bg-[#141A17]"
+                      }`}
+                    >
                       {project.previewImage ? (
                         <Image
                           src={project.previewImage}
@@ -1167,7 +1173,7 @@ export function MonopolyPortfolio() {
                           fill
                           unoptimized
                           sizes="(max-width: 768px) 100vw, 560px"
-                          className="object-cover object-top"
+                          className="object-contain p-1"
                         />
                       ) : (
                         <PropertyVisual type={project.visualType} />

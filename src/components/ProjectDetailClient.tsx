@@ -175,7 +175,7 @@ export function ProjectDetailClient({
                   image: mainMonitor.image,
                 })
               }
-              className="relative block w-full aspect-[837/434] rounded-2xl overflow-hidden bg-white border border-white/85 shadow-inner cursor-pointer group"
+              className="relative block w-full aspect-[1024/575] rounded-2xl overflow-hidden bg-white border border-white/85 shadow-inner cursor-pointer group"
             >
               <Image
                 src={mainMonitor.image}
