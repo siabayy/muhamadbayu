@@ -17,13 +17,22 @@ export function CertificateVisual({
 
   if (cert.image) {
     return (
-      <div className="relative w-full h-full bg-white/75 flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-full bg-white/90 flex items-center justify-center overflow-hidden">
         <Image
           src={cert.image}
           alt={cert.title[lang]}
           fill
           unoptimized
-          className={variant === "detail" ? "object-contain p-2" : "object-cover"}
+          sizes={
+            variant === "detail"
+              ? "(max-width: 768px) 95vw, 860px"
+              : "340px"
+          }
+          className={
+            variant === "detail"
+              ? "object-contain p-2 sm:p-3"
+              : "object-contain p-1.5"
+          }
         />
       </div>
     );

@@ -1620,7 +1620,7 @@ export function MonopolyPortfolio() {
             </div>
 
             {/* Large Clear Certificate Preview */}
-            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border-2 border-white/85 shadow-lg bg-white/80">
+            <div className="relative h-[50vh] sm:h-[60vh] max-h-[560px] w-full rounded-2xl overflow-hidden border-2 border-white/85 shadow-lg bg-white/90">
               <CertificateVisual
                 cert={selectedCert}
                 lang={lang}
@@ -1643,14 +1643,44 @@ export function MonopolyPortfolio() {
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedCert(null)}
-                className="banner-gold-glass shrink-0 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-display font-bold uppercase tracking-wide text-xs text-[#141A17] cursor-pointer transition-transform hover:-translate-y-0.5"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                {lang === "en" ? "SEE OTHER CERTIFICATES" : "LIHAT SERTIFIKAT LAINNYA"}
-              </button>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const idx = CERTIFICATION_ITEMS.findIndex(
+                      (c) => c.id === selectedCert.id
+                    );
+                    const prevIdx =
+                      (idx - 1 + CERTIFICATION_ITEMS.length) %
+                      CERTIFICATION_ITEMS.length;
+                    setSelectedCert(CERTIFICATION_ITEMS[prevIdx]);
+                  }}
+                  className="glass-pill rounded-xl px-3.5 py-2.5 font-mono-code text-xs font-bold text-[#141A17] cursor-pointer"
+                >
+                  &larr; PREV
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const idx = CERTIFICATION_ITEMS.findIndex(
+                      (c) => c.id === selectedCert.id
+                    );
+                    const nextIdx = (idx + 1) % CERTIFICATION_ITEMS.length;
+                    setSelectedCert(CERTIFICATION_ITEMS[nextIdx]);
+                  }}
+                  className="glass-pill rounded-xl px-3.5 py-2.5 font-mono-code text-xs font-bold text-[#141A17] cursor-pointer"
+                >
+                  NEXT &rarr;
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(null)}
+                  className="banner-gold-glass inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-display font-bold uppercase tracking-wide text-xs text-[#141A17] cursor-pointer transition-transform hover:-translate-y-0.5"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  {lang === "en" ? "BACK TO LIST" : "KEMBALI KE DAFTAR"}
+                </button>
+              </div>
             </div>
           </div>
         </div>
