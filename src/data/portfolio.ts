@@ -1054,6 +1054,48 @@ export const CERTIFICATION_ITEMS: CertificationItem[] = [
     credentialId: "EFA-INT-1-2023",
     image: "/cert-10.jpg",
   },
+  {
+    id: "cert-11",
+    code: "CERT #11",
+    year: "2026",
+    color: "lightblue",
+    category: { en: "DATA ANALYTICS · CISCO", id: "ANALITIK DATA · CISCO" },
+    title: {
+      en: "Data Analytics Essentials — Cisco Networking Academy",
+      id: "Data Analytics Essentials — Cisco Networking Academy",
+    },
+    issuer: {
+      en: "Cisco Networking Academy · UIN Syarif Hidayatullah Jakarta",
+      id: "Cisco Networking Academy · UIN Syarif Hidayatullah Jakarta",
+    },
+    description: {
+      en: "Completed Data Analytics Essentials offered by UIN Syarif Hidayatullah Jakarta through the Cisco Networking Academy program (28 Apr 2026).",
+      id: "Menyelesaikan program Data Analytics Essentials yang diselenggarakan UIN Syarif Hidayatullah Jakarta melalui Cisco Networking Academy (28 Apr 2026).",
+    },
+    credentialId: "b08571b0-09f9-402b-a4b2-8e1a8e504724",
+    image: "/cert-11.png",
+  },
+  {
+    id: "cert-12",
+    code: "CERT #12",
+    year: "2025",
+    color: "green",
+    category: { en: "VOLUNTEER · COMMUNITY", id: "VOLUNTEER · KOMUNITAS" },
+    title: {
+      en: "Volunteer — One Mission One Shadaqah 2",
+      id: "Volunteer — One Mission One Shadaqah 2",
+    },
+    issuer: {
+      en: "HIMSI · Program Studi Sistem Informasi UIN Jakarta",
+      id: "HIMSI · Program Studi Sistem Informasi UIN Jakarta",
+    },
+    description: {
+      en: 'Certificate of appreciation for serving as Volunteer in "One Mission One Shadaqah 2", Information Systems Study Program, UIN Syarif Hidayatullah Jakarta.',
+      id: 'Sertifikat penghargaan sebagai Volunteer pada kegiatan "One Mission One Shadaqah 2" Program Studi Sistem Informasi UIN Syarif Hidayatullah Jakarta.',
+    },
+    credentialId: "HIMSI-OMOS-2",
+    image: "/cert-12.jpg",
+  },
 ];
 
 export const BOARD_SQUARES: BoardSquare[] = [

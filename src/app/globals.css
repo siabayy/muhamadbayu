@@ -652,7 +652,7 @@
 .cert-marquee-track {
   display: flex;
   width: max-content;
-  animation: certMarqueeLTR 52s linear infinite;
+  animation: certMarqueeLTR 60s linear infinite;
   will-change: transform;
 }
 

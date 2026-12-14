@@ -1301,12 +1301,12 @@ export function MonopolyPortfolio() {
                         </div>
                       </div>
 
-                      <div className="px-2 pt-3 pb-1 flex items-center justify-between font-mono-code text-[11px] font-bold text-[#141A17]">
-                        <span className="inline-flex items-center gap-1 text-[#1D8A4E]">
-                          <Award className="w-3.5 h-3.5" />
-                          {cert.credentialId}
+                      <div className="px-2 pt-3 pb-1 flex items-center justify-between gap-2 font-mono-code text-[11px] font-bold text-[#141A17]">
+                        <span className="inline-flex items-center gap-1 text-[#1D8A4E] min-w-0 truncate">
+                          <Award className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">{cert.credentialId}</span>
                         </span>
-                        <span className="underline">
+                        <span className="underline shrink-0">
                           {lang === "en" ? "VIEW" : "LIHAT"} →
                         </span>
                       </div>
