@@ -219,8 +219,8 @@ export const HERO_MENU_ITEMS = [
     },
     tag: { en: "PROPERTIES", id: "PROPERTI" },
     preview: {
-      en: "Inspect 4 key project case studies: Chocolate Sales Tableau BI, WhatsApp Outreach, HIMSI Percussion & Community Impact.",
-      id: "Lihat 4 studi kasus utama: Dashboard Tableau Chocolate Sales, Outreach WhatsApp, HIMSI Percussion & Program Komunitas.",
+      en: "Inspect featured project case study: Chocolate Sales Performance Analysis (Tableau & Google Sheets).",
+      id: "Lihat studi kasus proyek unggulan: Analisis Performa Penjualan Cokelat (Tableau & Google Sheets).",
     },
   },
   {
@@ -691,111 +691,6 @@ export const PROPERTY_PROJECTS: PropertyProject[] = [
     },
     tags: ["Tableau", "Google Sheets", "Data Cleaning", "Sales Heatmap", "BI Dashboard"],
     visualType: "dashboard",
-  },
-  {
-    id: "whatsapp-outreach-engine",
-    deedNumber: "TITLE DEED 02",
-    color: "green",
-    category: "outreach",
-    badge: { en: "PROPERTY 02 · PACIFIC AVE", id: "PROPERTI 02 · PACIFIC AVE" },
-    status: { en: "HIGH ROI", id: "DAMPAK TINGGI" },
-    metricChip: ">650 MSG / WEEK",
-    deedPrice: "$300M",
-    rentValue: "RESPONSE BOOST",
-    title: {
-      en: "Large-Scale Targeted Tracer Study & PR Outreach System",
-      id: "Sistem Outreach & Broadcast Skala Besar Tracer Study & Humas",
-    },
-    org: "Career Center UIN Jakarta & HIMSI PR",
-    period: "Mar 2025 – Jul 2026",
-    summary: {
-      en: "Executed high-frequency, segmented WhatsApp outreach campaigns (>650 messages/week) to accelerate alumni tracer study completion, alongside personalized HIMSI event registration blasts (60+ members & 50+ students).",
-      id: "Menjalankan kampanye WhatsApp blast terarah berfrekuensi tinggi (>650 pesan/minggu) untuk mengakselerasi pengisian tracer study alumni, ditambah publikasi terpersonalisasi untuk kegiatan HIMSI.",
-    },
-    highlights: {
-      en: [
-        "Sustained >650 targeted WhatsApp messages per week to maximize alumni survey response rates.",
-        "Tracked response conversion directly into real-time active data dashboards to avoid redundant follow-ups.",
-        "Coordinated direct registration communications for Networking HIMSI (60+ members) and Ramadhan Series (50+ students).",
-      ],
-      id: [
-        "Mengirimkan >650 pesan WhatsApp tertarget setiap minggu untuk mengoptimalkan tingkat respons survei alumni.",
-        "Menghubungkan pemantauan respons dengan dashboard aktif agar tindak lanjut berjalan efisien.",
-        "Mengelola komunikasi pendaftaran untuk Networking HIMSI (60+ anggota) dan Ramadhan Series (50+ mahasiswa).",
-      ],
-    },
-    tags: ["WhatsApp Blast Ops", "Response Optimization", "Public Relations", "Stakeholder Comms"],
-    visualType: "outreach",
-  },
-  {
-    id: "himsi-percussion",
-    deedNumber: "TITLE DEED 03",
-    color: "red",
-    category: "leadership",
-    badge: { en: "PROPERTY 03 · ILLINOIS AVE", id: "PROPERTI 03 · ILLINOIS AVE" },
-    status: { en: "CLEAR!", id: "SELESAI!" },
-    metricChip: "PRE & POST TEST",
-    deedPrice: "$240M",
-    rentValue: "TRAINING KPI",
-    title: {
-      en: "HIMSI PERCUSSION Training & Pre/Post Evaluation Program",
-      id: "Program Pelatihan HIMSI PERCUSSION & Evaluasi Pre/Post-Test",
-    },
-    org: "HIMSI UIN Jakarta · Biro Internal",
-    period: "Jul 2025 – May 2026",
-    summary: {
-      en: "Managed the end-to-end internal capacity-building program 'HIMSI PERCUSSION'—spanning curriculum planning, speaker curation, training execution, material delivery, and quantitative pre-test/post-test assessment.",
-      id: "Mengelola program pengembangan internal 'HIMSI PERCUSSION' dari hulu ke hilir—meliputi perencanaan, seleksi & koordinasi pemateri, pelaksanaan pelatihan, penyampaian materi, hingga evaluasi efektivitas via pre-test dan post-test.",
-    },
-    highlights: {
-      en: [
-        "Planned training structure and coordinated speakers to align sessions with Information Systems student needs.",
-        "Delivered training sessions directly and facilitated participant engagement throughout the curriculum.",
-        "Measured knowledge gain objectively using structured pre-test and post-test evaluation instruments.",
-      ],
-      id: [
-        "Merencanakan struktur pelatihan serta menyeleksi dan berkoordinasi dengan para pembicara.",
-        "Menyampaikan materi pelatihan secara langsung dan memfasilitasi jalannya sesi.",
-        "Mengukur peningkatan pemahaman peserta secara objektif melalui instrumen pre-test dan post-test.",
-      ],
-    },
-    tags: ["Program Management", "Pre/Post-Test Eval", "Speaker Coordination", "Public Speaking"],
-    visualType: "percussion",
-  },
-  {
-    id: "community-and-fundraising",
-    deedNumber: "TITLE DEED 04",
-    color: "yellow",
-    category: "leadership",
-    badge: { en: "PROPERTY 04 · VENTNOR AVE", id: "PROPERTI 04 · VENTNOR AVE" },
-    status: { en: "ACTIVE · FUNDED", id: "AKTIF · TERDANA" },
-    metricChip: "Rp 2.45M · 4 WEEKS",
-    deedPrice: "$260M",
-    rentValue: "SOCIAL IMPACT",
-    title: {
-      en: "Spiritual Initiatives, Student Mentoring & Milad Fundraising",
-      id: "Program Kerohanian, Mentoring Mahasiswa & Dana Usaha Milad",
-    },
-    org: "HIMSI UIN Jakarta",
-    period: "Oct 2025 – Present",
-    summary: {
-      en: "Led campus community and fundraising initiatives: coordinated 'One Mission One Sadaqah', 'One Week One Ayat', 'Himsi Peduli', mentored freshmen at Meet UP 16.0, and raised Rp 2,450,000 in 4 weeks via 'Kriuk' marketing.",
-      id: "Memimpin inisiatif sosial dan pendanaan kampus: mengkoordinasikan 'One Mission One Sadaqah', 'One Week One Ayat', 'Himsi Peduli', menjadi mentor Meet UP 16.0, serta menghimpun Rp 2.450.000 dalam 4 minggu lewat pemasaran 'Kriuk'.",
-    },
-    highlights: {
-      en: [
-        "Coordinated multi-channel religious & charity drives ('One Mission One Sadaqah', 'Ramadan Series', 'Himsi Peduli').",
-        "Marketed 'Kriuk' snack products across the Faculty of Science & Technology, generating Rp 2,450,000 in 4 weeks.",
-        "Mentored incoming Information Systems freshmen at Meet UP 16.0 in Cisarua, Bogor from opening to closing.",
-      ],
-      id: [
-        "Mengkoordinasikan program keagamaan & donasi ('One Mission One Sadaqah', 'Ramadan Series', 'Himsi Peduli').",
-        "Memasarkan produk camilan 'Kriuk' di Fakultas Sains dan Teknologi dan mengumpulkan Rp 2.450.000 dalam 4 minggu.",
-        "Membimbing mahasiswa baru Sistem Informasi pada acara Meet UP 16.0 di Cisarua, Bogor dari awal hingga penutupan.",
-      ],
-    },
-    tags: ["Fundraising Rp 2.45M", "Spiritual Division", "Freshmen Mentoring", "Event Ops"],
-    visualType: "community",
   },
 ];
 

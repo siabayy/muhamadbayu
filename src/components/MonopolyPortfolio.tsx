@@ -1055,11 +1055,14 @@ export function MonopolyPortfolio() {
               {[
                 {
                   id: "all" as const,
-                  label: lang === "en" ? "ALL (4)" : "SEMUA (4)",
+                  label:
+                    lang === "en"
+                      ? `ALL (${PROPERTY_PROJECTS.length})`
+                      : `SEMUA (${PROPERTY_PROJECTS.length})`,
                 },
                 {
                   id: "data" as const,
-                  label: lang === "en" ? "DATA & BI" : "DATA & BI",
+                  label: "DATA & BI",
                 },
                 {
                   id: "outreach" as const,
@@ -1069,26 +1072,38 @@ export function MonopolyPortfolio() {
                   id: "leadership" as const,
                   label: lang === "en" ? "LEADERSHIP" : "KEPEMIMPINAN",
                 },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveFilter(tab.id);
-                  }}
-                  className={`font-mono-code text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer transition-all ${
-                    activeFilter === tab.id
-                      ? "glass-header-red text-[#FFFDF7] border border-white/60 shadow-md"
-                      : "glass-pill text-[#141A17]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+              ]
+                .filter(
+                  (tab) =>
+                    tab.id === "all" ||
+                    PROPERTY_PROJECTS.some((p) => p.category === tab.id)
+                )
+                .map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveFilter(tab.id);
+                    }}
+                    className={`font-mono-code text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer transition-all ${
+                      activeFilter === tab.id
+                        ? "glass-header-red text-[#FFFDF7] border border-white/60 shadow-md"
+                        : "glass-pill text-[#141A17]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-7">
+          <div
+            className={
+              filteredProjects.length === 1
+                ? "grid grid-cols-1 max-w-2xl"
+                : "grid md:grid-cols-2 gap-7"
+            }
+          >
             {filteredProjects.map((project) => {
               const headerClass =
                 project.color === "darkblue"
