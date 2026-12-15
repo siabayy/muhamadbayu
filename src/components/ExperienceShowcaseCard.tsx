@@ -100,6 +100,11 @@ export const ORG_PHOTO_MAP: Record<
     pos: "object-[50%_22%]",
     height: "h-52 sm:h-60",
   },
+  "english-club": {
+    src: "/org-english-club.jpg",
+    pos: "object-[55%_14%]",
+    height: "h-52 sm:h-60",
+  },
 };
 
 export function ExperiencePageShell({

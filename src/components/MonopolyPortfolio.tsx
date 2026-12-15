@@ -44,7 +44,6 @@ import {
   LinkedInIcon,
   PropertyVisual,
   ToolIcon,
-  TopHatToken,
 } from "./MonopolyArtwork";
 import { AnimatedHeroDice } from "./AnimatedHeroDice";
 import { CertificateVisual } from "./CertificateArtwork";
@@ -55,8 +54,6 @@ import { DetailModal, type ActiveModal } from "./DetailModal";
 
 export function MonopolyPortfolio() {
   const [lang, setLang] = useState<Lang>("en");
-  const [preloaderDone, setPreloaderDone] = useState(false);
-  const [preloaderPct, setPreloaderPct] = useState(18);
   const [scrollPct, setScrollPct] = useState(0);
   const [showToTop, setShowToTop] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -90,18 +87,6 @@ export function MonopolyPortfolio() {
     "idle" | "sending" | "sent" | "needs_activation" | "error"
   >("idle");
   const [formErrorMsg, setFormErrorMsg] = useState("");
-
-  // Snappy Monopoly Preloader
-  useEffect(() => {
-    const t1 = setTimeout(() => setPreloaderPct(68), 140);
-    const t2 = setTimeout(() => setPreloaderPct(100), 340);
-    const t3 = setTimeout(() => setPreloaderDone(true), 580);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-    };
-  }, []);
 
   // Scroll Progress & Back-to-top visibility
   useEffect(() => {
@@ -226,32 +211,6 @@ export function MonopolyPortfolio() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Preloader */}
-      <div
-        className={`fixed inset-0 z-50 bg-[#0d1812] flex items-center justify-center transition-all duration-300 ${
-          preloaderDone
-            ? "opacity-0 invisible pointer-events-none"
-            : "opacity-100 visible"
-        }`}
-        aria-hidden={preloaderDone}
-      >
-        <div className="w-[88%] max-w-sm text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D92B2B] text-[#FFFDF7] border-2 border-[#FFFDF7] font-mono-code text-xs font-bold tracking-widest">
-            <TopHatToken className="w-5 h-5" />
-            DEALING TITLE DEEDS...
-          </div>
-          <div className="w-full h-5 bg-[#14241C] border-2 border-[#FFFDF7] p-0.5">
-            <div
-              className="h-full bg-[#F6C324] transition-all duration-200"
-              style={{ width: `${preloaderPct}%` }}
-            />
-          </div>
-          <div className="font-mono-code text-xs text-[#CBE6D4] tracking-wider">
-            MUHAMAD BAYU KHAYATULLAH // MONOPOLY EDITION
-          </div>
-        </div>
-      </div>
-
       {/* Scroll Progress Bar */}
       <div
         className="fixed top-0 left-0 h-1.5 z-40 border-b-2 border-[#141A17] transition-[width] duration-75"

@@ -531,15 +531,23 @@ export const VOLUNTEER_EXPERIENCE: OrgExperience[] = [
     color: "brown",
     period: "May 2022 - Feb 2023",
     role: {
-      en: "Head of The Activity Science Division",
-      id: "Ketua Divisi Activity Science",
+      en: "Head of Activities Science Division",
+      id: "Ketua Divisi Activities Science",
     },
-    org: "English Club",
+    org: "English Club (High School Extracurricular)",
     location: "South Tangerang",
     deedValue: "$80M",
     bullets: {
-      en: ["Developed and implemented a weekly schedule of activities."],
-      id: ["Menyusun dan mengimplementasikan jadwal kegiatan mingguan."],
+      en: [
+        "Researching activity ideas",
+        "Creating activities and briefs each week",
+        "Developing and finalizing the weekly activity schedule",
+      ],
+      id: [
+        "Melakukan riset ide kegiatan mingguan",
+        "Menyusun kegiatan dan brief setiap minggu",
+        "Mengembangkan serta memfinalisasi jadwal kegiatan mingguan",
+      ],
     },
   },
 ];
