@@ -852,7 +852,7 @@ export const PROPERTY_PROJECTS: PropertyProject[] = [
       {
         value: "#1 / 13",
         label: {
-          en: "Largest UIN Jakarta Faculty",
+          en: "Largest Database at a UIN Jakarta Faculty",
           id: "Terbesar dari 13 Fakultas",
         },
       },
