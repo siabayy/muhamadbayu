@@ -65,6 +65,17 @@ export interface ProjectVisualShowcaseItem {
   image: string;
 }
 
+export interface ProjectCompetencyItem {
+  name: string;
+  atGraduation: number;
+  atWork: number;
+}
+
+export interface ProjectLearningMethodItem {
+  name: string;
+  score: number;
+}
+
 export interface PropertyProject {
   id: string;
   deedNumber: string;
@@ -79,19 +90,39 @@ export interface PropertyProject {
   org: string;
   period: string;
   summary: LocalizedText;
+  featuredCallout?: {
+    badge: string;
+    headline: string;
+    detail: string;
+  };
   backgroundProject?: LocalizedText;
+  keyParameters?: { label: string; value: string }[];
   questInfo?: {
     projectTitle: string;
+    role?: string;
+    institution?: string;
+    scopeCoverage?: string;
+    verifiedData?: string;
     platformTools: string;
-    datasetSourceName: string;
-    kaggleUrl: string;
+    datasetSourceName?: string;
+    kaggleUrl?: string;
+    pptUrl?: string;
+    pptLabel?: string;
   };
   skillsTechnologies?: string[];
   keyBusinessInsights?: { title: string; detail: string }[];
+  competencyEvaluation?: {
+    learningOverall: string;
+    learningMethods: ProjectLearningMethodItem[];
+    graduationAvg: string;
+    workAvg: string;
+    competencies: ProjectCompetencyItem[];
+  };
   insights?: LocalizedText;
   tools?: string[];
   datasetStats?: { value: string; label: LocalizedText }[];
   dashboardUrl?: string;
+  dashboardLabel?: string;
   datasetUrl?: string;
   previewImage?: string;
   gallery?: ProjectVisualShowcaseItem[];
@@ -219,8 +250,8 @@ export const HERO_MENU_ITEMS = [
     },
     tag: { en: "PROPERTIES", id: "PROPERTI" },
     preview: {
-      en: "Inspect featured project case study: Chocolate Sales Performance Analysis (Tableau & Google Sheets).",
-      id: "Lihat studi kasus proyek unggulan: Analisis Performa Penjualan Cokelat (Tableau & Google Sheets).",
+      en: "Inspect data & BI projects: Chocolate Sales Analysis (Tableau) and FITK UIN Jakarta Tracer Study 2026 (Looker Studio).",
+      id: "Lihat studi kasus proyek data & BI: Analisis Penjualan Cokelat (Tableau) dan Tracer Study FITK UIN Jakarta 2026 (Looker Studio).",
     },
   },
   {
@@ -690,6 +721,207 @@ export const PROPERTY_PROJECTS: PropertyProject[] = [
       ],
     },
     tags: ["Tableau", "Google Sheets", "Data Cleaning", "Sales Heatmap", "BI Dashboard"],
+    visualType: "dashboard",
+  },
+  {
+    id: "tracer-study-fitk-2026",
+    deedNumber: "PROJECT 02",
+    color: "darkblue",
+    category: "data",
+    badge: {
+      en: "TRACER STUDY · UIN JAKARTA",
+      id: "TRACER STUDY · UIN JAKARTA",
+    },
+    status: { en: "INTERNSHIP FLAGSHIP", id: "PROYEK MAGANG" },
+    metricChip: "1,104 VERIFIED / 1,607 GRADS",
+    deedPrice: "16 PRODI",
+    rentValue: "#1 OF 13 FACULTIES",
+    title: {
+      en: "Tracer Study Fakultas Ilmu Tarbiyah dan Keguruan UIN Jakarta 2026",
+      id: "Tracer Study Fakultas Ilmu Tarbiyah dan Keguruan UIN Jakarta 2026",
+    },
+    org: "Pusat Karier UIN Syarif Hidayatullah Jakarta",
+    period: "Season 10 · 2026",
+    summary: {
+      en: "Comprehensive graduate tracer study report and interactive Looker Studio dashboard tracking 1,607 FITK UIN Jakarta 2025 graduates across 16 study programs (Wisuda 135–138), delivering validated insights from 1,104 respondents (68.70%) on career transition, sector alignment, learning methods, and graduate competencies.",
+      id: "Laporan Tracer Study komprehensif dan dashboard interaktif Looker Studio untuk 1.607 wisudawan FITK UIN Jakarta lulusan 2025 di 16 program studi (Angkatan Wisuda 135–138), merangkum 1.104 responden terverifikasi (68,70%) terkait transisi karier, keselarasan bidang, evaluasi pembelajaran, dan kompetensi lulusan.",
+    },
+    featuredCallout: {
+      badge: "#1 LARGEST FACULTY DATASET · UIN JAKARTA",
+      headline: "Largest Graduate Dataset Across All 13 Faculties at UIN Jakarta",
+      detail:
+        "Fakultas Ilmu Tarbiyah dan Keguruan (FITK) holds the largest tracer study dataset among all 13 faculties at UIN Syarif Hidayatullah Jakarta—spanning 1,607 total graduates, 1,104 verified respondents (68.70%), and 16 undergraduate & master's study programs (12 S1 + 4 S2).",
+    },
+    backgroundProject: {
+      en: "Conducted during the Career Center UIN Jakarta Internship (Data Specialist Season 10, published 06 June 2026), this project evaluates post-graduation career outcomes of 2025 FITK alumni (Graduation Cohorts 135–138). Out of 1,607 total graduates across 16 study programs, 1,104 responses were cleaned, cross-validated, and visualized into an executive 40-slide deck and live Looker Studio reporting dashboard—making FITK the largest faculty-level tracer dataset across UIN Jakarta's 13 faculties.",
+      id: "Dilaksanakan dalam program Internship Data Specialist Season 10 Pusat Karier UIN Jakarta (06 Juni 2026), proyek ini memetakan capaian karier lulusan FITK tahun 2025 (Wisuda 135–138). Dari total 1.607 wisudawan pada 16 program studi, 1.104 data responden diverifikasi dan divisualisasikan menjadi laporan 40 slide serta dashboard Looker Studio—menjadikan FITK sebagai dataset fakultas terbesar dari 13 fakultas di UIN Jakarta.",
+    },
+    keyParameters: [
+      { label: "Alumni Cohort", value: "2025 Graduates · Wisuda 135–138" },
+      { label: "Total Wisudawan", value: "1,607 Graduates" },
+      { label: "Verified Sample", value: "1,104 Respondents (68.70%)" },
+      { label: "Program Studi", value: "16 Prodi (12 S1 · 4 S2)" },
+      { label: "Faculty Scale", value: "#1 Largest of 13 Faculties" },
+      { label: "Demographics", value: "78.6% Female · 21.4% Male" },
+      { label: "Academic Profile", value: "79.1% GPA (IPK) 3.50–4.00" },
+      { label: "Top Regions", value: "DKI Jakarta (363) · Banten (346) · Jabar (315)" },
+    ],
+    questInfo: {
+      projectTitle: "Tracer Study FITK UIN Jakarta 2026",
+      role: "Data Specialist Intern (Season 10)",
+      institution: "Pusat Karier UIN Syarif Hidayatullah Jakarta",
+      scopeCoverage:
+        "1,607 Graduates · 16 Study Programs · Wisuda 135–138 · #1 Largest of 13 Faculties",
+      verifiedData: "1,104 Verified Respondents (68.70% Response Rate)",
+      platformTools:
+        "Looker Studio (Google Data Studio), Google Sheets, PowerPoint / PDF Reporting",
+      pptUrl: "/tracer-study-fitk-2026.pdf",
+      pptLabel: "VIEW FITK PRESENTATION PPT (40 SLIDES)",
+    },
+    skillsTechnologies: [
+      "Looker Studio",
+      "Google Sheets",
+      "Data Cleaning & Validation",
+      "Tracer Study Analytics",
+      "Institutional Reporting",
+      "Survey Cohort Segmentation",
+      "Competency Gap Analysis",
+    ],
+    keyBusinessInsights: [
+      {
+        title: "68.4% Active Workforce & Strong Early Hiring",
+        detail:
+          "Out of 1,104 verified alumni, 68.4% (755) are actively working, 24.4% (269) are seeking work, 4.6% (51) pursue further study (36 S2, 12 Profesi, 2 S3, 1 S1 across domestic & international campuses), and 29 (2.6%) run businesses. Notably, 53.5% of working graduates were hired before graduating, and 62.3% began job searching <6 months prior to graduation.",
+      },
+      {
+        title: "78.1% Education Dominance & Major Alignment",
+        detail:
+          "A total of 587 working graduates (78.1%) serve in the Education sector—primarily in Staff positions (93.2%) across private institutions (580) at local scale (60.2%). Curriculum alignment is solid at 53.8% (32.4% Sangat Sesuai + 21.4% Sesuai, with 73% matching degree level), while 76.9% earn < UMR (Rp 0–Rp 4.5M/month).",
+      },
+      {
+        title: "Top Study Program Contributors & Demographics",
+        detail:
+          "Led by Pendidikan Agama Islam (192), Pendidikan Bahasa & Sastra Indonesia (125), PIAUD (110), Manajemen Pendidikan (91), and Pendidikan Matematika (90) across 16 total prodi. Respondents are 94.4% S1, 78.5% privately funded, and 448 graduated within 7–8 semesters with 79.1% achieving GPA 3.50–4.00.",
+      },
+      {
+        title: "Job-Seeking Channels & Entrepreneurial Momentum",
+        detail:
+          "Among 269 job seekers, digital job portals/internet ads (217) and personal networks (149) dominate applications, with 60.6% actively applying over the past 4 weeks. Meanwhile, 48.3% of the 29 entrepreneurs are Founders operating small businesses (44.8%), with 75.9% launching within 6 months of graduation.",
+      },
+    ],
+    competencyEvaluation: {
+      learningOverall: "3.80 / 5.00",
+      learningMethods: [
+        { name: "Diskusi", score: 3.96 },
+        { name: "Kerja Lapangan", score: 3.86 },
+        { name: "Moderasi Beragama", score: 3.83 },
+        { name: "Praktikum", score: 3.82 },
+        { name: "Demonstrasi", score: 3.69 },
+        { name: "Magang", score: 3.65 },
+      ],
+      graduationAvg: "4.44",
+      workAvg: "4.47",
+      competencies: [
+        { name: "Komunikasi", atGraduation: 4.68, atWork: 4.73 },
+        { name: "Pengembangan Diri", atGraduation: 4.68, atWork: 4.72 },
+        { name: "Kerjasama Tim", atGraduation: 4.62, atWork: 4.70 },
+        { name: "Penggunaan IT", atGraduation: 4.65, atWork: 4.68 },
+        { name: "Etika", atGraduation: 4.62, atWork: 4.66 },
+        { name: "Bahasa Inggris", atGraduation: 4.62, atWork: 4.66 },
+        { name: "Profesionalisme", atGraduation: 4.46, atWork: 4.52 },
+        { name: "Religiusitas", atGraduation: 4.54, atWork: 4.53 },
+        { name: "Bahasa Arab", atGraduation: 3.41, atWork: 3.32 },
+      ],
+    },
+    datasetStats: [
+      {
+        value: "1,607",
+        label: { en: "Total Wisudawan / Graduates", id: "Total Wisudawan FITK" },
+      },
+      {
+        value: "1,104",
+        label: {
+          en: "Verified Respondents (68.70%)",
+          id: "Responden Terverifikasi (68,70%)",
+        },
+      },
+      {
+        value: "16",
+        label: { en: "Total Study Programs", id: "Total Program Studi" },
+      },
+      {
+        value: "#1 / 13",
+        label: {
+          en: "Largest UIN Jakarta Faculty",
+          id: "Terbesar dari 13 Fakultas",
+        },
+      },
+    ],
+    dashboardUrl:
+      "https://datastudio.google.com/reporting/a92a3183-8215-4c4a-aa04-8e88f702a802",
+    dashboardLabel: "LIVE LOOKER STUDIO DASHBOARD",
+    previewImage: "/project-fitk-cover.jpg",
+    gallery: [
+      {
+        id: "fitk-report-cover",
+        badge: "REPORT COVER",
+        title: {
+          en: "FITK Tracer Study 2026 — Executive Presentation",
+          id: "Cover Laporan Tracer Study FITK 2026",
+        },
+        caption: {
+          en: "Official Pusat Karier UIN Jakarta Season 10 Tracer Study cover slide (06 June 2026) representing the largest faculty cohort of 1,607 graduates across 16 study programs.",
+          id: "Sampul resmi laporan Tracer Study Season 10 Pusat Karier UIN Jakarta (06 Juni 2026) untuk fakultas terbesar dengan 1.607 wisudawan pada 16 prodi.",
+        },
+        image: "/project-fitk-cover.jpg",
+      },
+      {
+        id: "fitk-looker-page-1",
+        badge: "LOOKER STUDIO · PAGE 1",
+        title: {
+          en: "Respondent Profile, Graduation Cohorts & 16 Prodi",
+          id: "Profil Responden, Angkatan Wisuda & 16 Prodi",
+        },
+        caption: {
+          en: "Interactive overview showing 1,104 verified respondents, gender breakdown (78.6% Female, 21.4% Male), cohorts 135–138 (peak at Wisuda 137 with 390), and ranking across all 16 FITK study programs.",
+          id: "Halaman 1 Looker Studio menampilkan 1.104 responden, komposisi gender, distribusi wisuda 135–138, serta rincian lengkap 16 program studi FITK.",
+        },
+        image: "/project-fitk-dashboard-1.png",
+      },
+      {
+        id: "fitk-looker-page-2",
+        badge: "LOOKER STUDIO · PAGE 2",
+        title: {
+          en: "Study Duration, GPA, Activity Status & Funding",
+          id: "Masa Studi, IPK, Kegiatan Alumni & Sumber Dana",
+        },
+        caption: {
+          en: "Academic & outcome metrics highlighting 7–8 semester study duration (448 alumni), 79.1% GPA in 3.50–4.00, 94.4% S1 share, 78.5% private funding, and 68.4% active employment.",
+          id: "Halaman 2 Looker Studio menampilkan masa studi 7–8 semester (448 alumni), IPK 3,50–4,00 (79,1%), jenjang S1 (94,4%), sumber biaya (78,5% pribadi), dan status kerja 68,4%.",
+        },
+        image: "/project-fitk-dashboard-2.png",
+      },
+    ],
+    highlights: {
+      en: [
+        "Processed 1,104 verified responses out of 1,607 FITK graduates (68.70% rate) across 16 study programs—the largest dataset among 13 faculties at UIN Jakarta.",
+        "Built interactive multi-page Looker Studio visualizations tracking employment (68.4%), study duration, GPA, industry alignment, and competency growth (4.44 → 4.47).",
+        "Delivered a 40-slide institutional presentation evaluating teaching methods (3.80/5.00 overall) and graduate competencies across 9 dimensions.",
+      ],
+      id: [
+        "Mengolah 1.104 data terverifikasi dari 1.607 wisudawan FITK (68,70%) pada 16 prodi—dataset terbesar di antara 13 fakultas UIN Jakarta.",
+        "Membangun dashboard Looker Studio multi-halaman untuk memantau status kerja (68,4%), IPK, masa studi, keselarasan bidang, dan skor kompetensi (4,44 → 4,47).",
+        "Menyusun presentasi evaluasi 40 slide mencakup efektivitas metode pembelajaran (rata-rata 3,80) dan 9 aspek kompetensi lulusan.",
+      ],
+    },
+    tags: [
+      "Looker Studio",
+      "Tracer Study",
+      "UIN Jakarta",
+      "FITK",
+      "Google Sheets",
+      "Competency Analysis",
+    ],
     visualType: "dashboard",
   },
 ];
