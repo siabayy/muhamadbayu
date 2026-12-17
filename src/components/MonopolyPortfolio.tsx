@@ -122,6 +122,30 @@ export function MonopolyPortfolio() {
     }
   };
 
+  const projectFilterTabs = useMemo(() => {
+    const categories = [
+      { id: "data" as const, label: "DATA & BI" },
+      { id: "outreach" as const, label: "OUTREACH" },
+      {
+        id: "leadership" as const,
+        label: lang === "en" ? "LEADERSHIP" : "KEPEMIMPINAN",
+      },
+    ].filter((tab) => PROPERTY_PROJECTS.some((p) => p.category === tab.id));
+
+    if (categories.length <= 1) return [];
+
+    return [
+      {
+        id: "all" as const,
+        label:
+          lang === "en"
+            ? `ALL (${PROPERTY_PROJECTS.length})`
+            : `SEMUA (${PROPERTY_PROJECTS.length})`,
+      },
+      ...categories,
+    ];
+  }, [lang]);
+
   const filteredProjects = useMemo(() => {
     if (activeFilter === "all") return PROPERTY_PROJECTS;
     return PROPERTY_PROJECTS.filter((p) => p.category === activeFilter);
@@ -1050,35 +1074,10 @@ export function MonopolyPortfolio() {
               </h2>
             </div>
 
-            {/* Category Filter Tabs */}
-            <div className="flex flex-wrap gap-2">
-              {[
-                {
-                  id: "all" as const,
-                  label:
-                    lang === "en"
-                      ? `ALL (${PROPERTY_PROJECTS.length})`
-                      : `SEMUA (${PROPERTY_PROJECTS.length})`,
-                },
-                {
-                  id: "data" as const,
-                  label: "DATA & BI",
-                },
-                {
-                  id: "outreach" as const,
-                  label: "OUTREACH",
-                },
-                {
-                  id: "leadership" as const,
-                  label: lang === "en" ? "LEADERSHIP" : "KEPEMIMPINAN",
-                },
-              ]
-                .filter(
-                  (tab) =>
-                    tab.id === "all" ||
-                    PROPERTY_PROJECTS.some((p) => p.category === tab.id)
-                )
-                .map((tab) => (
+            {/* Category Filter Tabs (shown when multiple categories exist) */}
+            {projectFilterTabs.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {projectFilterTabs.map((tab) => (
                   <button
                     key={tab.id}
                     type="button"
@@ -1094,7 +1093,8 @@ export function MonopolyPortfolio() {
                     {tab.label}
                   </button>
                 ))}
-            </div>
+              </div>
+            )}
           </div>
 
           <div

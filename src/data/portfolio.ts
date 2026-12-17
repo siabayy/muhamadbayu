@@ -108,6 +108,7 @@ export interface PropertyProject {
     kaggleUrl?: string;
     pptUrl?: string;
     pptLabel?: string;
+    pptTitle?: string;
   };
   skillsTechnologies?: string[];
   keyBusinessInsights?: { title: string; detail: string }[];
@@ -118,7 +119,6 @@ export interface PropertyProject {
     workAvg: string;
     competencies: ProjectCompetencyItem[];
   };
-  insights?: LocalizedText;
   tools?: string[];
   datasetStats?: { value: string; label: LocalizedText }[];
   dashboardUrl?: string;
@@ -648,10 +648,6 @@ export const PROPERTY_PROJECTS: PropertyProject[] = [
           "Country revenue mapping highlights Australia (Rp 53.6B), UK (Rp 49.7B), and India (Rp 49.3B) as leading market anchors.",
       },
     ],
-    insights: {
-      en: "Data monitoring revealed a seasonal dip in revenue during the first quarter, prompting management to focus promotions on the start of the year and secure the supply chain for the five best-selling products. Additionally, a heatmap-based evaluation successfully detected sales performance anomalies in the field, driving innovations grounded in consistent monthly target achievement.",
-      id: "Pemantauan data mengungkap adanya penurunan pendapatan musiman di kuartal pertama, mendorong manajemen memfokuskan promosi pada awal tahun dan mengamankan rantai pasok lima produk terlaris. Selain itu, evaluasi berbasis heatmap berhasil mendeteksi anomali kinerja sales di lapangan dan mendorong inovasi berbasis pencapaian target bulanan yang konsisten.",
-    },
     tools: [
       "Tableau (Dashboarding & Visualization)",
       "Google Sheets (Data Cleaning & Preparation)",
@@ -777,6 +773,7 @@ export const PROPERTY_PROJECTS: PropertyProject[] = [
         "Looker Studio (Google Data Studio), Google Sheets, PowerPoint / PDF Reporting",
       pptUrl: "/tracer-study-fitk-2026.pdf",
       pptLabel: "VIEW FITK PRESENTATION PPT (40 SLIDES)",
+      pptTitle: "PPT Tracer Study FITK UIN Jakarta 2026 (40 Slides)",
     },
     skillsTechnologies: [
       "Looker Studio",
@@ -1411,7 +1408,7 @@ export const BOARD_SQUARES: BoardSquare[] = [
     label: { en: "WA BLAST OPS", id: "WA BLAST OPS" },
     sublabel: "650+/WK",
     color: "green",
-    targetSection: "#projects",
+    targetSection: "#deeds",
     fact: {
       en: "Boosted Tracer Study survey response rates through >650 targeted WhatsApp messages per week.",
       id: "Meningkatkan tingkat respons Tracer Study melalui >650 pesan WhatsApp tertarget setiap minggu.",
@@ -1422,7 +1419,7 @@ export const BOARD_SQUARES: BoardSquare[] = [
     label: { en: "HIMSI PERCUSSION", id: "HIMSI PERCUSSION" },
     sublabel: "BIRO INT",
     color: "red",
-    targetSection: "#projects",
+    targetSection: "#deeds",
     fact: {
       en: "Managed HIMSI PERCUSSION training end-to-end with speaker coordination and pre-test / post-test evaluations.",
       id: "Mengelola program pelatihan HIMSI PERCUSSION lengkap dengan koordinasi pemateri dan evaluasi pre-test / post-test.",

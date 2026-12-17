@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -34,6 +34,28 @@ export function ProjectDetailClient({
     image: string;
   } | null>(null);
   const [showPdfViewer, setShowPdfViewer] = useState(false);
+
+  const isModalOpen = Boolean(zoomedItem || showPdfViewer);
+
+  useEffect(() => {
+    if (!isModalOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setZoomedItem(null);
+        setShowPdfViewer(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isModalOpen]);
 
   const pillStyle = ORG_PILL_GLASS_STYLES[project.color];
   const mainMonitor = project.gallery?.[0];
@@ -189,7 +211,7 @@ export function ProjectDetailClient({
 
         {/* Featured Institutional Callout (e.g. Largest Faculty Dataset at UIN Jakarta) */}
         {project.featuredCallout && (
-          <section className="glass-deed-card rounded-2xl p-5 sm:p-6 border border-white/85 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <section className="glass-deed-card rounded-2xl p-5 sm:p-6 border border-white/85">
             <div className="space-y-1.5">
               <span className="banner-gold-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#141A17]">
                 <Award className="w-3.5 h-3.5 text-[#15489C]" />
@@ -202,28 +224,6 @@ export function ProjectDetailClient({
                 {project.featuredCallout.detail}
               </p>
             </div>
-
-            {project.questInfo?.pptUrl && (
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setShowPdfViewer(true)}
-                  className="glass-header-blue inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-display font-bold uppercase tracking-wide text-xs text-[#FFFDF7] border border-white/70 shadow-md transition-transform hover:-translate-y-0.5 cursor-pointer"
-                >
-                  <FileText className="w-4 h-4" />
-                  PREVIEW 40-SLIDE PPT
-                </button>
-                <a
-                  href={project.questInfo.pptUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-pill inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 font-mono text-[11px] font-bold uppercase text-[#141A17]"
-                >
-                  OPEN PDF
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            )}
           </section>
         )}
 
@@ -358,7 +358,8 @@ export function ProjectDetailClient({
                               EXECUTIVE PRESENTATION DECK
                             </div>
                             <div className="mt-1 text-xs sm:text-sm font-semibold text-[#141A17]">
-                              PPT Tracer Study FITK UIN Jakarta 2026 (40 Slides)
+                              {project.questInfo.pptTitle ??
+                                `${project.title.en} — Presentation Deck`}
                             </div>
                           </div>
 
@@ -508,7 +509,7 @@ export function ProjectDetailClient({
                     <div className="space-y-1">
                       <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#15489C]">
                         <GraduationCap className="w-3.5 h-3.5" />
-                        EVALUASI PEMBELAJARAN
+                        TEACHING EVALUATION
                       </span>
                       <h2 className="font-display text-2xl font-bold uppercase text-[#141A17]">
                         Teaching &amp; Learning Methods
@@ -545,7 +546,7 @@ export function ProjectDetailClient({
                     <div className="space-y-1">
                       <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#1D8A4E]">
                         <Sparkles className="w-3.5 h-3.5" />
-                        EVALUASI KOMPETENSI LULUSAN
+                        GRADUATE COMPETENCY
                       </span>
                       <h2 className="font-display text-2xl font-bold uppercase text-[#141A17]">
                         Competency Benchmark: Graduation vs Workplace
@@ -554,10 +555,10 @@ export function ProjectDetailClient({
 
                     <div className="flex items-center gap-2 font-mono text-[11px] font-bold">
                       <span className="glass-pill rounded-full px-3 py-1 text-[#435249]">
-                        LULUS: {project.competencyEvaluation.graduationAvg}
+                        GRADUATION: {project.competencyEvaluation.graduationAvg}
                       </span>
                       <span className="glass-pill rounded-full px-3 py-1 text-[#1D8A4E]">
-                        KERJA: {project.competencyEvaluation.workAvg}
+                        WORKPLACE: {project.competencyEvaluation.workAvg}
                       </span>
                     </div>
                   </div>
@@ -584,9 +585,9 @@ export function ProjectDetailClient({
                             </span>
                           </div>
                           <div className="flex items-center justify-between font-mono text-[11px] text-[#3B4A41]">
-                            <span>Saat Lulus: {comp.atGraduation.toFixed(2)}</span>
+                            <span>At Graduation: {comp.atGraduation.toFixed(2)}</span>
                             <span className="font-bold text-[#15489C]">
-                              Kerja: {comp.atWork.toFixed(2)}
+                              Workplace: {comp.atWork.toFixed(2)}
                             </span>
                           </div>
                         </div>
@@ -650,17 +651,23 @@ export function ProjectDetailClient({
         {/* Supporting Documentation Showcase (Map + Cleaned Dataset) */}
         {secondaryGallery.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            {secondaryGallery.map((item, idx) => (
-              <article
-                key={item.id}
-                className={`glass-deed-card rounded-2xl p-3 sm:p-4 flex flex-col justify-between space-y-3 ${
-                  !project.datasetUrl && secondaryGallery.length === 2
+            {secondaryGallery.map((item, idx) => {
+              const colSpanClass =
+                secondaryGallery.length === 1
+                  ? "lg:col-span-12"
+                  : secondaryGallery.length === 2
+                  ? !project.datasetUrl
                     ? "lg:col-span-6"
                     : idx === 0
                     ? "lg:col-span-7"
                     : "lg:col-span-5"
-                }`}
-              >
+                  : "lg:col-span-4";
+
+              return (
+                <article
+                  key={item.id}
+                  className={`glass-deed-card rounded-2xl p-3 sm:p-4 flex flex-col justify-between space-y-3 ${colSpanClass}`}
+                >
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="glass-pill rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#141A17]">
@@ -692,9 +699,7 @@ export function ProjectDetailClient({
                         image: item.image,
                       })
                     }
-                    className={`relative block w-full ${
-                      idx === 0 ? "h-64 sm:h-72" : "h-64 sm:h-72"
-                    } rounded-xl overflow-hidden bg-white border border-white/85 shadow-inner cursor-pointer group`}
+                    className="relative block w-full h-64 sm:h-72 rounded-xl overflow-hidden bg-white border border-white/85 shadow-inner cursor-pointer group"
                   >
                     <Image
                       src={item.image}
@@ -751,7 +756,8 @@ export function ProjectDetailClient({
                   </button>
                 )}
               </article>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
