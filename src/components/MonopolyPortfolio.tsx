@@ -1168,6 +1168,26 @@ export function MonopolyPortfolio() {
                       <p className="text-sm text-[#435249] leading-relaxed">
                         {project.summary[lang]}
                       </p>
+
+                      {project.highlights[lang].length > 0 && (
+                        <div className="glass-subcard rounded-xl p-3.5 space-y-2">
+                          <div className="font-mono-code text-[10px] font-bold uppercase tracking-wider text-[#15489C]">
+                            {lang === "en" ? "KEY INSIGHTS" : "INSIGHT UTAMA"}
+                          </div>
+                          <ul className="space-y-1.5">
+                            {project.highlights[lang].map((insight, idx) => (
+                              <li
+                                key={idx}
+                                className="flex items-start gap-2 text-xs text-[#2D3831] leading-relaxed"
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[#1D8A4E] shrink-0 mt-0.5" />
+                                <span>{insight}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {project.tags.map((tag) => (
                           <span

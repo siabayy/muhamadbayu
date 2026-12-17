@@ -112,6 +112,25 @@ export interface PropertyProject {
   };
   skillsTechnologies?: string[];
   keyBusinessInsights?: { title: string; detail: string }[];
+  cohortOutcomes?: {
+    label: string;
+    count: string;
+    pct: number;
+    accentColor: string;
+    summary: string;
+  }[];
+  segmentDeepDives?: {
+    badge: string;
+    title: string;
+    headlineMetric: string;
+    bullets: string[];
+    takeaway: string;
+  }[];
+  strategicRecommendations?: {
+    priority: string;
+    title: string;
+    action: string;
+  }[];
   competencyEvaluation?: {
     learningOverall: string;
     learningMethods: ProjectLearningMethodItem[];
@@ -786,24 +805,144 @@ export const PROPERTY_PROJECTS: PropertyProject[] = [
     ],
     keyBusinessInsights: [
       {
-        title: "68.4% Active Workforce & Strong Early Hiring",
+        title: "68.4% Active Workforce & Pre-Graduation Hiring Advantage",
         detail:
-          "Out of 1,104 verified alumni, 68.4% (755) are actively working, 24.4% (269) are seeking work, 4.6% (51) pursue further study (36 S2, 12 Profesi, 2 S3, 1 S1 across domestic & international campuses), and 29 (2.6%) run businesses. Notably, 53.5% of working graduates were hired before graduating, and 62.3% began job searching <6 months prior to graduation.",
+          "Out of 1,104 verified alumni, 68.4% (755) are working, 24.4% (269) are seeking work, 4.6% (51) pursue further study, and 2.6% (29) run businesses. Notably, 53.5% of working graduates were hired before graduating, and 62.3% began job searching <6 months prior to graduation.",
       },
       {
-        title: "78.1% Education Dominance & Major Alignment",
+        title: "78.1% Education Dominance vs. Entry-Level < UMR Gap",
         detail:
-          "A total of 587 working graduates (78.1%) serve in the Education sector—primarily in Staff positions (93.2%) across private institutions (580) at local scale (60.2%). Curriculum alignment is solid at 53.8% (32.4% Sangat Sesuai + 21.4% Sesuai, with 73% matching degree level), while 76.9% earn < UMR (Rp 0–Rp 4.5M/month).",
+          "A total of 587 working graduates (78.1%) serve in the Education sector—mostly as Staff (93.2%) in private institutions (580) at local scale (60.2%). While 53.8% report strong major alignment (32.4% Sangat Sesuai + 21.4% Sesuai; 73% matching degree level), 76.9% earn < UMR (Rp 0–Rp 4.5M/month).",
       },
       {
-        title: "Top Study Program Contributors & Demographics",
+        title: "Job-Seeker Timing & Interview Funnel Bottleneck",
         detail:
-          "Led by Pendidikan Agama Islam (192), Pendidikan Bahasa & Sastra Indonesia (125), PIAUD (110), Manajemen Pendidikan (91), and Pendidikan Matematika (90) across 16 total prodi. Respondents are 94.4% S1, 78.5% privately funded, and 448 graduated within 7–8 semesters with 79.1% achieving GPA 3.50–4.00.",
+          "Among 269 unemployed alumni, 164 only started job hunting after graduating—unlike working peers who started earlier. While 60.6% were active in the past 4 weeks via online portals (217) and networks (149), 184 applied to <20 institutions and 262 received <20 interview invites.",
       },
       {
-        title: "Job-Seeking Channels & Entrepreneurial Momentum",
+        title: "High Academic Performance & Study Program Concentration",
         detail:
-          "Among 269 job seekers, digital job portals/internet ads (217) and personal networks (149) dominate applications, with 60.6% actively applying over the past 4 weeks. Meanwhile, 48.3% of the 29 entrepreneurs are Founders operating small businesses (44.8%), with 75.9% launching within 6 months of graduation.",
+          "Across 16 study programs led by PAI (192), PBSI (125), PIAUD (110), Manajemen Pendidikan (91), and Pendidikan Matematika (90), 94.4% hold S1 degrees, 79.1% graduated with GPA 3.50–4.00, 448 finished within 7–8 semesters, and 78.5% self-funded their S1 studies.",
+      },
+      {
+        title: "76.5% Linear Further Study & International Reach",
+        detail:
+          "Of 51 alumni continuing education, 36 pursue Magister (S2), 12 Pendidikan Profesi, 2 Doktor (S3), and 1 Sarjana (S1)—with 76.5% staying linear to their S1 major. Primary campuses are UIN Jakarta & UNJ, extending overseas to Kuala Lumpur, Bangkok, Cairo, and Washington D.C.",
+      },
+      {
+        title: "Early Entrepreneurship & Internship Learning Gap",
+        detail:
+          "Among 29 entrepreneurs, 48.3% are Founders running small (44.8%) or micro (34.5%) ventures, with 75.9% launching <6 months post-graduation and 26 earning < Rp 10M/month. Curriculum scores average 3.80/5.00, with Magang (3.65) and Demonstrasi (3.69) trailing Diskusi (3.96).",
+      },
+    ],
+    cohortOutcomes: [
+      {
+        label: "Working (Bekerja)",
+        count: "755 Alumni",
+        pct: 68.4,
+        accentColor: "#15489C",
+        summary: "53.5% hired pre-graduation · 78.1% in Education · 93.2% Staff",
+      },
+      {
+        label: "Job Seeking (Belum Bekerja)",
+        count: "269 Alumni",
+        pct: 24.4,
+        accentColor: "#F37C22",
+        summary: "60.6% active last 4 wks · 184 applied to <20 institutions",
+      },
+      {
+        label: "Further Study (Lanjut Studi)",
+        count: "51 Alumni",
+        pct: 4.6,
+        accentColor: "#1D8A4E",
+        summary: "36 S2 & 12 Profesi · 76.5% linear · 56.9% self-funded",
+      },
+      {
+        label: "Entrepreneurship (Wirausaha)",
+        count: "29 Alumni",
+        pct: 2.6,
+        accentColor: "#1C7ED6",
+        summary: "48.3% Founders · 44.8% small business · 75.9% launched <6 mos",
+      },
+    ],
+    segmentDeepDives: [
+      {
+        badge: "SEGMENT 01 · N = 755 (68.4%)",
+        title: "Employed Alumni: Alignment & Compensation",
+        headlineMetric: "53.5% Hired Before Graduation",
+        bullets: [
+          "62.3% (of 470 respondents) began searching <6 months before graduating; 453 started working in 2025.",
+          "Top employers are private institutions (580) at local (60.2%) and national (33.4%) scale, plus 6.4% multinational.",
+          "76.9% earn < UMR (Rp 0–Rp 4.5M), 16.5% match UMR (Rp 4.5M–5.4M), and 6.6% exceed UMR (>Rp 5.4M).",
+          "Top workplace enablers: Academic Knowledge (612), Self-Development (526), Communication (499), and IT Skills (470).",
+        ],
+        takeaway:
+          "Strong sector absorption (78.1% Education, 73% degree-level match), but entry-level pay signals a need to expand higher-value career tracks.",
+      },
+      {
+        badge: "SEGMENT 02 · N = 269 (24.4%)",
+        title: "Job-Seeking Alumni: Funnel & Channel Insights",
+        headlineMetric: "60.6% Active in Past 4 Weeks",
+        bullets: [
+          "164 started searching <6 months after graduation (only 74 started pre-graduation), delaying early placement.",
+          "Primary job channels: online portals/ads (217), personal networks (149), print media (68), and campus networking (30).",
+          "Application volume concentrates under 20 targets (184 alumni), yielding <20 responses (250) and <20 interviews (262).",
+          "9.3% are confirmed to start working within 2 weeks and 13.8% are awaiting final application outcomes.",
+        ],
+        takeaway:
+          "Moving job search initiation before graduation and scaling application volume beyond 20 institutions can lift interview conversion.",
+      },
+      {
+        badge: "SEGMENT 03 · N = 51 (4.6%)",
+        title: "Further Study: Linearity & Campus Reach",
+        headlineMetric: "76.5% Linear with S1 Major",
+        bullets: [
+          "Degree pathways: 36 Magister (S2), 12 Pendidikan Profesi (e.g., PPG), 2 Doktor (S3), and 1 Sarjana (S1).",
+          "Funding relies 56.9% (29) on personal funds and 39.2% on domestic government scholarships.",
+          "Top destinations: UIN Jakarta and UNJ, alongside IPB, ITB, UNY, Unpad, UHAMKA, and overseas campuses.",
+          "Geographic spread centers on Tangerang Selatan & Jabodetabek, reaching Kuala Lumpur, Bangkok, Cairo, and Washington.",
+        ],
+        takeaway:
+          "High academic linearity shows strong motivation for teaching credentials (S2/PPG), though scholarship access remains a key enabler.",
+      },
+      {
+        badge: "SEGMENT 04 · N = 29 (2.6%)",
+        title: "Entrepreneurs: Venture Scale & Launch Speed",
+        headlineMetric: "75.9% Launched <6 Mos Post-Grad",
+        bullets: [
+          "Roles split across 48.3% Founder, 31.0% Co-founder, and 20.7% Freelancer.",
+          "Ownership structure: 19 self-owned ventures, 6 family-owned, and 4 partner-led businesses.",
+          "Business scale: 44.8% Small, 34.5% Micro, and 17.2% Medium enterprises.",
+          "26 of 29 entrepreneurs generate < Rp 10M monthly revenue, while 3 reach Rp 10M–25M/month.",
+        ],
+        takeaway:
+          "Alumni founders move fast after graduation but mostly operate at micro-small revenue tiers, ideal for campus incubation support.",
+      },
+    ],
+    strategicRecommendations: [
+      {
+        priority: "PRIORITY 01 · TIMING",
+        title: "Pre-Graduation Career Activation",
+        action:
+          "Launch structured CV clinics and job-application sprints in Semester 7–8, as 53.5% of employed alumni secured offers before graduating while most job seekers started post-graduation.",
+      },
+      {
+        priority: "PRIORITY 02 · CURRICULUM",
+        title: "Strengthen Magang (3.65) & Demonstrasi (3.69)",
+        action:
+          "Expand formal internship partnerships beyond local private schools into EdTech, corporate training, and national institutions to raise practical readiness and entry-level compensation (> UMR).",
+      },
+      {
+        priority: "PRIORITY 03 · PLACEMENT",
+        title: "Job-Seeker Funnel & Interview Coaching",
+        action:
+          "Provide targeted application-pipeline mentoring for the 269 job-seeking alumni—shifting outreach beyond <20 institutions and sharpening interview readiness.",
+      },
+      {
+        priority: "PRIORITY 04 · FURTHER STUDY & VENTURES",
+        title: "PPG/S2 Scholarship & Micro-Venture Support",
+        action:
+          "Facilitate scholarship socialization for the 56.9% self-funded S2/Profesi cohort and connect early-stage alumni founders (< Rp 10M/mo revenue) with Pusat Karier entrepreneurship mentoring.",
       },
     ],
     competencyEvaluation: {
@@ -901,14 +1040,14 @@ export const PROPERTY_PROJECTS: PropertyProject[] = [
     ],
     highlights: {
       en: [
-        "Processed 1,104 verified responses out of 1,607 FITK graduates (68.70% rate) across 16 study programs—the largest dataset among 13 faculties at UIN Jakarta.",
-        "Built interactive multi-page Looker Studio visualizations tracking employment (68.4%), study duration, GPA, industry alignment, and competency growth (4.44 → 4.47).",
-        "Delivered a 40-slide institutional presentation evaluating teaching methods (3.80/5.00 overall) and graduate competencies across 9 dimensions.",
+        "68.4% (755/1,104) are employed—with 53.5% hired before graduation and 78.1% serving in the Education sector.",
+        "53.8% report strong major-to-job alignment (73% at matching degree level), while 76.9% earn < UMR—highlighting a compensation gap.",
+        "Teaching methods score 3.80/5.00 overall (Magang lowest at 3.65) and competencies grow from 4.44 at graduation to 4.47 at work.",
       ],
       id: [
-        "Mengolah 1.104 data terverifikasi dari 1.607 wisudawan FITK (68,70%) pada 16 prodi—dataset terbesar di antara 13 fakultas UIN Jakarta.",
-        "Membangun dashboard Looker Studio multi-halaman untuk memantau status kerja (68,4%), IPK, masa studi, keselarasan bidang, dan skor kompetensi (4,44 → 4,47).",
-        "Menyusun presentasi evaluasi 40 slide mencakup efektivitas metode pembelajaran (rata-rata 3,80) dan 9 aspek kompetensi lulusan.",
+        "68,4% (755/1.104) alumni telah bekerja—53,5% diterima sebelum lulus dan 78,1% berkarier di industri pendidikan.",
+        "53,8% pekerjaan sesuai/sangat sesuai jurusan (73% setara jenjang pendidikan), namun 76,9% berpendapatan < UMR.",
+        "Metode pembelajaran rata-rata 3,80/5,00 (Magang terendah 3,65) dan kompetensi naik dari 4,44 saat lulus menjadi 4,47 saat bekerja.",
       ],
     },
     tags: [

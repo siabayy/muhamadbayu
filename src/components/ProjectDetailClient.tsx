@@ -14,8 +14,11 @@ import {
   FileText,
   GraduationCap,
   Layers,
+  Lightbulb,
   Maximize2,
   Sparkles,
+  TrendingUp,
+  Users,
   Wrench,
   X,
 } from "lucide-react";
@@ -500,6 +503,119 @@ export function ProjectDetailClient({
                 </section>
               )}
 
+            {/* ALUMNI OUTCOME DISTRIBUTION & SEGMENT DEEP DIVES */}
+            {project.cohortOutcomes && project.cohortOutcomes.length > 0 && (
+              <section className="glass-deed-card rounded-2xl p-5 sm:p-6 space-y-5">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div className="space-y-1">
+                    <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#15489C]">
+                      <Users className="w-3.5 h-3.5" />
+                      COHORT OUTCOME BREAKDOWN
+                    </span>
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#141A17]">
+                      Post-Graduation Alumni Distribution &amp; Segment Insights
+                    </h2>
+                  </div>
+                  <span className="banner-gold-glass rounded-xl px-3 py-1.5 font-mono text-xs font-bold text-[#141A17]">
+                    N = 1,104 VERIFIED RESPONDENTS
+                  </span>
+                </div>
+
+                {/* Stacked Proportional Bar */}
+                <div className="space-y-2">
+                  <div className="h-4 w-full rounded-full overflow-hidden flex bg-white/75 border border-white shadow-inner">
+                    {project.cohortOutcomes.map((segment) => (
+                      <div
+                        key={segment.label}
+                        style={{
+                          width: `${segment.pct}%`,
+                          backgroundColor: segment.accentColor,
+                        }}
+                        title={`${segment.label}: ${segment.pct}% (${segment.count})`}
+                        className="h-full transition-all duration-300"
+                      />
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {project.cohortOutcomes.map((segment) => (
+                      <div
+                        key={segment.label}
+                        className="glass-subcard rounded-xl p-3.5 space-y-1.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase text-[#3B4A41]">
+                            <span
+                              className="w-2.5 h-2.5 rounded-full shrink-0"
+                              style={{ backgroundColor: segment.accentColor }}
+                            />
+                            {segment.label}
+                          </span>
+                          <span
+                            className="font-mono text-xs font-bold"
+                            style={{ color: segment.accentColor }}
+                          >
+                            {segment.pct}%
+                          </span>
+                        </div>
+                        <div className="font-display text-xl font-bold text-[#141A17]">
+                          {segment.count}
+                        </div>
+                        <p className="text-[11px] sm:text-xs text-[#3B4A41] leading-snug">
+                          {segment.summary}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {project.segmentDeepDives &&
+                  project.segmentDeepDives.length > 0 && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {project.segmentDeepDives.map((seg) => (
+                        <div
+                          key={seg.badge}
+                          className="glass-subcard rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3"
+                        >
+                          <div className="space-y-2.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="glass-pill rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#15489C]">
+                                {seg.badge}
+                              </span>
+                              <span className="font-mono text-[11px] font-bold text-[#1D8A4E]">
+                                {seg.headlineMetric}
+                              </span>
+                            </div>
+
+                            <h3 className="font-display text-lg sm:text-xl font-bold uppercase text-[#141A17]">
+                              {seg.title}
+                            </h3>
+
+                            <ul className="space-y-1.5">
+                              {seg.bullets.map((bullet, bIdx) => (
+                                <li
+                                  key={bIdx}
+                                  className="flex items-start gap-2 text-xs sm:text-sm text-[#2D3831] leading-relaxed"
+                                >
+                                  <TrendingUp className="w-3.5 h-3.5 text-[#15489C] shrink-0 mt-1" />
+                                  <span>{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="rounded-xl bg-white/70 border border-white px-3.5 py-2.5 text-xs text-[#141A17] leading-relaxed">
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#15489C] mr-1.5">
+                              INSIGHT:
+                            </span>
+                            {seg.takeaway}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+              </section>
+            )}
+
             {/* LEARNING METHOD & COMPETENCY EVALUATION */}
             {project.competencyEvaluation && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -597,6 +713,41 @@ export function ProjectDetailClient({
                 </section>
               </div>
             )}
+
+            {/* STRATEGIC RECOMMENDATIONS */}
+            {project.strategicRecommendations &&
+              project.strategicRecommendations.length > 0 && (
+                <section className="glass-deed-card rounded-2xl p-5 sm:p-6 space-y-4">
+                  <div className="space-y-1">
+                    <span className="banner-gold-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#141A17]">
+                      <Lightbulb className="w-3.5 h-3.5 text-[#15489C]" />
+                      ACTIONABLE TAKEAWAYS
+                    </span>
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#141A17]">
+                      Strategic Recommendations for Career Center &amp; FITK
+                    </h2>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    {project.strategicRecommendations.map((rec) => (
+                      <div
+                        key={rec.priority}
+                        className="glass-subcard rounded-xl p-4 space-y-1.5"
+                      >
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#15489C]">
+                          {rec.priority}
+                        </span>
+                        <h3 className="font-display text-base sm:text-lg font-bold uppercase text-[#141A17]">
+                          {rec.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#2D3831] leading-relaxed">
+                          {rec.action}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
